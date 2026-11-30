@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "crustdata-plugin",
+  "description": "Crustdata for Claude: MCP access to 1B+ profiles and 60M+ companies, plus bundled research skills.",
+  "owner": {
+    "name": "Crustdata",
+    "email": "support@crustdata.co"
+  },
+  "plugins": [
+    {
+      "name": "crustdata",
+      "source": "./",
+      "description": "Crustdata for Claude: MCP access to 1B+ profiles and 60M+ companies, plus bundled research skills."
+    }
+  ]
+}

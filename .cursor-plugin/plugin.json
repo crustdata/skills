@@ -1,0 +1,38 @@
+{
+  "name": "crustdata",
+  "version": "1.10.6",
+  "description": "B2B data on people and companies: people search, company search and enrichment across 1B+ profiles and 60M+ companies. Work history, headcount, funding and other company data, job postings, social posts, and contact data (work emails, phone numbers). Build lead lists, source candidates, do market research, see who is hiring, and look up the Crustdata API docs while you code.",
+  "author": {
+    "name": "Crustdata",
+    "email": "support@crustdata.co",
+    "url": "https://crustdata.com"
+  },
+  "homepage": "https://docs.crustdata.com",
+  "repository": "https://github.com/crustdata/skills",
+  "license": "MIT",
+  "displayName": "Crustdata",
+  "minClientVersions": {
+    "cursor": "3.13.0"
+  },
+  "logo": "assets/logo.png",
+  "keywords": [
+    "b2b-data",
+    "enrichment",
+    "prospecting",
+    "gtm",
+    "sales",
+    "recruiting",
+    "people-search",
+    "company-data"
+  ],
+  "category": "integrations",
+  "tags": [
+    "crustdata",
+    "sales",
+    "enrichment",
+    "data",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.cursor-mcp.json"
+}
