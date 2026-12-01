@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "crustdata",
   "displayName": "Crustdata",
-  "version": "1.10.6",
+  "version": "1.11.0",
   "description": "Live B2B data on 1B+ people and 60M+ companies: search, enrich, contacts, jobs, and social posts.",
   "compat": {
     "source": "native",
@@ -16,8 +16,48 @@
         "enabledDefault": true
       },
       {
+        "id": "account-signals",
+        "path": "skills/account-signals/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "buyer-outreach",
+        "path": "skills/buyer-outreach/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "candidate-shortlist",
+        "path": "skills/candidate-shortlist/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "candidate-sourcing",
         "path": "skills/candidate-sourcing/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "champion-tracking",
+        "path": "skills/champion-tracking/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "company-autocomplete",
+        "path": "skills/company-autocomplete/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "competitive-landscape",
+        "path": "skills/competitive-landscape/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "contact-finder",
+        "path": "skills/contact-finder/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "crm-enrichment",
+        "path": "skills/crm-enrichment/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -26,13 +66,78 @@
         "enabledDefault": true
       },
       {
+        "id": "executive-search",
+        "path": "skills/executive-search/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "founder-research",
+        "path": "skills/founder-research/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "funding-signals",
+        "path": "skills/funding-signals/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "hiring-intel",
+        "path": "skills/hiring-intel/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "hiring-signals",
+        "path": "skills/hiring-signals/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "icp-builder",
         "path": "skills/icp-builder/SKILL.md",
         "enabledDefault": true
       },
       {
+        "id": "job-change-detection",
+        "path": "skills/job-change-detection/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "lead-routing",
+        "path": "skills/lead-routing/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "lookalike-companies",
+        "path": "skills/lookalike-companies/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "market-map",
+        "path": "skills/market-map/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "meeting-prep",
         "path": "skills/meeting-prep/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "org-chart",
+        "path": "skills/org-chart/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "portfolio-monitoring",
+        "path": "skills/portfolio-monitoring/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "reference-check",
+        "path": "skills/reference-check/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "relationship-map",
+        "path": "skills/relationship-map/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -46,8 +151,68 @@
         "enabledDefault": true
       },
       {
+        "id": "signup-autofill",
+        "path": "skills/signup-autofill/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "signup-enrichment",
+        "path": "skills/signup-enrichment/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "social-connections",
         "path": "skills/social-connections/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "social-listening",
+        "path": "skills/social-listening/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "startup-growth-tracker",
+        "path": "skills/startup-growth-tracker/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "stealth-founders",
+        "path": "skills/stealth-founders/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "talent-flow",
+        "path": "skills/talent-flow/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "talent-map",
+        "path": "skills/talent-map/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "talent-poaching",
+        "path": "skills/talent-poaching/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "target-accounts",
+        "path": "skills/target-accounts/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "team-health",
+        "path": "skills/team-health/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "tech-stack-prospecting",
+        "path": "skills/tech-stack-prospecting/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "warm-intros",
+        "path": "skills/warm-intros/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -62,7 +227,7 @@
       {
         "id": "crustdata",
         "transport": "http",
-        "url": "https://install.crustdata.com/mcp"
+        "url": "https://mcp.crustdata.com/mcp"
       }
     ],
     "reminders": []

@@ -15,6 +15,39 @@ Open-source skills for [Claude.ai](https://claude.ai), [Claude Desktop](https://
 | [Meeting Prep](./skills/meeting-prep/) | Walk into today's calls knowing who you're talking to |
 | [Sales Outreach](./skills/sales-outreach/) | Write the cold email, opening on something the person actually did |
 | [Social Connections](./skills/social-connections/) | See who a person knows from one LinkedIn URL, and why each name is on the list |
+| [Candidate Shortlist](./skills/candidate-shortlist/) | Get a ranked shortlist for a role, with proof of work per candidate and a budget you set |
+| [Talent Map](./skills/talent-map/) | See where a role works in a city: top employers, seniority, tenure, schools and skills |
+| [Talent Flow](./skills/talent-flow/) | See who a company hired and lost, where they came from and where they went |
+| [Startup Growth Tracker](./skills/startup-growth-tracker/) | The fastest-growing startups in a sector or city by 6-month headcount, fake growth removed, with last round |
+| [Founder Research](./skills/founder-research/) | One startup in, its founding team out: past companies, exits, schools, experience and who backed them |
+| [Portfolio Monitoring](./skills/portfolio-monitoring/) | Portfolio domains in, what changed out: headcount trend, exec hires and departures, new rounds, job openings |
+| [CRM Enrichment](./skills/crm-enrichment/) | Fill in industry, size, funding, HQ, title and seniority for every domain and contact in your CRM |
+| [Job Change Detection](./skills/job-change-detection/) | Which CRM contacts no longer work at the company on file, where they went and when |
+| [Company Autocomplete](./skills/company-autocomplete/) | Add a company field that suggests real companies with logo and domain as the user types |
+| [Signup Autofill](./skills/signup-autofill/) | Turn a signup email into the name, job title, company, company size and industry your form can pre-fill |
+| [Lead Routing](./skills/lead-routing/) | Give every signup email a segment and an owner from company size: enterprise, mid-market or self-serve |
+| [Signup Enrichment](./skills/signup-enrichment/) | Who is behind every signup email: name, title, company size and funding, ranked by fit for sales |
+| [Hiring Signals](./skills/hiring-signals/) | Accounts hiring for what you sell right now, ranked by open roles and recency, with the hiring manager |
+| [Funding Signals](./skills/funding-signals/) | Companies in your market that just raised, with amount, lead investor, headcount and 1-2 likely buyers each |
+| [Lookalike Companies](./skills/lookalike-companies/) | 3 to 5 of your best customers in, a ranked list of similar companies out, with why each one matches |
+| [Contact Finder](./skills/contact-finder/) | Business email, personal email and phone for a list of candidates, priced before you spend and capped |
+| [Reference Check](./skills/reference-check/) | Who actually worked with a candidate: colleagues who overlapped, ranked by months together and seniority |
+| [Target Accounts](./skills/target-accounts/) | Every company that fits your ICP, ranked by growth, with headcount, last round and open roles |
+| [Champion Tracking](./skills/champion-tracking/) | Who changed jobs in the last few months, where they went, and whether the new company fits your ICP |
+| [Org Chart](./skills/org-chart/) | A company and a team in, its leaders by level out: most senior leader, VPs and directors, with faces |
+| [Executive Search](./skills/executive-search/) | A leadership brief in, a ranked slate out: leaders who already did the job, with the growth they ran as proof |
+| [Hiring Intel](./skills/hiring-intel/) | A role and a city in: who is hiring for it right now, the pay in the posts and how long the jobs stay open |
+| [Talent Poaching](./skills/talent-poaching/) | A company and a team in: its people ranked by tenure signals, each with a plain reason |
+| [Social Listening](./skills/social-listening/) | Give it a topic and see who posts about it on LinkedIn, the most engaged voices and the themes they raise |
+| [Tech Stack Prospecting](./skills/tech-stack-prospecting/) | Name a tool and your ideal customer, and get the companies that use it, split by size, fastest growing first |
+| [Competitive Landscape](./skills/competitive-landscape/) | Your company vs 3 to 5 rivals: team size, growth, sales vs engineering, open roles, funding, senior hires |
+| [Buyer Outreach](./skills/buyer-outreach/) | Describe your ideal customer, get buyers at the best-fit companies, their work emails and a draft for each |
+| [Market Map](./skills/market-map/) | Map any sector: its companies grouped into 4 to 6 sub-categories, with headcount, total raised and growth |
+| [Stealth Founders](./skills/stealth-founders/) | Spot founders before they launch: people who left top companies and now say Stealth, Founder or Building |
+| [Team Health](./skills/team-health/) | Check a startup's team: headcount trend, who joined and left by team, senior exits, tenure and open roles |
+| [Warm Intros](./skills/warm-intros/) | Match every leader at a target account to the teammate who really worked with them, and draft the intro ask |
+| [Relationship Map](./skills/relationship-map/) | See which leaders at an account worked together before, where each came from, and who knows your customers |
+| [Account Signals](./skills/account-signals/) | For each target account, the strongest dated buying signal of the last 30 days, who to contact and an opener |
 
 *More skills coming soon.*
 
@@ -112,7 +145,7 @@ up straight away, start a new session.
 
 ### Just the data, without the skills
 
-Inside Claude, add Crustdata as a connector instead: **Customize > Connectors > Add custom connector**, then paste `https://install.crustdata.com/mcp`.
+Inside Claude, add Crustdata as a connector instead: **Customize > Connectors > Add custom connector**, then paste `https://mcp.crustdata.com/mcp`.
 
 The same endpoint works from your own code, for agent frameworks and backend jobs where a browser sign-in isn't practical. Point any MCP client at it and pass your API key as a bearer token:
 
@@ -121,7 +154,7 @@ The same endpoint works from your own code, for agent frameworks and backend job
   "mcpServers": {
     "crustdata": {
       "type": "streamable-http",
-      "url": "https://install.crustdata.com/mcp",
+      "url": "https://mcp.crustdata.com/mcp",
       "headers": { "Authorization": "Bearer YOUR_API_KEY" }
     }
   }

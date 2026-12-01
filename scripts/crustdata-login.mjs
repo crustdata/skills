@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 import { credentialsPath, writeStore } from "../hooks/lib/credential-store.mjs";
 
-const DEFAULT_BASE_URL = "https://install.crustdata.com";
+const DEFAULT_BASE_URL = "https://mcp.crustdata.com";
 const CLIENT_NAME = "Crustdata Claude Code plugin";
 const CALLBACK_PATH = "/callback";
 const LOGIN_TIMEOUT_MS = 5 * 60 * 1000;

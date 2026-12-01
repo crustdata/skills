@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 
 /** Where refresh goes when the store predates `token_endpoint` persistence. */
-const DEFAULT_TOKEN_ENDPOINT = "https://install.crustdata.com/token";
+const DEFAULT_TOKEN_ENDPOINT = "https://mcp.crustdata.com/token";
 /** Refresh this long BEFORE nominal expiry, so an in-flight request can't race it. */
 const EXPIRY_SKEW_MS = 60_000;
 const REFRESH_TIMEOUT_MS = 10_000;

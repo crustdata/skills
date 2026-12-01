@@ -2,6 +2,16 @@
 
 All notable changes to this plugin will be documented here.
 
+## 1.11.0
+
+- The `crustdata` MCP server moves to `https://mcp.crustdata.com/mcp`, which serves one typed tool
+  per operation (`crustdata_company_identify_v2`, `crustdata_people_search_db_v2`, ...) in place of
+  Code Mode's `list_tools`, `get_schema` and `execute`. The bundled skills call those tools directly.
+- 33 new skills, for 42 in all. The [README](README.md) lists every one.
+- The Cursor rule `crustdata-tool-selection` now describes the typed tools and which one to reach for.
+- `/crustdata:login` signs in at `mcp.crustdata.com` too. You may be asked to sign in again after
+  updating; run `/crustdata:login` once more if skill sync stops picking up new skills.
+
 ## 1.10.6
 
 - The plugin descriptions, the README and the bundled skill READMEs give Crustdata coverage as
