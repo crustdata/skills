@@ -1,0 +1,281 @@
+{
+ "input": {
+  "account": "anthropic.com",
+  "seniority": [
+   "CXO",
+   "Vice President"
+  ],
+  "leaderLimit": 80,
+  "maxCredits": 4
+ },
+ "ran": "2026-11-27",
+ "account": {
+  "id": 635252,
+  "name": "Anthropic",
+  "domain": "anthropic.com",
+  "logo": ""
+ },
+ "subtitle": "Leaders who worked at the same company before, and where each came from",
+ "leaders_total": 30,
+ "fetched": 30,
+ "complete": true,
+ "spent": 1.83,
+ "stopped": null,
+ "notice": null,
+ "leaders": [
+  {
+   "name": "Rahul Patil",
+   "title": "CTO",
+   "joined": "2025-09",
+   "face": "",
+   "public_figure": true,
+   "came_from": {
+    "company": "Stripe",
+    "title": "CTO",
+    "logo": ""
+   }
+  },
+  {
+   "name": "Sasha de Marigny",
+   "title": "Chief Brand and Communications Officer",
+   "joined": "2025-11",
+   "face": "",
+   "public_figure": true,
+   "came_from": {
+    "company": "Thrive Capital",
+    "title": "VP, Brand and Communications",
+    "logo": ""
+   }
+  },
+  {
+   "name": "Hannah Pritchett",
+   "title": "Chief People Officer",
+   "joined": "2024-01",
+   "face": "",
+   "public_figure": true,
+   "came_from": {
+    "company": "Binti",
+    "title": "VP of People",
+    "logo": ""
+   }
+  },
+  {
+   "name": "Ami Vora",
+   "title": "Chief Product Officer",
+   "joined": "2025-01",
+   "face": "",
+   "public_figure": true,
+   "came_from": {
+    "company": "Faire",
+    "title": "CPO",
+    "logo": ""
+   }
+  },
+  {
+   "name": "Krishna Rao",
+   "title": "Chief Financial Officer",
+   "joined": "2024-05",
+   "face": "",
+   "public_figure": true,
+   "came_from": {
+    "company": "Fanatics",
+    "title": "Chief Financial Officer, Fanatics Commerce",
+    "logo": ""
+   }
+  },
+  {
+   "name": "Paul Smith",
+   "title": "Chief Commercial Officer",
+   "joined": "2025-08",
+   "face": "",
+   "public_figure": true,
+   "came_from": {
+    "company": "ServiceNow",
+    "title": "President, Global Customer and Field Operations",
+    "logo": ""
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "Sasha de Marigny",
+   "b": "Hannah Pritchett",
+   "company": "Stripe",
+   "cid": 631394,
+   "logo": "",
+   "headcount": 16894,
+   "months": 80,
+   "from": "2015-09",
+   "to": "2022-05",
+   "roles": [
+    "Head of Brand Communications",
+    "Scaling Operations"
+   ],
+   "score": 50.4,
+   "verified": true,
+   "span_label": ""
+  },
+  {
+   "a": "Ami Vora",
+   "b": "Hannah Pritchett",
+   "company": "Meta",
+   "cid": 764486,
+   "logo": "",
+   "headcount": 27865,
+   "months": 63,
+   "from": "2010-02",
+   "to": "2015-05",
+   "roles": [
+    "VP Product",
+    "Trust & Safety"
+   ],
+   "score": 44.1,
+   "verified": true,
+   "span_label": ""
+  },
+  {
+   "a": "Rahul Patil",
+   "b": "Sasha de Marigny",
+   "company": "Stripe",
+   "cid": 631394,
+   "logo": "",
+   "headcount": 16894,
+   "months": 31,
+   "from": "2020-03",
+   "to": "2022-10",
+   "roles": [
+    "Head of Infrastructure",
+    "Head of Brand Communications"
+   ],
+   "score": 21.7,
+   "verified": true,
+   "span_label": ""
+  },
+  {
+   "a": "Rahul Patil",
+   "b": "Hannah Pritchett",
+   "company": "Stripe",
+   "cid": 631394,
+   "logo": "",
+   "headcount": 16894,
+   "months": 26,
+   "from": "2020-03",
+   "to": "2022-05",
+   "roles": [
+    "Head of Infrastructure",
+    "Scaling Operations"
+   ],
+   "score": 18.2,
+   "verified": true,
+   "span_label": ""
+  }
+ ],
+ "alliances": [
+  {
+   "company": "Stripe",
+   "headcount": 16894,
+   "people": [
+    "Sasha de Marigny",
+    "Hannah Pritchett",
+    "Rahul Patil"
+   ]
+  },
+  {
+   "company": "Meta",
+   "headcount": 27865,
+   "people": [
+    "Ami Vora",
+    "Hannah Pritchett"
+   ]
+  }
+ ],
+ "top_feeders": [
+  {
+   "company": "Stripe",
+   "leaders": 4
+  },
+  {
+   "company": "Google",
+   "leaders": 4
+  },
+  {
+   "company": "Bain & Company",
+   "leaders": 3
+  },
+  {
+   "company": "Amazon Web Services (AWS)",
+   "leaders": 3
+  },
+  {
+   "company": "Microsoft",
+   "leaders": 3
+  }
+ ],
+ "at_customers": [],
+ "pairs_left_off": [
+  {
+   "who": "Andrew H. (Chief of Staff)",
+   "why": "a private person whose Stripe and Binti dates come only from his own profile"
+  },
+  {
+   "who": "Tom Turvey, Vitaly Gudanets, Samuel Ren and the deputy CISO",
+   "company": "Google",
+   "why": "Google has 330,000 people; a shared employer there says little, so ties at companies over 50,000 are not drawn"
+  }
+ ],
+ "notes": {
+  "checks": [
+   {
+    "who": "Rahul Patil",
+    "claim": "Stripe CTO, then Anthropic CTO from Oct 2025; at Stripe since about 2020",
+    "sources": [
+     "https://www.anthropic.com/news/rahul-patil-joins-anthropic",
+     "https://www.techcrunch.com/2025/10/02/anthropic-hires-new-cto-with-focus-on-ai-infrastructure"
+    ]
+   },
+   {
+    "who": "Sasha de Marigny",
+    "claim": "seven years at Stripe as Head of Brand Communications (built Stripe Press), then VP Brand and Communications at Thrive Capital, then Anthropic's first communications hire",
+    "sources": [
+     "https://investor.anthropic.com/leadership-governance/co-founders-executives/default.aspx",
+     "https://www.axios.com/2025/11/20/anthropic-sasha-de-marigny-chief-communications-officer"
+    ]
+   },
+   {
+    "who": "Hannah Pritchett",
+    "claim": "about seven years at Stripe (risk, payments operations, talent), trust and safety at Facebook, VP of People at Binti, Anthropic Chief People Officer",
+    "sources": [
+     "https://surface.ai/podcast/hannah-pritchett-anthropic",
+     "https://people.equilar.com/bio/person/hannah-pritchett-anthropic-pbc/47093481"
+    ]
+   },
+   {
+    "who": "Ami Vora",
+    "claim": "more than 15 years at Meta before joining Faire as CPO in Dec 2022; now Anthropic CPO",
+    "sources": [
+     "https://www.faire.com/news/2022-12-05-ami-vora-joins-as-chief-product-officer",
+     "https://www.anthropic.com/company/leadership"
+    ]
+   },
+   {
+    "who": "Krishna Rao",
+    "claim": "joined Anthropic as CFO in May 2024 from Fanatics Commerce, where he was CFO",
+    "sources": [
+     "https://anthropic.com/news/krishna-rao-joins-anthropic",
+     "https://www.cfodive.com/news/ai-startup-anthropic-airbnb-alum-first-cfo/716899/"
+    ]
+   },
+   {
+    "who": "Paul Smith",
+    "claim": "named Anthropic's first Chief Commercial Officer in Jul 2025, from ServiceNow",
+    "sources": [
+     "https://www.anthropic.com/news/paul-smith-to-join-anthropic"
+    ]
+   }
+  ],
+  "labels": "Lines are labelled with the shared company only. Public sources confirm both people worked there but do not date both tenures to the month, so no duration is drawn.",
+  "customers_test": "The optional customers step was tested on notion.com and figma.com (10 results, 0.3 credits); it is not on the image.",
+  "privacy": "Everyone on the image is a C-level executive shown in their public role. Faces and logos are Crustdata media URLs; no profile URLs are stored here.",
+  "refreshed": "Faces, logos and dates re-pulled on 30 Nov 2026 (crustdata_people_search_db_v2, 6 profiles, 0.18 credits) so the example renders. The months are from the data; the image shows the company alone because public sources do not date both tenures."
+ }
+}

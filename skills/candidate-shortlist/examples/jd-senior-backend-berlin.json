@@ -1,0 +1,482 @@
+{
+ "jd": {
+  "title": "Senior Backend Engineer - Java/Go",
+  "company": "Solaris SE",
+  "location": "Berlin, hybrid"
+ },
+ "parsed": [
+  "Role: senior backend engineer (the posting says Senior; the salary band, 80-95k EUR, fits senior rather than staff)",
+  "Where: Berlin, hybrid",
+  "Must have: Java or Go, cloud (AWS, GCP or Azure), distributed systems",
+  "Nice to have: observability, security, Kubernetes, microservices",
+  "Source from: fintech and banking companies (Financial Services, Banking)",
+  "Dealbreakers: people already at Solaris"
+ ],
+ "brief": {
+  "role": "backend engineer",
+  "city": "Berlin",
+  "seniority": [
+   "senior"
+  ],
+  "industries": [
+   "Financial Services",
+   "Banking"
+  ],
+  "skills": [
+   "java",
+   "go",
+   "golang",
+   "aws",
+   "gcp",
+   "google cloud",
+   "azure",
+   "distributed systems"
+  ],
+  "nice": [
+   "observability",
+   "security",
+   "kubernetes",
+   "microservices"
+  ],
+  "exclude": [
+   "solaris"
+  ],
+  "limit": 25,
+  "maxCredits": 3
+ },
+ "total": 53,
+ "pool": 50,
+ "fetched": 50,
+ "kept": 48,
+ "dropped": {
+  "excluded_company": 0,
+  "junior_or_intern": 0,
+  "freelance_or_stealth": 0,
+  "no_role_match": 2,
+  "duplicate": 0
+ },
+ "complete": true,
+ "shortlist": [
+  {
+   "name": "Moni V.",
+   "title": "Senior Backend Engineer",
+   "company": "Qonto",
+   "tenure_years": 1.9,
+   "years_experience": 15,
+   "notable": [
+    {
+     "name": "Amazon"
+    },
+    {
+     "name": "Personio"
+    }
+   ],
+   "skills": [
+    "Java",
+    "AWS",
+    "AWS Lambda",
+    "AWS CloudFormation"
+   ],
+   "score": 89,
+   "parts": {
+    "level": 20,
+    "experience": 20,
+    "notable": 16,
+    "skills": 18,
+    "tenure": 15
+   },
+   "email": true,
+   "verified": true
+  },
+  {
+   "name": "Newton B.",
+   "title": "Senior Backend Engineer",
+   "company": "SumUp",
+   "tenure_years": 2.57,
+   "years_experience": 12,
+   "notable": [
+    {
+     "name": "Motorola Mobility"
+    },
+    {
+     "name": "CESAR"
+    }
+   ],
+   "skills": [
+    "Go",
+    "Java",
+    "GCP",
+    "Kubernetes"
+   ],
+   "score": 89,
+   "parts": {
+    "level": 20,
+    "experience": 20,
+    "notable": 16,
+    "skills": 18,
+    "tenure": 15
+   },
+   "email": true,
+   "verified": true
+  },
+  {
+   "name": "Fachrin N.",
+   "title": "Senior Backend Engineer II",
+   "company": "Klar",
+   "tenure_years": 0.16,
+   "years_experience": 11,
+   "notable": [
+    {
+     "name": "Delivery Hero"
+    },
+    {
+     "name": "GoTo Group"
+    }
+   ],
+   "skills": [
+    "Java",
+    "Go",
+    "Distributed Systems",
+    "GCP"
+   ],
+   "score": 87,
+   "parts": {
+    "level": 20,
+    "experience": 20,
+    "notable": 20,
+    "skills": 18,
+    "tenure": 9
+   },
+   "email": true,
+   "verified": false
+  },
+  {
+   "name": "Janvhi R.",
+   "title": "Senior Backend Engineer",
+   "company": "Navera",
+   "tenure_years": 0.49,
+   "years_experience": 13,
+   "notable": [
+    {
+     "name": "Capgemini Engineering"
+    },
+    {
+     "name": "CitiusTech"
+    }
+   ],
+   "skills": [
+    "GCP",
+    "Kubernetes"
+   ],
+   "score": 83,
+   "parts": {
+    "level": 20,
+    "experience": 20,
+    "notable": 20,
+    "skills": 8,
+    "tenure": 15
+   },
+   "verified": true
+  },
+  {
+   "name": "Rahul K.",
+   "title": "Senior Backend Engineer",
+   "company": "N26",
+   "tenure_years": 2.66,
+   "years_experience": 7,
+   "notable": [
+    {
+     "name": "Deloitte"
+    }
+   ],
+   "skills": [
+    "Java",
+    "AWS",
+    "Kubernetes"
+   ],
+   "score": 83,
+   "parts": {
+    "level": 20,
+    "experience": 20,
+    "notable": 8,
+    "skills": 20,
+    "tenure": 15
+   },
+   "verified": false
+  },
+  {
+   "name": "Leonardo H.",
+   "title": "Senior Backend Engineer",
+   "company": "Trade Republic",
+   "tenure_years": 0.99,
+   "years_experience": 5,
+   "notable": [
+    {
+     "name": "SAP"
+    },
+    {
+     "name": "Netlight"
+    }
+   ],
+   "skills": [
+    "Java",
+    "AWS",
+    "Azure",
+    "Kubernetes"
+   ],
+   "score": 83,
+   "parts": {
+    "level": 20,
+    "experience": 14,
+    "notable": 16,
+    "skills": 18,
+    "tenure": 15
+   },
+   "verified": true
+  },
+  {
+   "name": "Franz B.",
+   "title": "Senior Backend Engineer",
+   "company": "Monzo",
+   "tenure_years": 6.57,
+   "years_experience": 17,
+   "notable": [],
+   "skills": [
+    "Go",
+    "Java",
+    "AWS",
+    "Microservices"
+   ],
+   "score": 81,
+   "parts": {
+    "level": 20,
+    "experience": 20,
+    "notable": 8,
+    "skills": 18,
+    "tenure": 15
+   },
+   "note": "ran before the school filter caught RPTU Kaiserslautern-Landau; its only notable employer was a university, so none is shown",
+   "verified": false
+  },
+  {
+   "name": "Felix P.",
+   "title": "Senior Backend Engineer",
+   "company": "Friendsurance",
+   "tenure_years": 0.49,
+   "years_experience": 17,
+   "notable": [
+    {
+     "name": "Capgemini"
+    }
+   ],
+   "skills": [
+    "Java",
+    "AWS"
+   ],
+   "score": 81,
+   "parts": {
+    "level": 20,
+    "experience": 20,
+    "notable": 16,
+    "skills": 10,
+    "tenure": 15
+   },
+   "verified": false
+  },
+  {
+   "name": "Samuel V.",
+   "title": "Senior Backend Engineer",
+   "company": "N26",
+   "score": 81
+  },
+  {
+   "name": "Siddhartha D.",
+   "title": "Senior Backend Engineer",
+   "company": "Moonfare",
+   "score": 81
+  },
+  {
+   "name": "Kyle D.",
+   "title": "Senior Backend Engineer",
+   "company": "bunch",
+   "score": 79
+  },
+  {
+   "name": "Shinto P.",
+   "title": "Senior Backend Engineer",
+   "company": "lemon.markets",
+   "score": 79
+  },
+  {
+   "name": "Batool F.",
+   "title": "Senior Backend Engineer",
+   "company": "N26",
+   "score": 79
+  },
+  {
+   "name": "Boris F.",
+   "title": "Senior Backend Engineer",
+   "company": "N26",
+   "score": 78
+  },
+  {
+   "name": "Alper K.",
+   "title": "Senior Backend Engineer",
+   "company": "Fynbiz",
+   "score": 78
+  },
+  {
+   "name": "Giovane L.",
+   "title": "Senior Backend Engineer",
+   "company": "Qonto",
+   "score": 77
+  },
+  {
+   "name": "Renan R.",
+   "title": "Senior Backend Engineer",
+   "company": "Trade Republic",
+   "score": 76
+  },
+  {
+   "name": "Oleksii G.",
+   "title": "Senior Backend Engineer",
+   "company": "Trade Republic",
+   "score": 76
+  },
+  {
+   "name": "Christos V.",
+   "title": "Senior Backend Engineer",
+   "company": "Qonto",
+   "score": 76
+  },
+  {
+   "name": "Marcin S.",
+   "title": "Senior Backend Engineer",
+   "company": "N26",
+   "score": 76
+  },
+  {
+   "name": "Elvin A.",
+   "title": "Senior Backend Engineer",
+   "company": "N26",
+   "score": 73
+  },
+  {
+   "name": "Uğur K.",
+   "title": "Senior Backend Engineer",
+   "company": "SumUp",
+   "score": 73
+  },
+  {
+   "name": "Artem F.",
+   "title": "Backend Software Engineer [Lead]",
+   "company": "Revolut",
+   "score": 73
+  },
+  {
+   "name": "Md Shakib H.",
+   "title": "Senior Backend and DevOps Engineer",
+   "company": "Navera",
+   "score": 72
+  },
+  {
+   "name": "Tim K.",
+   "title": "Senior Backend Software Engineer",
+   "company": "Boerse Stuttgart Group",
+   "score": 71
+  }
+ ],
+ "emails": {
+  "asked": 3,
+  "found": 3,
+  "spent": 3,
+  "note": "surnames shortened; profile links and addresses left out of this public example"
+ },
+ "cost": {
+  "count": 0.03,
+  "pull": 1.53,
+  "emails": 3,
+  "total": 4.56
+ },
+ "notes": {
+  "checked": "2026-11-27, open web, for every person, title and company shown on the example image and for the job posting. Profile pages and search results are cited by URL; only rows marked verified are drawn on the image.",
+  "job_posting": {
+   "claim": "Solaris SE, Senior Backend Engineer - Java/Go, Berlin, hybrid",
+   "result": "verified",
+   "sources": [
+    "https://www.linkedin.com/jobs/view/4485813750 (page title: Senior Backend Engineer - Java/Go at Solaris SE, Berlin, Germany)",
+    "https://job-boards.greenhouse.io/solarisbank/jobs/8421770002 (page title: Job Application for Senior Backend Engineer - Java/Go at Solaris)"
+   ],
+   "caveat": "Some aggregators list this Greenhouse id as Senior Software Engineer (f/m/d) with other salary bands; the salary is not on the image and is not used as a filter."
+  },
+  "candidates": [
+   {
+    "name": "Moni V.",
+    "claim": "Senior Backend Engineer · Qonto",
+    "result": "verified",
+    "sources": [
+     "(public LinkedIn profile, checked 27 Nov 2026) (public headline: Senior Backend Engineer at Qonto | ex-Amazon)"
+    ],
+    "also_verified": "ex-Amazon and 15+ years of experience, both in the same public headline (used in the README example and the outreach draft opener)"
+   },
+   {
+    "name": "Newton B.",
+    "claim": "Senior Backend Engineer · SumUp",
+    "result": "verified",
+    "sources": [
+     "(public LinkedIn profile, checked 27 Nov 2026)en (public headline: Senior Backend Engineer at SumUp, Berlin)"
+    ],
+    "also_verified": "based in Berlin (same public profile)"
+   },
+   {
+    "name": "Janvhi R.",
+    "claim": "Senior Backend Engineer · Navera",
+    "result": "verified",
+    "sources": [
+     "(public LinkedIn profile, checked 27 Nov 2026) (search result headline: Senior Backend Engineer at Navera, Berlin)",
+     "https://rocketreach.co/janvhi-remulkar-email_33889728 (currently a Senior Backend Engineer at Navera, Berlin)"
+    ]
+   },
+   {
+    "name": "Leonardo H.",
+    "claim": "Senior Backend Engineer · Trade Republic",
+    "result": "verified",
+    "sources": [
+     "(public LinkedIn profile, checked 27 Nov 2026) (page title: Trade Republic; public summary opens Senior Backend Engineer; Berlin)"
+    ]
+   },
+   {
+    "name": "Fachrin N.",
+    "claim": "Senior Backend Engineer II · Klar",
+    "result": "company verified, title not",
+    "sources": [
+     "(public LinkedIn profile, checked 27 Nov 2026) (page title and summary: Klar, Berlin; no title shown)",
+     "https://dealls.com/mentoring/fachrin-aulia-nasution-847 (older: Senior Product Engineer at Upvest)"
+    ],
+    "action": "left off the image"
+   },
+   {
+    "name": "Franz B.",
+    "claim": "Senior Backend Engineer · Monzo",
+    "result": "not found on the open web",
+    "action": "left off the image"
+   },
+   {
+    "name": "Felix P.",
+    "claim": "Senior Backend Engineer · Friendsurance",
+    "result": "public profile shows no current employer",
+    "sources": [
+     "(public LinkedIn profile, checked 27 Nov 2026)"
+    ],
+    "action": "left off the image"
+   },
+   {
+    "name": "Rahul K.",
+    "claim": "Senior Backend Engineer · N26",
+    "result": "not checked: no photo, never shown on the image"
+   }
+  ],
+  "verification_cost": "about 14 credits of web_search_live and web_enrich_live, separate from the 4.56-credit example run",
+  "readme_rows": "README Example rows #1 and #2 use only the facts verified above."
+ }
+}

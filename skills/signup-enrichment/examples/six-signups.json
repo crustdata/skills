@@ -1,0 +1,158 @@
+{
+ "inputs": {
+  "maxCredits": 10,
+  "emails": [
+   "first-name email at stripe.com",
+   "first-name email at figma.com",
+   "first-name email at linear.app",
+   "first-name email at resend.com",
+   "first-name email at vercel.com",
+   "first-name email at airbnb.com"
+  ]
+ },
+ "leads": [
+  {
+   "email": "first-name email at figma.com",
+   "name": "Dylan Field",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "title": "CEO & Co-founder",
+   "seniority": "CXO",
+   "since": "2012-08",
+   "match": "first name, most senior",
+   "company": "Figma",
+   "funding": 1448624736,
+   "round": "post_ipo_equity",
+   "industry": "Design Services",
+   "score": 95,
+   "badge": "Call first",
+   "why": "C-level · in size band · funded",
+   "size": "1001-5000"
+  },
+  {
+   "email": "first-name email at linear.app",
+   "name": "Karri Saarinen",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "title": "CEO, Cofounder",
+   "seniority": "CXO",
+   "since": "2019-04",
+   "match": "first name, most senior",
+   "company": "Linear",
+   "funding": 233200000,
+   "round": "secondary_market",
+   "industry": "Software Development",
+   "score": 95,
+   "badge": "Call first",
+   "why": "C-level · in size band · funded",
+   "size": "51-200"
+  },
+  {
+   "email": "first-name email at resend.com",
+   "name": "Zeno Rocha",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "title": "Founder & CEO",
+   "seniority": "CXO",
+   "since": "2023-01",
+   "match": "first name, most senior",
+   "company": "Resend",
+   "funding": 21500000,
+   "round": "series_a",
+   "industry": "Software Development",
+   "score": 95,
+   "badge": "Call first",
+   "why": "C-level · in size band · funded",
+   "size": "11-50"
+  },
+  {
+   "email": "first-name email at vercel.com",
+   "name": "Guillermo Rauch",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "title": "CEO",
+   "seniority": "CXO",
+   "since": "2020-04",
+   "match": "first name, most senior",
+   "company": "Vercel",
+   "funding": 863000000,
+   "round": "series_f",
+   "industry": "Software Development",
+   "score": 95,
+   "badge": "Call first",
+   "why": "C-level · in size band · funded",
+   "size": "501-1000"
+  },
+  {
+   "email": "first-name email at stripe.com",
+   "name": "Patrick Collison",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "title": "CEO",
+   "seniority": "CXO",
+   "since": "2010-01",
+   "match": "first name, most senior",
+   "company": "Stripe",
+   "funding": 10440247725,
+   "round": "secondary_market",
+   "industry": "Technology, Information and Internet",
+   "score": 80,
+   "badge": "Good fit",
+   "why": "C-level · larger than band · funded",
+   "size": "5001-10000"
+  },
+  {
+   "email": "first-name email at airbnb.com",
+   "name": "Brian Chesky",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "title": "Co-founder & CEO",
+   "seniority": "CXO",
+   "since": "2007-10",
+   "match": "first name, most senior",
+   "company": "Airbnb",
+   "size": "5001-10000",
+   "funding": 8935132065,
+   "round": "post_ipo_debt",
+   "industry": "Software Development",
+   "score": 80,
+   "badge": "Good fit",
+   "why": "C-level · larger than band · funded"
+  }
+ ],
+ "personal": [],
+ "icp": {
+  "minHeadcount": 50,
+  "maxHeadcount": 5000
+ },
+ "estimate": {
+  "emails": 6,
+  "work": 6,
+  "personal_skipped": 0,
+  "credits_likely": 1.08,
+  "credits_max": 7.98
+ },
+ "spent": 0.72,
+ "total": 6,
+ "fetched": 6,
+ "complete": true,
+ "ran": "2026-11-27",
+ "stopped": null,
+ "notes": {
+  "images": "Image URLs stripped; the PNG beside this file shows the logos and faces.",
+  "checked_on": "2026-11-27",
+  "inputs": "Sample first-name work emails at six public companies, described here instead of listed. Not real signups and not real addresses.",
+  "titles": {
+   "Dylan Field": "CEO, Figma: led the Q3 2026 earnings call on 4 Nov 2026. https://s206.q4cdn.com/973901332/files/content_files/Figma-Q3-2026-Prepared-Remarks.pdf",
+   "Karri Saarinen": "Co-founder and CEO, Linear (Linear press page). https://linear.app/now/press",
+   "Zeno Rocha": "Founder and CEO, Resend (Resend team page). https://www.resend.com/humans/zeno-rocha",
+   "Guillermo Rauch": "CEO, Vercel (Stripe Sessions 2026 speaker list). https://vercel.com/stripe-sessions",
+   "Patrick Collison": "Co-founder and CEO, Stripe (co-wrote Stripe's 2025 annual letter, Feb 2026). https://stripe.com/newsroom/news/stripe-2025-update https://en.wikipedia.org/wiki/Patrick_Collison",
+   "Brian Chesky": "Co-founder and CEO, Airbnb (Semafor interview, 22 Oct 2026). https://semafor.com/article/10/22/2026/brian-cheskys-new-blueprint-for-airbnb-and-silicon-valley",
+   "fit scores": "Computed by the skill from seniority, company size band and funding, not a claim about the person."
+  },
+  "sources": [
+   "https://s206.q4cdn.com/973901332/files/content_files/Figma-Q3-2026-Prepared-Remarks.pdf",
+   "https://linear.app/now/press",
+   "https://www.resend.com/humans/zeno-rocha",
+   "https://vercel.com/stripe-sessions",
+   "https://stripe.com/newsroom/news/stripe-2025-update",
+   "https://en.wikipedia.org/wiki/Patrick_Collison",
+   "https://semafor.com/article/10/22/2026/brian-cheskys-new-blueprint-for-airbnb-and-silicon-valley"
+  ]
+ }
+}

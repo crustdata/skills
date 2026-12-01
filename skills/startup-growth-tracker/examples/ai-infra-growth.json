@@ -1,0 +1,240 @@
+{
+ "sector": "AI infrastructure: GPU cloud, model inference and serving, training compute, LLM ops, vector databases, developer platforms for running AI models",
+ "label": "AI infra",
+ "city": null,
+ "stages": [
+  "seed",
+  "series_a"
+ ],
+ "field": 2811,
+ "candidates": 50,
+ "audited": 11,
+ "breakouts": [
+  {
+   "name": "RadixArk",
+   "domain": "radixark.ai",
+   "founded": 2025,
+   "hq": "",
+   "from": 15,
+   "to": 66,
+   "growth": 340,
+   "round": "seed",
+   "amount": 100000000,
+   "roundDate": "2026-05-05",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 1.03,
+    "fabricated": 0.06,
+    "topTitle": 0.35,
+    "verifiedHires": 24
+   },
+   "openJobs": 6,
+   "roundCheck": "web: Business Wire launch release, May 5 2026 (Crustdata had Jan 2026)"
+  },
+  {
+   "name": "Ornn",
+   "domain": "ornn.com",
+   "founded": 2025,
+   "hq": "New York City, New York, United States",
+   "from": 13,
+   "to": 30,
+   "growth": 130.8,
+   "round": "seed",
+   "amount": 33000000,
+   "roundDate": "2026-06-24",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 1.3,
+    "fabricated": 0,
+    "topTitle": 0.13,
+    "verifiedHires": 28
+   },
+   "openJobs": 14,
+   "roundCheck": "web: SiliconANGLE, Jun 24 2026 (Crustdata had Series A, Oct 2026)"
+  },
+  {
+   "name": "4Minds",
+   "domain": "4minds.ai",
+   "founded": 2024,
+   "hq": "Dallas, Texas, United States",
+   "from": 27,
+   "to": 59,
+   "growth": 118.5,
+   "round": "series_a",
+   "amount": 15000000,
+   "roundDate": "2026-11-12",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 0.88,
+    "fabricated": 0,
+    "topTitle": 0.13,
+    "verifiedHires": 25
+   },
+   "openJobs": 26,
+   "roundCheck": "web: D Magazine, Nov 13 2026"
+  },
+  {
+   "name": "Shadeform",
+   "domain": "shadeform.ai",
+   "founded": 2023,
+   "hq": "San Francisco, California, United States",
+   "from": 10,
+   "to": 21,
+   "growth": 110,
+   "round": "seed",
+   "amount": null,
+   "roundDate": "",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 1.05,
+    "fabricated": 0,
+    "topTitle": 0.11,
+    "verifiedHires": 10
+   },
+   "openJobs": 16,
+   "roundNote": "YC S23",
+   "roundCheck": "web: Y Combinator S23; seed amount reported inconsistently, left out"
+  },
+  {
+   "name": "Go.AI",
+   "domain": "go.ai",
+   "founded": 2018,
+   "hq": "Chicago, Illinois, United States",
+   "from": 25,
+   "to": 47,
+   "growth": 88,
+   "round": "series_a",
+   "amount": 85000000,
+   "roundDate": "2026-09-22",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 0.87,
+    "fabricated": 0,
+    "topTitle": 0.12,
+    "verifiedHires": 19
+   },
+   "openJobs": 4,
+   "roundCheck": "web: Fintech Global, Sep 22 2026"
+  },
+  {
+   "name": "Netris",
+   "domain": "netris.io",
+   "founded": 2018,
+   "hq": "Santa Clara, California, United States",
+   "from": 36,
+   "to": 67,
+   "growth": 86.1,
+   "round": "series_a",
+   "amount": 15000000,
+   "roundDate": "2026-06-25",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 1.1,
+    "fabricated": 0,
+    "topTitle": 0.09,
+    "verifiedHires": 36
+   },
+   "openJobs": 14,
+   "roundCheck": "web: The Next Web, Jun 25 2026"
+  },
+  {
+   "name": "GridCARE",
+   "domain": "gridcare.ai",
+   "founded": 2024,
+   "hq": "Redwood City, California, United States",
+   "from": 29,
+   "to": 53,
+   "growth": 82.8,
+   "round": "series_a",
+   "amount": 64000000,
+   "roundDate": "2026-05-14",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 1.11,
+    "fabricated": 0,
+    "topTitle": 0.05,
+    "verifiedHires": 27
+   },
+   "openJobs": 22,
+   "roundCheck": "web: Business Wire, May 14 2026"
+  },
+  {
+   "name": "Prime Intellect",
+   "domain": "primeintellect.ai",
+   "founded": 2024,
+   "hq": "San Francisco, California, United States",
+   "from": 45,
+   "to": 81,
+   "growth": 80,
+   "round": "series_a",
+   "amount": 130000000,
+   "roundDate": "2026-07-08",
+   "asof": "2026-11-25",
+   "audit": {
+    "coverage": 0.99,
+    "fabricated": 0.01,
+    "topTitle": 0.23,
+    "verifiedHires": 40
+   },
+   "openJobs": 108,
+   "roundCheck": "web: Cooley, Jul 8 2026"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Aether AI",
+   "growth": 3800,
+   "why": "base of 1 people"
+  },
+  {
+   "name": "Dapple",
+   "growth": 1350,
+   "why": "base of 2 people"
+  },
+  {
+   "name": "Delos Data",
+   "growth": 475,
+   "why": "base of 4 people"
+  },
+  {
+   "name": "MachGen AI",
+   "growth": 214.3,
+   "why": "base of 7 people"
+  },
+  {
+   "name": "River AI",
+   "growth": 108.3,
+   "why": "55% of joiners share one title"
+  },
+  {
+   "name": "Titan",
+   "growth": 85.7,
+   "why": "off-sector by eye: banking software"
+  },
+  {
+   "name": "TypeSafe AI",
+   "growth": 120,
+   "why": "round unconfirmed: $870M Series A only in aggregators; $40M seed (Sep 2026) is the confirmed round"
+  }
+ ],
+ "asof": "2026-11-25",
+ "spent": 9.06,
+ "estimate": 9.9,
+ "maxCredits": 12,
+ "complete": true,
+ "stops": [],
+ "roundsChecked": "Every round on the chart was checked on the web on Nov 27 2026; 2 of 9 corrected, 1 dropped",
+ "notes": [
+  "Growth, head counts and the candidate list are Crustdata's company and person records from the live run of 27 Nov 2026 (growth as of 25 Nov 2026). The audit is Crustdata's person index.",
+  "RadixArk: $100M seed, launched 5 May 2026 (Crustdata had Jan 2026, corrected): https://www.businesswire.com/news/home/20260505077157/en/ , https://siliconangle.com/2026/05/05/nvidia-amd-back-100m-round-ai-tooling-startup-radixark/",
+  "Ornn: $33M seed, 24 Jun 2026 (Crustdata had Series A, Oct 2026, corrected): https://siliconangle.com/2026/06/24/ornn-raises-33m/",
+  "4Minds: $15M Series A, 12 Nov 2026: https://www.dmagazine.com/business-economy/2026/11/this-dallas-ai-startup-just-closed-its-series-a-with-a-500-million-valuation/",
+  "Shadeform: Y Combinator S23; seed amounts reported inconsistently, so no amount shown: https://ycombinator.com/companies/shadeform",
+  "Go.AI: $85M Series A, 22 Sep 2026: https://fintech.global/2026/09/22/go-ai-raises-85m-series-a-for-on-prem-ai-push/",
+  "Netris: $15M Series A, 25 Jun 2026: https://thenextweb.com/news/netris-15m-series-a-a16z-neocloud-gpu-network-automation",
+  "GridCARE (rank 7, not on the image): $64M Series A, 14 May 2026: https://www.businesswire.com/news/home/20260514546216/en/",
+  "Prime Intellect (rank 8, not on the image): $130M Series A, 8 Jul 2026: https://www.cooley.com/news/coverage/2026/2026-07-08-prime-intellect-raises-%24130-million-series-a",
+  "TypeSafe AI dropped: the $870M Series A appears only in aggregators; the confirmed round is a $40M seed: https://www.hpcwire.com/aiwire/2026/09/16/typesafe-ai-emerges-from-stealth-with-40m-in-funding-with-new-model-for-composable-ai/",
+  "Titan dropped by eye as off-sector (banking software, $3M seed): https://fintech.global/2026/06/10/titan-raises-3m-to-bring-native-ai-to-banking/"
+ ]
+}

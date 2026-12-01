@@ -1,0 +1,412 @@
+{
+ "role": "backend engineer",
+ "city": "Berlin",
+ "total": 558,
+ "fetched": 558,
+ "people": 528,
+ "cut": 30,
+ "employers": 302,
+ "spent": 16.77,
+ "complete": true,
+ "companies": [
+  {
+   "name": "HelloFresh",
+   "n": 20,
+   "senior": 13,
+   "lead": 0,
+   "headcount": 17592,
+   "tenure": 4
+  },
+  {
+   "name": "N26",
+   "n": 18,
+   "senior": 6,
+   "lead": 2,
+   "headcount": 2199,
+   "tenure": 2.7
+  },
+  {
+   "name": "GitLab",
+   "n": 15,
+   "senior": 8,
+   "lead": 3,
+   "headcount": 3477,
+   "tenure": 2.4
+  },
+  {
+   "name": "SumUp",
+   "n": 10,
+   "senior": 4,
+   "lead": 0,
+   "headcount": 4581,
+   "tenure": 2.6
+  },
+  {
+   "name": "SoundCloud",
+   "n": 10,
+   "senior": 4,
+   "lead": 0,
+   "headcount": 1041,
+   "tenure": 3.2
+  },
+  {
+   "name": "Babbel",
+   "n": 9,
+   "senior": 7,
+   "lead": 0,
+   "headcount": 1001,
+   "tenure": 2.9
+  },
+  {
+   "name": "Qonto",
+   "n": 9,
+   "senior": 7,
+   "lead": 2,
+   "headcount": 2494,
+   "tenure": 1.2
+  },
+  {
+   "name": "Kleinanzeigen",
+   "n": 9,
+   "senior": 4,
+   "lead": 1,
+   "headcount": 598,
+   "tenure": 3.4
+  },
+  {
+   "name": "Zalando",
+   "n": 8,
+   "senior": 5,
+   "lead": 0,
+   "headcount": 12638,
+   "tenure": 4.4
+  },
+  {
+   "name": "Trade Republic",
+   "n": 7,
+   "senior": 5,
+   "lead": 0,
+   "headcount": 1758,
+   "tenure": 2.3
+  },
+  {
+   "name": "Vinted",
+   "n": 6,
+   "senior": 4,
+   "lead": 0,
+   "headcount": 4661,
+   "tenure": 3.8
+  },
+  {
+   "name": "Staffbase",
+   "n": 6,
+   "senior": 2,
+   "lead": 0,
+   "headcount": 794,
+   "tenure": 3.1
+  },
+  {
+   "name": "Oviva",
+   "n": 5,
+   "senior": 0,
+   "lead": 5,
+   "headcount": 949,
+   "tenure": 1.4
+  },
+  {
+   "name": "Nord Security",
+   "n": 5,
+   "senior": 5,
+   "lead": 0,
+   "headcount": 2036,
+   "tenure": 4.2
+  },
+  {
+   "name": "Wooga",
+   "n": 5,
+   "senior": 3,
+   "lead": 0,
+   "headcount": 311,
+   "tenure": 1.2
+  },
+  {
+   "name": "Delivery Hero",
+   "n": 4,
+   "senior": 3,
+   "lead": 0,
+   "headcount": 43464,
+   "tenure": 5.7
+  },
+  {
+   "name": "Remote",
+   "n": 4,
+   "senior": 3,
+   "lead": 0,
+   "headcount": 19871,
+   "tenure": 2.5
+  },
+  {
+   "name": "OneFootball",
+   "n": 4,
+   "senior": 4,
+   "lead": 0,
+   "headcount": 301,
+   "tenure": 4.4
+  },
+  {
+   "name": "Uberall",
+   "n": 4,
+   "senior": 1,
+   "lead": 2,
+   "headcount": 466,
+   "tenure": 4.3
+  },
+  {
+   "name": "Urban Sports Club",
+   "n": 4,
+   "senior": 4,
+   "lead": 0,
+   "headcount": 421,
+   "tenure": 5.5
+  },
+  {
+   "name": "Talon.One",
+   "n": 4,
+   "senior": 3,
+   "lead": 0,
+   "headcount": 366,
+   "tenure": 1.1
+  },
+  {
+   "name": "Moss",
+   "n": 4,
+   "senior": 1,
+   "lead": 1,
+   "headcount": 352,
+   "tenure": 2.5
+  },
+  {
+   "name": "Tibber",
+   "n": 4,
+   "senior": 2,
+   "lead": 0,
+   "headcount": 302,
+   "tenure": 2.8
+  },
+  {
+   "name": "Just Eat Takeaway.com",
+   "n": 4,
+   "senior": 2,
+   "lead": 0,
+   "headcount": 15136,
+   "tenure": 2.9
+  },
+  {
+   "name": "SPREAD AI",
+   "n": 4,
+   "senior": 3,
+   "lead": 1,
+   "headcount": 92,
+   "tenure": 3.6
+  },
+  {
+   "name": "SAP Signavio",
+   "n": 4,
+   "senior": 1,
+   "lead": 1,
+   "headcount": 641,
+   "tenure": 5.4
+  },
+  {
+   "name": "Deloitte",
+   "n": 4,
+   "senior": 3,
+   "lead": 0,
+   "headcount": 539469,
+   "tenure": 2.9
+  },
+  {
+   "name": "Revolut",
+   "n": 3,
+   "senior": 0,
+   "lead": 2,
+   "headcount": 20934,
+   "tenure": 4.3
+  }
+ ],
+ "levels": {
+  "Senior": 304,
+  "Lead": 47,
+  "Mid / junior": 177
+ },
+ "sizes": {
+  "Enterprise (1k+)": 196,
+  "Scale-up (51-1k)": 260,
+  "Startup (1-50)": 69
+ },
+ "tenure": {
+  "<1 yr": 90,
+  "1-2 yrs": 111,
+  "2-4 yrs": 176,
+  "4+ yrs": 151
+ },
+ "remote": 77,
+ "feeders": [
+  {
+   "name": "HelloFresh",
+   "n": 6
+  },
+  {
+   "name": "Delivery Hero",
+   "n": 5
+  },
+  {
+   "name": "Babbel",
+   "n": 5
+  },
+  {
+   "name": "Trade Republic",
+   "n": 4
+  },
+  {
+   "name": "momox",
+   "n": 4
+  },
+  {
+   "name": "SumUp",
+   "n": 3
+  },
+  {
+   "name": "SoundCloud",
+   "n": 3
+  },
+  {
+   "name": "N26",
+   "n": 3
+  }
+ ],
+ "schools": [
+  {
+   "name": "Technische Universität Berlin",
+   "n": 14
+  },
+  {
+   "name": "Hochschule für Technik und Wirtschaft Berlin",
+   "n": 8
+  },
+  {
+   "name": "Higher School of Economics",
+   "n": 5
+  },
+  {
+   "name": "Hasso Plattner Institute",
+   "n": 5
+  },
+  {
+   "name": "Freie Universität Berlin",
+   "n": 4
+  },
+  {
+   "name": "Bauman Moscow State Technical University",
+   "n": 4
+  }
+ ],
+ "skills": [
+  {
+   "name": "JavaScript",
+   "n": 235
+  },
+  {
+   "name": "Java",
+   "n": 218
+  },
+  {
+   "name": "PostgreSQL",
+   "n": 205
+  },
+  {
+   "name": "Git",
+   "n": 200
+  },
+  {
+   "name": "SQL",
+   "n": 199
+  },
+  {
+   "name": "Amazon Web Services (AWS)",
+   "n": 190
+  },
+  {
+   "name": "MySQL",
+   "n": 183
+  },
+  {
+   "name": "Docker",
+   "n": 141
+  },
+  {
+   "name": "Kubernetes",
+   "n": 140
+  },
+  {
+   "name": "Linux",
+   "n": 131
+  },
+  {
+   "name": "HTML",
+   "n": 127
+  },
+  {
+   "name": "Python",
+   "n": 122
+  },
+  {
+   "name": "Microservices",
+   "n": 114
+  },
+  {
+   "name": "Node.js",
+   "n": 112
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "n": 299
+  },
+  {
+   "name": "German",
+   "n": 181
+  },
+  {
+   "name": "Russian",
+   "n": 61
+  },
+  {
+   "name": "Spanish",
+   "n": 31
+  },
+  {
+   "name": "French",
+   "n": 28
+  },
+  {
+   "name": "Hindi",
+   "n": 27
+  }
+ ],
+ "notes": {
+  "method": "Live Crustdata person search on 27 Nov 2026: current title contains 'backend engineer', city Berlin, authenticity tier 1 or better, 100+ connections; interns, students and freelancers removed. Every count on the image is from this run and is not a claim any single web page can confirm.",
+  "checked": "Each company shown is a real company with Berlin engineering offices or remote Berlin staff; names and logos match their sites.",
+  "sources": {
+   "HelloFresh": "https://www.hellofresh.com",
+   "N26": "https://n26.com",
+   "GitLab": "https://about.gitlab.com",
+   "SumUp": "https://www.sumup.com",
+   "SoundCloud": "https://soundcloud.com",
+   "Babbel": "https://www.babbel.com",
+   "Qonto": "https://qonto.com",
+   "Delivery Hero": "https://www.deliveryhero.com"
+  }
+ }
+}

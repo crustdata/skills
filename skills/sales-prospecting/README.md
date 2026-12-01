@@ -1,86 +1,85 @@
 # Sales Prospecting
 
-One skill, seven prospecting playbooks: build target lists, rank your accounts, size your market, and get alerted when champions leave your customers. Powered by [Crustdata](https://crustdata.com)'s real-time data on 60M+ companies and 1B+ people.
+Build target lists, rank your accounts, size your market, and find champions who left your customers. Powered by [Crustdata](https://crustdata.com)'s real-time data on 60M+ companies and 1B+ people.
 
 ## What it does
 
-Tell it your goal and it routes to the right playbook:
+Tell it your goal and it picks the playbook:
 
-1. **Find new companies** — a fresh target list from your ICP plus live buying signals
-2. **Lookalikes** — companies that match your best customers' shared traits
-3. **Rank my accounts** — paste a book, territory, or CSV; get back who to work first and why
-4. **Event prospecting** — real sponsor/exhibitor rosters for a conference, ranked into a meet-list
-5. **Expansion radar** — upsell openings inside existing customers: new funding, new execs, new teams, open roles
-6. **TAM builder** — TAM/SAM/SOM from real company counts, not analyst guesses
-7. **Champion tracker** — a list of champions who just left your customers, plus a weekly alert that keeps it running
+1. **Find new companies**: a fresh target list from your ICP plus buying signals
+2. **Lookalikes**: companies that share your best customers' traits
+3. **Rank my accounts**: paste a book, territory, or CSV; get who to work first and why
+4. **Event prospecting**: a conference's real sponsor and exhibitor roster, ranked into a meet-list
+5. **Expansion radar**: upsell openings inside your customers: new funding, new execs, open roles
+6. **TAM builder**: TAM, SAM, and SOM from real company counts
+7. **Champion tracker**: people who just left your customers, and where they went
 
-Every list is scored FIT x TIMING x WARMTH, with the evidence and its date shown on each row. It works from free and low-cost data first and asks before spending credits on contact details.
+Every row is scored FIT x TIMING x WARMTH, with the signal and its date. Each list ends with optional next steps, priced before anything runs: work emails for the people it found (when your plan includes contact data), and a weekly watch for new matches, new champion moves, or new job postings.
 
 ## Example
 
 **Input:**
-> "Rank my accounts and tell me who to work first this week: stripe.com, ramp.com, brex.com, mercury.com, deel.com, gusto.com"
+> "Rank these accounts and tell me who to work first this week: ramp.com, brex.com, deel.com, gusto.com, notreal-xyz-9876.com"
 
 **Output:**
 
 | Account | Why now | Score |
 |---|---|---|
-| Ramp | Fresh raise; fast recent headcount growth | 🔥 |
-| Deel | Recent round; hiring surge across open roles | 🟡 |
-| Mercury | Older funding; steady growth | 🟡 |
-| Stripe | No recent funding signal; flat headcount | ⚪ |
-| ... | ... | ... |
+| Ramp | Series G in Oct 2026; 300+ postings in the last 90 days | 🔥 |
+| Deel | Recent round; hiring across sales and engineering | 🟡 |
+| Gusto | Last raise over a year ago; steady headcount | ⚪ |
+| notreal-xyz-9876.com | Not found, check the domain | n/a |
 
-Plus a "top 5 this week" shortlist and, on request, the right people to contact at each hot account.
+Plus a "top 5 this week" shortlist and, if you want them, the right people at each hot account.
 
 ## How it works
 
-1. **Resolves your inputs** — company names, domains, or a pasted CSV — against Crustdata's company database (free identity resolution; anything that can't be resolved is flagged, never silently dropped)
-2. **Runs iterative filtered searches** across companies, people, and job postings, refining in rounds using real signals: funding recency, headcount growth, hiring surges, job changes
-3. **Scores and ranks** with the evidence shown, then hands off — a spreadsheet, CSV export for your sequencer or CRM, or a deep-dive via the account-research skill
-
-## Works well with
-
-- **icp-builder** — define your ICP and personas once; this skill picks the config up automatically
-- **account-research** — deep-dive any account this skill surfaces
-
-Both are optional. With no config present, the skill just asks two quick questions and runs.
+1. **Resolves your inputs**: names, domains, or a CSV, matched against Crustdata's company database. Anything that can't be matched is flagged.
+2. **Searches in rounds**: companies, people, and job postings, refined on real signals such as funding recency, headcount growth, hiring, and job changes.
+3. **Scores and hands off**: a ranked table with evidence, then a CSV for your sequencer or CRM, a spreadsheet, or a deep-dive with **account-research**.
 
 ## Setup
 
-### Claude.ai (web) or Claude Desktop (macOS/Windows)
+### Claude.ai (web), Claude Desktop, or Cowork
 
-1. Go to **Customize > Connectors > Add custom connector**
-2. Paste `https://install.crustdata.com/mcp` and click **Add** ([step-by-step guide](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-integrations-using-remote-mcp))
-3. Download the [`.skill` file](https://github.com/crustdata/skills/releases) and upload it to your project
-4. Ask Claude: "Build me a list of target companies" or "Rank my accounts" and paste your list
+1. Open **Customize** in the left sidebar, then the **Plugins** tab
+2. Click **Add**, then **Add marketplace**
+3. Enter the repository `crustdata/skills` and install the **Crustdata** plugin ([step-by-step guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude))
+4. Go to **Customize > Connectors > Add custom connector**
+5. Paste `https://mcp.crustdata.com/mcp` and click **Add**, then sign in when asked
+6. Ask: "Rank these accounts: ramp.com, brex.com, deel.com"
 
 ### Claude Code (CLI)
 
-1. Add the Crustdata MCP server: `claude mcp add --transport http crustdata https://install.crustdata.com/mcp`
-2. Ask: `/sales-prospecting who should I prospect this week?`
+1. Run `claude plugin marketplace add crustdata/skills`
+2. Run `claude plugin install crustdata@crustdata-plugin`
+3. Run `claude mcp add --transport http crustdata https://mcp.crustdata.com/mcp`
+4. Ask: "Find companies like notion.so and figma.com"
 
 ## Crustdata tools used
 
-All tools run inside `execute({ code })` scripts via `callTool("<tool>", params)`.
-
-| Tool | What it does | Cost |
+| Tool | What it does | Expected cost |
 |------|-------------|------|
-| `company_identify` | Resolves names/domains to company records | Free |
-| `company_autocomplete` / `person_autocomplete` | Resolves exact filter values | Free |
-| `company_search` | Filtered company lists, market counts, lookalike traits | ~0.03 cr/result |
-| `person_search` | Buyers, new hires, job-change tracking | ~0.03 cr/result |
-| `job_search` | Open roles and hiring signals | ~0.03 cr/result; counts near-free |
-| `web_search_live` | Event rosters, market-size cross-checks | 1 cr/query |
-| `web_enrich_live` | Fetches sponsor/exhibitor pages | 1 cr/page |
-| `social_post_search_live` | People posting about an event or topic | 1 cr/post |
-| `person_contact_enrich` | Emails and phones (opt-in, cost-confirmed first) | Up to 5 cr/person |
-| `company_enrich` | Deep company data (opt-in) | 2 cr/match; +2 if technographics returned |
+| `crustdata_company_identify_v2` | Matches names and domains to companies | 0.2 credits per company |
+| `crustdata_company_search_db_v2` | Company lists, account data, market counts | 0.43 to 0.83 credits per company (count queries bill 1 result) |
+| `crustdata_people_search_db_v2` | Buyers, new execs, champion moves | 0.23 credits per profile |
+| `crustdata_job_search` | Open-role counts per account | Free (counts only) |
+| `crustdata_autocomplete_company_v2` / `crustdata_autocomplete_person_v2` | Exact filter values | Free |
+| `crustdata_web_search_v2` | Event rosters, analyst market sizes | 1 credit per 10 results |
+| `crustdata_web_fetch_v2` | Reads sponsor and exhibitor pages | 1 credit per page |
+| `crustdata_social_post_search` | People posting about an event | 0.5 credits per post |
+| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for the people you pick (optional; offered only when your plan includes it) | 1 credit per person found |
+| `crustdata_watch_create` | Weekly alerts (optional) | 0.5 per new person or posting, 2 per new company |
 
-Champion-tracker alerts use Crustdata's watcher API: the first run is a free baseline, then 0.5 credits per new champion found. The skill shows you the exact request and only creates the alert when you say yes.
+Expected costs are standard list prices; your plan's rates may differ, and the skill quotes your rates before it spends. Calls that return nothing are free. Typical runs: ranking 20 accounts about 13 credits, a 25-company list after two 10-row refine rounds, with 50 buyers, about 50 credits, a 3-layer TAM about 3 credits.
+
+## Related skills
+
+- **icp-builder**: define your ICP once; this skill reads the config automatically
+- **account-research**: deep-dive any account this skill surfaces
 
 ## Evals
 
-Test cases in [`evals/evals.json`](./evals/evals.json) cover list building with iterative refinement, account ranking, market sizing with verifiable counts, champion tracking with alert setup, and running standalone with no saved config.
+Test cases in [`evals/evals.json`](./evals/evals.json) cover list building with refinement, account ranking, market sizing, champion tracking with a watch, the contact-access check, and running with no config.
 
 See [SKILL.md](./SKILL.md) for the full methodology.

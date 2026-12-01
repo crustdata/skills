@@ -1,0 +1,173 @@
+{
+ "icp": {
+  "categories": [
+   "Developer Tools",
+   "Developer APIs",
+   "Developer Platform"
+  ],
+  "rounds": [
+   "series_a",
+   "series_b"
+  ],
+  "country": "USA",
+  "minGrowth6m": 20,
+  "headcount": [
+   20,
+   1000
+  ]
+ },
+ "accounts_total": 47,
+ "stages": {
+  "accounts": 1.44,
+  "buyers": 0.84,
+  "contacts": 6.0
+ },
+ "spent": 8.28,
+ "ran": "2026-11-27",
+ "notes": {
+  "checked_on": "2026-11-27",
+  "run": "Stage 1 (accounts): the target-accounts ICP run, US devtools at Series A or B, 47 matches, 1.44 credits; off-ICP and unsourced accounts removed. Stage 2 (buyers): CTO, VP Engineering and Head of Engineering titles at 14 accounts, 27 profiles, 0.84 credits; Field CTOs removed. Stage 3 (contacts): business emails for 6 buyers, 6 credits.",
+  "rule": "Each buyer's current title and each signal in an opener was checked on the open web; links in rows[].sources. Emails are masked in the image and in this public copy.",
+  "dropped": "Sent: its CTO's only business email was on an old employer's domain (ambra.app), so that run dropped the row. The skill now keeps such an email and flags that its domain differs. Parallel Web Systems: its Head of Engineering could not be confirmed on the web.",
+  "numbers": "Headcount, 6-month growth and open roles (postings in the last 60 days) are Crustdata data on 2026-11-27. Funding is from the linked sources.",
+  "drafts": "Printed here as examples, not created in any mailbox. With Gmail connected, the skill saves them as drafts; it never sends."
+ },
+ "rows": [
+  {
+   "account": {
+    "name": "Blitzy",
+    "domain": "blitzy.com",
+    "headcount": 242,
+    "growth_6m": 124,
+    "round": "Series A",
+    "round_usd": 200000000,
+    "round_date": "2026-05-05",
+    "open_roles": 42
+   },
+   "buyer": {
+    "name": "Sid Pardeshi",
+    "title": "Co-founder and CTO",
+    "email": "s•••@blitzy.com"
+   },
+   "opener": "Congrats on the $200M raise. 42 open roles says the team is scaling fast.",
+   "draft": {
+    "subject": "Blitzy and [your product]",
+    "body": "Hi Sid,\n\nCongrats on the $200M raise. 42 open roles says the team is scaling fast.\n\nTeams growing this fast usually hit [the problem your product solves] first. [Your product] helps with that in [one concrete result].\n\nWorth a 15-minute look next week?\n\n[Your name]"
+   },
+   "verified": true,
+   "sources": [
+    "https://roundos.ai/funding/deals/blitzy-blitzycom-2026-05-05"
+   ],
+   "source": "Profile and Blitzy's About page name him co-founder and CTO; $200M round May 5 2026."
+  },
+  {
+   "account": {
+    "name": "E2B",
+    "domain": "e2b.dev",
+    "headcount": 55,
+    "growth_6m": 77,
+    "round": "Series A",
+    "round_usd": 21000000,
+    "round_date": "2025-07-28",
+    "open_roles": 11
+   },
+   "buyer": {
+    "name": "Tomas Valenta",
+    "title": "Co-founder and CTO",
+    "email": "t•••@e2b.dev"
+   },
+   "opener": "E2B grew 77% in six months. How is the sandbox infra keeping up?",
+   "draft": {
+    "subject": "E2B and [your product]",
+    "body": "Hi Tomas,\n\nE2B grew 77% in six months. How is the sandbox infra keeping up?\n\nTeams growing this fast usually hit [the problem your product solves] first. [Your product] helps with that in [one concrete result].\n\nWorth a 15-minute look next week?\n\n[Your name]"
+   },
+   "verified": true,
+   "sources": [
+    "https://www.insightpartners.com/ideas/e2b-raises-a-21m-series-a-to-offer-cloud-for-ai-agents-to-fortune-100/"
+   ],
+   "source": "E2B's own post calls him 'our CTO'; Czech press (Apr 2026) names him co-founder with Vaclav Mlejnsky."
+  },
+  {
+   "account": {
+    "name": "Vapi",
+    "domain": "vapi.ai",
+    "headcount": 152,
+    "growth_6m": 52,
+    "round": "Series B",
+    "round_usd": 50000000,
+    "round_date": "2026-05-12",
+    "open_roles": 4
+   },
+   "buyer": {
+    "name": "Nikhil Gupta",
+    "title": "Co-founder and CTO",
+    "email": "n•••@vapi.ai"
+   },
+   "opener": "Congrats on the $50M Series B and a billion calls on Vapi.",
+   "draft": {
+    "subject": "Vapi and [your product]",
+    "body": "Hi Nikhil,\n\nCongrats on the $50M Series B and a billion calls on Vapi.\n\nTeams growing this fast usually hit [the problem your product solves] first. [Your product] helps with that in [one concrete result].\n\nWorth a 15-minute look next week?\n\n[Your name]"
+   },
+   "verified": true,
+   "sources": [
+    "https://vapi.ai/blog/series-b"
+   ],
+   "source": "Series A coverage (Dec 2024) and his posts name him co-founder and CTO; Series B and 1 billion calls from Vapi's blog, May 12 2026."
+  },
+  {
+   "account": {
+    "name": "Greptile",
+    "domain": "greptile.com",
+    "headcount": 45,
+    "growth_6m": 61,
+    "round": "Series B",
+    "round_usd": 50000000,
+    "round_date": "2026-08-31",
+    "open_roles": 14
+   },
+   "buyer": {
+    "name": "Soohoon Choi",
+    "title": "Co-founder and CTO",
+    "email": "s•••@greptile.com"
+   },
+   "opener": "Congrats on the $50M Series B. 14 open roles on a 45-person team is a big push.",
+   "draft": {
+    "subject": "Greptile and [your product]",
+    "body": "Hi Soohoon,\n\nCongrats on the $50M Series B. 14 open roles on a 45-person team is a big push.\n\nTeams growing this fast usually hit [the problem your product solves] first. [Your product] helps with that in [one concrete result].\n\nWorth a 15-minute look next week?\n\n[Your name]"
+   },
+   "verified": true,
+   "sources": [
+    "https://x.com/greptile/status/2112193902555898208"
+   ],
+   "source": "Profile and YC founder directory name him co-founder and CTO; Series B from Greptile's own announcement."
+  },
+  {
+   "account": {
+    "name": "Firecrawl",
+    "domain": "firecrawl.dev",
+    "headcount": 62,
+    "growth_6m": 35,
+    "round": "Series B",
+    "round_usd": 75000000,
+    "round_date": "2026-09-22",
+    "open_roles": 8
+   },
+   "buyer": {
+    "name": "Nicolas Silberstein Camara",
+    "title": "Co-founder and CTO",
+    "email": "n•••@firecrawl.dev"
+   },
+   "opener": "Congrats on the $75M Series B and the Alexandria launch in September.",
+   "draft": {
+    "subject": "Firecrawl and [your product]",
+    "body": "Hi Nicolas,\n\nCongrats on the $75M Series B and the Alexandria launch in September.\n\nTeams growing this fast usually hit [the problem your product solves] first. [Your product] helps with that in [one concrete result].\n\nWorth a 15-minute look next week?\n\n[Your name]"
+   },
+   "verified": true,
+   "sources": [
+    "https://dealroom.co/news/155341-firecrawl-raises-75m-series-b-to-build-a-knowledge-library-for-ai-agents/",
+    "https://launchmeloud.com/companies/firecrawl"
+   ],
+   "source": "Podcast (Aug 2026) and founder listing name him co-founder and CTO; $75M Series B and Alexandria launch Sep 22 2026."
+  }
+ ]
+}

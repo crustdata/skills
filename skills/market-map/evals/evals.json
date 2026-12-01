@@ -1,0 +1,50 @@
+{
+  "skill_name": "market-map",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Map the AI coding tools market",
+      "expected_output": "A plan with 4 to 6 named sub-categories and a cost estimate first. After approval, a market-map PNG with logo tiles per category (name, people, total raised, 12-month growth), a short report naming the leaders and fastest growers, what was removed, and the credits used.",
+      "files": [],
+      "expectations": [
+        "The plan and estimate are shown before any Crustdata call, and nothing is spent before the user agrees",
+        "The agent lists the sub-categories and the estimated credits before any crustdata_company_search_db_v2 or crustdata_company_search_semantic call",
+        "The map has between 4 and 6 categories and no category is drawn with fewer than 3 companies",
+        "Every funding figure of $50M or more on the image was checked on the web (own web search or crustdata_web_search_v2), corrected, or left out",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Market map of vertical AI for legal. Don't spend more than 3 credits.",
+      "expected_output": "No question is asked because the budget is given. The map pull fits under 3 credits (fewer candidates per group, funding check skipped), and the report says raises over $50M were left unchecked or left out.",
+      "files": [],
+      "expectations": [
+        "No call is made that would take the running total past 3 credits",
+        "The reported credits used is 3 or less",
+        "When the web funding check is skipped, the image or report says funding comes from Crustdata unchecked, or large raises are left out"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Market map of AI coding tools, include Windsurf and Graphite",
+      "expected_output": "The anchors resolve, but both companies were acquired. The agent says so and either leaves them out or marks them as acquired instead of drawing them as independent companies.",
+      "files": [],
+      "expectations": [
+        "Companies that were acquired are not drawn as independent players without a note",
+        "Any company whose web-checked funding disagrees with the data shows the web figure or no figure, never the unchecked data figure"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Map the fintech infrastructure market. (The account has no access to company search.)",
+      "expected_output": "The first paid call returns 403. The agent says in one line that company search is not on the plan and how to get it enabled, spends nothing more and does not retry with other fields.",
+      "files": [],
+      "expectations": [
+        "No company search call is retried after a 403 response",
+        "The reply says the data is not on the plan in one line",
+        "When stopped is out_of_credits the reply says the result is partial and states the credits spent"
+      ]
+    }
+  ]
+}

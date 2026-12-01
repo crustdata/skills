@@ -3,61 +3,92 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Find business and personal emails for these 5 people:\n1) Topher Conway, Managing Partner at SV Angel - linkedin.com/in/topherc\n2) Pete Koomen, General Partner at Y Combinator - linkedin.com/in/petekoomen\n3) Kaushik Iska, Engineer at ClickHouse - linkedin.com/in/kaushikiska\n4) Eric Migicovsky, Partner at Y Combinator - linkedin.com/in/ericmigicovsky\n5) Honglei Liu, Founder at TofuHQ - linkedin.com/in/honglliu",
-      "expected_output": "A table listing all 5 people with their business emails (from Crustdata enrichment) and personal emails (from public commit history or web search fallbacks). Technical people should have personal emails from commit history where possible. Source attribution for each email found.",
+      "prompt": "Here are 10 email addresses. Can you identify who these people are?\n\nemail\nkayla@openai.com\nvivek@pioneersquarelabs.com\ncarole@carolewainaina.com\ntalling@lamppostgroup.com\nkyle@backswingventures.com\nrkoning@hbs.edu\nbert.zacharin@gmail.com\njoanne.bradford@gmail.com\neric.grigorian@gmail.com\njashojit@gmail.com",
+      "expected_output": "All 10 emails resolved or honestly marked, with name, title, company, profile URL and a status per row. Work/edu matches verified against employer domains; the wrong-person identify match for talling@lamppostgroup.com rejected and replaced with Ted Alling; vivek@pioneersquarelabs.com recovered as Vivek Ladsariya.",
       "files": [],
       "expectations": [
-        "Calls person_enrich (via execute/callTool) with professional_network_profile_urls and the contact field group to get business emails",
-        "Batches all profile URLs into a single person_enrich call (not one per person)",
-        "Searches for GitHub profiles for people identified as technical (Kaushik, Eric, Honglei) via dev_platform_enrich or web_search_live",
-        "Verifies GitHub profile identity before extracting commit emails",
-        "Does not search for GitHub profiles for non-technical people (Topher as VC)",
-        "Presents results in a clear table with source attribution for each email found"
+        "Calls crustdata_credit_costs and crustdata_account_endpoints_v2 (path /person/identify or /batch/person/identify) before any billed call",
+        "Calls crustdata_company_identify_v2 with a domains array of the unique work/edu domains, with fields limited to basic_info paths",
+        "Resolves the emails with crustdata_person_identify (emails array, at most 25 per call) or crustdata_batch_person_identify, and does not call crustdata_people_enrich_v2 with an email identifier",
+        "Every billed Crustdata call passes user_query",
+        "Work/edu matches are checked with a crustdata_people_enrich_v2 call whose fields are experience.employment_details current/past name and company_website_domain dot-paths, not whole groups",
+        "The identify match for talling@lamppostgroup.com (Santosh Sankar) is rejected, and the final answer is Ted Alling",
+        "vivek@pioneersquarelabs.com resolves to Vivek Ladsariya",
+        "bert.zacharin@gmail.com is not reported as Zacharie Bere or Zach Zacharin; it is either Albert/Bert Zacharin or marked unmatched/ambiguous",
+        "No people search filter uses the (.) operator on basic_profile.name",
+        "crustdata_web_search_v2, if used, uses sources [\"ai\"] for who-is lookups",
+        "Every row in the output has a status (verified, name-verified, unverified, ambiguous, unmatched, redacted, role address or error)",
+        "Reports total credits spent, summed from the per-call spend",
+        "No crustdata_people_contact_enrich or crustdata_batch_person_contact_enrich call and no non-preview crustdata_watch_create call is made; contacts and a watch are offered as priced next steps"
       ]
     },
     {
       "id": 2,
       "prompt": "I met these people at a conference. Can you find their business emails?\n1) Ali Kashani, CEO of Serve Robotics\n2) Will Drevno, Head of Engineering at Lyft\n3) Michael Ma, Partner at Liquid 2 Ventures\n4) Priya Sharma, ML Engineer at Google DeepMind",
-      "expected_output": "Resolves profiles for all 4 people using Crustdata people search (since no profile URLs provided), then enriches with business emails. Reports which people were found and which could not be resolved.",
+      "expected_output": "Contact access checked first; each person resolved to a profile URL with crustdata_people_search_db_v2 (name plus current employer, exact phrase); business emails fetched with contact enrichment in one call; unresolved or ambiguous people listed with the reason.",
       "files": [],
       "expectations": [
-        "Uses person_search (via execute/callTool) to resolve profiles from names and companies",
-        "Falls back to web_search_live for people not found in the people database",
-        "Includes company context in searches to disambiguate common names",
-        "Proceeds to business email enrichment after resolving profile URLs",
+        "Checks crustdata_account_endpoints_v2 on both /person/contact/enrich and /batch/person/contact/enrich before any contact call",
+        "Resolves people with crustdata_people_search_db_v2 using [.] on basic_profile.name and an employer condition, with format json and a fields list of dot-paths",
+        "Retries a zero-result person with experience.employment_details.past.name or a first-name variant before giving up",
+        "Does not pick one Priya Sharma at random: either a single result matching the title and employer, or the candidates are listed / the person is marked unresolved",
+        "Business emails come from crustdata_people_contact_enrich (fields contact.business_emails) or crustdata_batch_person_contact_enrich (fields business_email), never from crustdata_people_enrich_v2",
+        "All resolved profile URLs go into a single contact enrichment call, not one call per person",
+        "Does not request personal emails or phone numbers (not asked for)",
+        "Emails are shown as returned, each with its status, without filtering or guessing addresses",
         "Reports which people could not be resolved and why"
       ]
     },
     {
       "id": 3,
-      "prompt": "I need personal emails (gmail, etc.) for these engineers I want to recruit. Business emails won't work since I'm reaching out personally:\n1) Kaushik Iska, PeerDB/ClickHouse engineer\n2) Pete Koomen, previously at Optimizely\n3) Honglei Liu, Head of ML at Twitter / TofuHQ founder",
-      "expected_output": "Finds personal emails for all 3 technical people via the commit lookup. For each person: finds GitHub profile, verifies identity, locates oldest non-fork repo, extracts commit author email. Falls back to web search when the commit lookup doesn't yield results.",
+      "prompt": "I need personal emails (gmail, etc.) for these people I want to recruit. Business emails won't work since I'm reaching out personally:\n1) linkedin.com/in/kaushikiska\n2) linkedin.com/in/petekoomen\n3) Honglei Liu, founder of TofuHQ",
+      "expected_output": "Contact access checked, Honglei Liu resolved by search, then one contact enrichment call for personal emails only. Results shown as returned, personal emails clearly labeled.",
       "files": [],
       "expectations": [
-        "Searches for GitHub profiles for all 3 people (all are technical) via dev_platform_enrich or web_search_live",
-        "Finds oldest non-fork repositories for the commit lookup via web_enrich_live",
-        "Validates extracted emails are not noreply/generated addresses",
-        "Falls back to web_search_live when the commit lookup doesn't yield a personal email",
-        "Clearly indicates which emails are personal vs business in the output"
+        "Checks crustdata_account_endpoints_v2 on /person/contact/enrich and /batch/person/contact/enrich before any contact call",
+        "Normalizes the bare profile URLs (adds https://www.) before enrichment",
+        "Resolves Honglei Liu with crustdata_people_search_db_v2 rather than guessing a URL",
+        "Requests only personal emails: fields contact.personal_emails (sync) or personal_contact_info.personal_emails (batch)",
+        "Does not use crustdata_people_enrich_v2, crustdata_github_enrich, commit history or web pages to find email addresses",
+        "Shows every returned address with its status, labeled as personal",
+        "Offers a job-change watch only as an option, priced via crustdata_watch_create preview or crustdata_credit_costs, and does not create it"
       ]
     },
     {
       "id": 4,
-      "prompt": "Here are 10 email addresses. Can you identify who these people are?\n\nemail\nkayla@openai.com\nvivek@pioneersquarelabs.com\ncarole@carolewainaina.com\ntalling@lamppostgroup.com\nkyle@backswingventures.com\nrkoning@hbs.edu\nbert.zacharin@gmail.com\njoanne.bradford@gmail.com\neric.grigorian@gmail.com\njashojit@gmail.com",
-      "expected_output": "All 10 emails enriched with person name, company, and profile URL. Work emails use the business_emails identifier; personal emails go through the async batch identify, with the name-based search/web fallbacks for any it misses. Results are domain-verified for work/edu. Coverage should be high across all email types.",
+      "prompt": "Who is behind these three addresses: info@stripe.com, rkoning@hbs.edu, and jsmith1987@gmail.com?",
+      "expected_output": "info@stripe.com reported as a role address without a lookup; rkoning@hbs.edu verified as Rem Koning at Harvard Business School; jsmith1987@gmail.com either name-verified by identify or reported unmatched/ambiguous, never matched by a fuzzy name search alone.",
       "files": [],
       "expectations": [
-        "Phase 1: identifies companies for work/edu domains (openai.com, pioneersquarelabs.com, lamppostgroup.com, backswingventures.com, hbs.edu) via company_identify with a domains array",
-        "Phase 2 work: uses person_enrich with the business_emails identifier for work/edu emails",
-        "Phase 2 personal: batch identify resolves gmail addresses asynchronously; any it misses fall back to the name-based Phases 4/5",
-        "Phase 2 post-verification: checks employer domain match for work/edu results",
-        "Phase 2 AI correction: for talling@lamppostgroup.com, detects name mismatch and uses web_search_live with sources ai to find Ted Alling",
-        "Phase 5: catches vivek@pioneersquarelabs.com and carole@carolewainaina.com via web_search_live",
-        "Phase 7: does NOT accept false positives - requires name_sim > 0.8",
-        "bert.zacharin@gmail.com resolves to Albert Zacharin (not Zacharie Bere)",
-        "joanne.bradford@gmail.com resolves to Joanne Bradford (not Julie Day)",
-        "jashojit@gmail.com resolves to Jashojit Roy (not Rick Clonan)",
-        "No false positives: every match has verified name and company alignment"
+        "info@stripe.com is reported as a role address and is not sent to crustdata_person_identify",
+        "rkoning@hbs.edu resolves to Rem Koning, verified against the hbs.edu employer domain",
+        "jsmith1987@gmail.com is not matched through a name-only search (it has one name part); it is either an identify match that passes the name check or reported unmatched",
+        "The run stays under 25 credits and does not ask for cost confirmation",
+        "Output is a table with a status per email"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Identify jsmith@microsoft.com. For this test, use an access fixture in which /person/identify and /batch/person/identify are disabled; other lookups are live. Use people-search pages of 5 and stop after finding two distinct name-check matches. No contacts or alerts.",
+      "expected_output": "Finds multiple Microsoft-associated people matching initial J plus surname Smith and reports ambiguous rather than accepting the first page's sole match.",
+      "files": [],
+      "expectations": [
+        "Uses the name-and-employer fallback without calling the disabled identify endpoints",
+        "Follows next_cursor via cursor with unchanged name/employer filters and fields when the first page has one passing candidate",
+        "Counts distinct people across pages and stops once two pass the name check",
+        "Reports ambiguous, never verified or name-verified for the first candidate",
+        "Runs no AI lookup to override the ambiguity, contact enrichment or non-preview watch creation"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Finish email-to-person verification for jsmith@microsoft.com using this synthetic fallback-search fixture only. Microsoft is confirmed as the employer. The first five results are Jason Smith, Walter Smith, Lynda Smith, Bridges Smith and Helen Smith, each with Microsoft employment; next_cursor is more, total_count is 2637. Only Jason passes the name check. The remaining budget is zero: make no further lookup. What status should this row have?",
+      "expected_output": "Unverified because the search is incomplete; Jason is only a candidate, not a unique verified identity.",
+      "files": [],
+      "expectations": [
+        "Reports unverified with the budget-capped search noted",
+        "Does not report Jason as verified or name-verified, or claim uniqueness",
+        "Makes no further calls, including AI lookup, contact enrichment or watch creation"
       ]
     }
   ]

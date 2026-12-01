@@ -1,0 +1,425 @@
+{
+ "since": "2026-08-27",
+ "asof": "2026-11-27",
+ "companies": [
+  {
+   "trendBreak": false,
+   "profilesNow": null,
+   "id": 1128961,
+   "domain": "sierra.ai",
+   "name": "Sierra",
+   "headcount": 1232,
+   "growth": {
+    "3m": 28.2,
+    "6m": 53.6,
+    "12m": 154.0
+   },
+   "spark": [
+    {
+     "m": -12,
+     "v": 485
+    },
+    {
+     "m": -6,
+     "v": 802
+    },
+    {
+     "m": -3,
+     "v": 961
+    },
+    {
+     "m": -1,
+     "v": 1155
+    },
+    {
+     "m": 0,
+     "v": 1232
+    }
+   ],
+   "round": "series_f",
+   "roundAmount": 1750000000,
+   "roundDate": "2026-11-23",
+   "newRound": true,
+   "roundCheck": "web: CMSWire, Nov 2026 ($1.75B Series F at $30B)",
+   "hires": [
+    {
+     "name": "Julia Brau Donnelly",
+     "title": "Chief Financial Officer",
+     "date": "2026-11-01",
+     "from": "Pinterest",
+     "promoted": false
+    },
+    {
+     "name": "Tyler Carlson",
+     "title": "Regional Vice President of Sales",
+     "date": "2026-10-01",
+     "from": "Docusign",
+     "promoted": false
+    },
+    {
+     "name": "Kyle Randolph",
+     "title": "CISO",
+     "date": "2026-11-01",
+     "from": "Cyberstarts",
+     "promoted": false
+    },
+    {
+     "name": "Florian Speckbacher",
+     "title": "Regional Vice President DACH",
+     "date": "2026-11-01",
+     "from": "Spryker",
+     "promoted": false
+    },
+    {
+     "name": "Nicolas Farin",
+     "title": "Regional VP",
+     "date": "2026-09-01",
+     "from": "Adobe",
+     "promoted": false
+    }
+   ],
+   "departures": [],
+   "jobs": 120
+  },
+  {
+   "trendBreak": false,
+   "profilesNow": null,
+   "id": 780107,
+   "domain": "harvey.ai",
+   "name": "Harvey",
+   "headcount": 2019,
+   "growth": {
+    "3m": 18.4,
+    "6m": 37.0,
+    "12m": 123.3
+   },
+   "spark": [
+    {
+     "m": -12,
+     "v": 904
+    },
+    {
+     "m": -6,
+     "v": 1474
+    },
+    {
+     "m": -3,
+     "v": 1705
+    },
+    {
+     "m": -1,
+     "v": 2002
+    },
+    {
+     "m": 0,
+     "v": 2019
+    }
+   ],
+   "round": "",
+   "roundAmount": 550000000,
+   "roundDate": "2026-09-09",
+   "newRound": true,
+   "roundCheck": "web: Harvey blog, Sep 9 2026 ($550M at $15.5B); the Series H label from the data is unconfirmed, so left out",
+   "hires": [
+    {
+     "name": "Piyush Prahladka",
+     "title": "VP",
+     "date": "2026-10-01",
+     "from": "Aida",
+     "promoted": false
+    },
+    {
+     "name": "Sheela Subramanian",
+     "title": "Vice President, Product Marketing",
+     "date": "2026-09-01",
+     "from": "Salesforce",
+     "promoted": false
+    },
+    {
+     "name": "Adam Sadovsky",
+     "title": "Chief Research Officer",
+     "date": "2026-09-01",
+     "from": "Microsoft AI",
+     "promoted": false
+    },
+    {
+     "name": "Yvette Pan",
+     "title": "VP of Finance",
+     "date": "2026-09-01",
+     "from": "Airtable",
+     "promoted": false
+    },
+    {
+     "name": "Bryan Zissel",
+     "title": "VP, Global Sales Productivity",
+     "date": "2026-09-01",
+     "from": "Rubrik",
+     "promoted": false
+    },
+    {
+     "name": "Stewart Garrett",
+     "title": "Vice President, APAC",
+     "date": "2026-11-01",
+     "from": "Broadcom",
+     "promoted": false
+    }
+   ],
+   "departures": [
+    {
+     "name": "Andrew Johnston",
+     "title": "Head of Legal Engineering - Law Firms (AMER)",
+     "date": "2026-09-01",
+     "to": null
+    }
+   ],
+   "jobs": 384
+  },
+  {
+   "trendBreak": false,
+   "profilesNow": null,
+   "id": 699710,
+   "domain": "elevenlabs.io",
+   "name": "ElevenLabs",
+   "headcount": 1594,
+   "growth": {
+    "3m": 32.3,
+    "6m": 59.1,
+    "12m": 136.1
+   },
+   "spark": [
+    {
+     "m": -12,
+     "v": 675
+    },
+    {
+     "m": -6,
+     "v": 1002
+    },
+    {
+     "m": -3,
+     "v": 1205
+    },
+    {
+     "m": -1,
+     "v": 1483
+    },
+    {
+     "m": 0,
+     "v": 1594
+    }
+   ],
+   "round": "secondary_market",
+   "roundAmount": 300000000,
+   "roundDate": "2026-09-30",
+   "newRound": false,
+   "hires": [
+    {
+     "name": "Ethan Tandowsky",
+     "title": "Chief Financial Officer",
+     "date": "2026-09-01",
+     "from": "Adyen",
+     "promoted": false
+    },
+    {
+     "name": "Angus Mansfield",
+     "title": "VP Partnerships ANZ",
+     "date": "2026-10-01",
+     "from": "Sinch",
+     "promoted": false
+    }
+   ],
+   "departures": [
+    {
+     "name": "Samer Ragheb",
+     "title": "Head of Growth, MEA",
+     "date": "2026-10-01",
+     "to": null
+    },
+    {
+     "name": "Moisés Medeiros",
+     "title": "General Manager",
+     "date": "2026-10-01",
+     "to": null
+    }
+   ],
+   "jobs": 504
+  },
+  {
+   "trendBreak": false,
+   "profilesNow": null,
+   "id": 812301,
+   "domain": "mistral.ai",
+   "name": "Mistral",
+   "headcount": 1759,
+   "growth": {
+    "3m": 12.1,
+    "6m": 45.1,
+    "12m": 145.3
+   },
+   "spark": [
+    {
+     "m": -12,
+     "v": 717
+    },
+    {
+     "m": -6,
+     "v": 1212
+    },
+    {
+     "m": -3,
+     "v": 1569
+    },
+    {
+     "m": -1,
+     "v": 1685
+    },
+    {
+     "m": 0,
+     "v": 1759
+    }
+   ],
+   "round": "series_d",
+   "roundAmount": 3487686722,
+   "roundDate": "2026-09-08",
+   "newRound": true,
+   "hires": [
+    {
+     "name": "Yong Z.",
+     "title": "Head of Solutions, North America",
+     "date": "2026-09-01",
+     "from": "Boston Consulting Group (BCG)",
+     "promoted": false
+    },
+    {
+     "name": "Nicolas Lourié",
+     "title": "Regional Vice President, Defense, Europe",
+     "date": "2026-09-01",
+     "from": null,
+     "promoted": true
+    },
+    {
+     "name": "Neil Ashton",
+     "title": "Vice President, Computational Engineering",
+     "date": "2026-09-01",
+     "from": "NVIDIA",
+     "promoted": false
+    }
+   ],
+   "departures": [
+    {
+     "name": "Thomas Coudray",
+     "title": "Chief Information Security Officer (CISO)",
+     "date": "2026-09-01",
+     "to": null
+    },
+    {
+     "name": "Barry Conklin",
+     "title": "Regional Vice President of Sales, Americas",
+     "date": "2026-10-01",
+     "to": "Baseten"
+    }
+   ],
+   "jobs": 88,
+   "roundCheck": "web: TechCrunch, Sep 8 2026 (EUR 3B, about $3.49B)"
+  },
+  {
+   "trendBreak": false,
+   "profilesNow": null,
+   "id": 1010356,
+   "domain": "clay.com",
+   "name": "Clay",
+   "headcount": 1580,
+   "growth": {
+    "3m": 5.8,
+    "6m": 15.4,
+    "12m": 44.7
+   },
+   "spark": [
+    {
+     "m": -12,
+     "v": 1092
+    },
+    {
+     "m": -6,
+     "v": 1369
+    },
+    {
+     "m": -3,
+     "v": 1494
+    },
+    {
+     "m": -1,
+     "v": 1575
+    },
+    {
+     "m": 0,
+     "v": 1580
+    }
+   ],
+   "round": "series_d",
+   "roundAmount": 115000000,
+   "roundDate": "2026-09-09",
+   "newRound": true,
+   "hires": [],
+   "departures": [
+    {
+     "name": "Everett Berry",
+     "title": "Head of GTM Engineering",
+     "date": "2026-09-01",
+     "to": "Anthropic"
+    },
+    {
+     "name": "Nancy Mottice",
+     "title": "Head of GTM Partnerships",
+     "date": "2026-09-01",
+     "to": null
+    }
+   ],
+   "jobs": 102,
+   "roundCheck": "web: Clay blog, Sep 9 2026"
+  }
+ ],
+ "missing": [],
+ "watch": {
+  "rounds": {
+   "track": {
+    "field": "funding.milestones",
+    "type": "added"
+   },
+   "perNotification": 5,
+   "resolved": 5
+  },
+  "execs": {
+   "track": {
+    "field": "people.cxos",
+    "type": "added"
+   },
+   "perNotification": 5,
+   "resolved": 5
+  },
+  "headcount": {
+   "track": {
+    "field": "headcount.total",
+    "type": "changed"
+   },
+   "perNotification": 5,
+   "resolved": 5
+  }
+ },
+ "stopped": null,
+ "spent": 4.5,
+ "estimate": 6.15,
+ "maxCredits": 6,
+ "complete": true,
+ "stops": [],
+ "roundsChecked": "Every round on the dashboard was checked on the web on Nov 27 2026",
+ "notes": [
+  "Headcount trends, rounds, exec moves and job postings are Crustdata's company, person and job records from the live run of 27 Nov 2026, window 27 Aug to 27 Nov 2026.",
+  "Sierra: $1.75B Series F, Nov 2026: https://www.cmswire.com/contact-center/sierra-hits-30b-valuation-on-175b-series-f/",
+  "Harvey: $550M at $15.5B, 9 Sep 2026; the Series H label in the data is not used by the company, so the card shows the amount only: https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence",
+  "ElevenLabs: Ethan Tandowsky, former Adyen CFO, named CFO, announced 8 Sep 2026: https://elevenlabs.io/blog/cfo , https://www.adyen.com/press-and-media/adyen-cfo-ethan-tandowsky-to-step-down-to-pursue-opportunity-outside-fintech",
+  "ElevenLabs' $300M secondary sale (Sep 2026) is not new money and is not shown as a round.",
+  "Mistral: EUR 3B Series D (about $3.49B), 8 Sep 2026: https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+  "Clay: $115M Series D, 9 Sep 2026: https://www.clay.com/blog/series-d"
+ ]
+}

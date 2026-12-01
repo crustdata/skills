@@ -1,0 +1,217 @@
+{
+ "input": {
+  "accounts": [
+   "glean.com",
+   "perplexity.ai",
+   "harvey.ai",
+   "sierra.ai",
+   "openai.com",
+   "mercor.com"
+  ],
+  "fn": "sales",
+  "days": 30,
+  "maxCredits": 6,
+  "pitch": "Want to see how we give GTM teams live data on every account they work?"
+ },
+ "ran": "2026-11-27",
+ "since": "2026-10-28",
+ "function": "sales",
+ "accounts_checked": 6,
+ "with_signals": 6,
+ "spent": 3.0,
+ "metered_credits": 1.8,
+ "counts": {
+  "Glean": {
+   "joined": 3,
+   "jobs": 7,
+   "jobs_prev": 4
+  },
+  "Harvey": {
+   "joined": 7,
+   "jobs": 38,
+   "jobs_prev": 1
+  },
+  "Sierra": {
+   "joined": 16,
+   "jobs": 13,
+   "jobs_prev": 20
+  },
+  "OpenAI": {
+   "joined": 39,
+   "jobs": 85,
+   "jobs_prev": 18
+  },
+  "Perplexity": {
+   "joined": 8,
+   "jobs": 0,
+   "jobs_prev": 7
+  },
+  "Mercor": {
+   "joined": 0,
+   "jobs": 27,
+   "jobs_prev": 27
+  }
+ },
+ "accounts": [
+  {
+   "name": "Glean",
+   "signals": [
+    {
+     "type": "new_leader",
+     "date": "2026-11",
+     "strength": 5,
+     "text": "New VP Sales - Americas",
+     "opener": "Congrats on the new role as VP Sales - Americas at Glean, Ryan. Want to see how we give GTM teams live data on every account they work?",
+     "contact": {
+      "name": "Ryan P.",
+      "title": "VP Sales - Americas"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Harvey",
+   "signals": [
+    {
+     "type": "hiring_spike",
+     "date": "2026-11-27",
+     "strength": 4.75,
+     "text": "38 sales roles posted in 30 days, up from 1",
+     "jobs": 38,
+     "jobs_prev": 1,
+     "opener": "Saw Harvey posted 38 sales roles in the last 30 days, Steve. Want to see how we give GTM teams live data on every account they work?",
+     "contact": {
+      "name": "Steve Zad",
+      "title": "Chief Revenue Officer"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sierra",
+   "signals": [
+    {
+     "type": "funding",
+     "date": "2026-11-23",
+     "strength": 4,
+     "text": "Raised $1.75B Series F",
+     "opener": "Congrats on the $1.75B Series F, Brian. Want to see how we give GTM teams live data on every account they work?",
+     "contact": {
+      "name": "Brian L.",
+      "title": "Vice President, Enterprise Sales"
+     }
+    }
+   ]
+  },
+  {
+   "name": "OpenAI",
+   "signals": [
+    {
+     "type": "funding",
+     "date": "2026-11-06",
+     "strength": 4,
+     "text": "Raised $11B round",
+     "opener": "Congrats on the $11B round, Andreas. Want to see how we give GTM teams live data on every account they work?",
+     "contact": {
+      "name": "Andreas H.",
+      "title": "Vice President Sales, Asia Pacific and Japan"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Perplexity",
+   "signals": [
+    {
+     "type": "new_leader",
+     "date": "2026-11",
+     "strength": 3.5,
+     "text": "New Head of Revenue Operations",
+     "opener": "Congrats on the new role as Head of Revenue Operations at Perplexity, Austin. Want to see how we give GTM teams live data on every account they work?",
+     "contact": {
+      "name": "Austin K.",
+      "title": "Head of Revenue Operations"
+     }
+    },
+    {
+     "type": "new_leader",
+     "date": "2026-11",
+     "strength": 3.5,
+     "text": "New Head of Sales, Enterprise",
+     "opener": "Congrats on the new role as Head of Sales, Enterprise at Perplexity, Aaron. Want to see how we give GTM teams live data on every account they work?",
+     "contact": {
+      "name": "Aaron K.",
+      "title": "Head of Sales, Enterprise"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Mercor",
+   "signals": [
+    {
+     "type": "funding",
+     "date": "2026-11-10",
+     "strength": 4,
+     "text": "Raised $750M Series D",
+     "opener": null
+    }
+   ]
+  }
+ ],
+ "shown": [
+  "Harvey",
+  "Sierra",
+  "OpenAI"
+ ],
+ "notes": {
+  "checks": [
+   {
+    "claim": "Sierra raised a $1.75B Series F at a $30B valuation, announced Nov 23 2026",
+    "sources": [
+     "https://sierra.ai/blog/series-f-30b",
+     "https://www.cmswire.com/contact-center/sierra-hits-30b-valuation-on-175b-series-f/"
+    ]
+   },
+   {
+    "claim": "OpenAI closed about $11B on Nov 6 2026, the first part of a round at a $1.25T valuation",
+    "sources": [
+     "https://gvwire.com/2026/11/06/openai-secures-11-billion-funding-at-1-25-trillion-valuation-bloomberg-news-reports/",
+     "https://unite.ai/openai-secures-11b-in-initial-funding-at-1-25t-valuation",
+     "https://bdnews24.com/business/mkewb2l3ha"
+    ]
+   },
+   {
+    "claim": "Harvey: 38 job postings with a sales title added Oct 28 to Nov 27 2026, against 1 in the 30 days before",
+    "sources": [
+     "Crustdata job data (job_search, metadata.date_added windows, counts in the example run)"
+    ]
+   },
+   {
+    "claim": "Steve Zad is Harvey's Chief Revenue Officer, appointed Aug 4 2026",
+    "sources": [
+     "https://www.harvey.ai/blog/harvey-appoints-steve-zad-as-chief-revenue-officer",
+     "(public LinkedIn profile, checked on the web)"
+    ]
+   },
+   {
+    "claim": "Brian L. is Vice President, Enterprise Sales at Sierra",
+    "sources": [
+     "(public LinkedIn profile, checked on the web) (his own profile)"
+    ]
+   },
+   {
+    "claim": "Andreas H. is Vice President Sales, Asia Pacific and Japan at OpenAI",
+    "sources": [
+     "(public LinkedIn profile, checked on the web) (his own profile)"
+    ]
+   }
+  ],
+  "left_off": [
+   "Glean: the new VP Sales, Americas is sourced only to his own profile, so the row is not on the image.",
+   "Perplexity: the new Head of Enterprise Sales could not be confirmed outside his own profile (one directory still lists him at Zuora), so the row is not on the image.",
+   "Mercor raised a $750M Series D on Nov 10 2026, but no sales leader was found there, so it is not on the image."
+  ],
+  "privacy": "Contacts below C-level are shown as first name and surname initial; Steve Zad is shown in his public role. Profile links above are for review and are redacted in the public copy. No photo or logo URLs are stored here."
+ }
+}

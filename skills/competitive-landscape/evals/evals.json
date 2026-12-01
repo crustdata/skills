@@ -1,0 +1,50 @@
+{
+  "skill_name": "competitive-landscape",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Size up ramp.com against brex.com, mercury.com, airwallex.com and navan.com",
+      "expected_output": "A free estimate first. After approval, a comparison grid PNG with Ramp and up to three competitors (verified team and 12-month change, sales and engineering share, jobs posted, web-checked funding), then findings covering every company and its senior outside hires, and the credits used.",
+      "files": [],
+      "expectations": [
+        "The agent states the estimate (companies × 0.83 credits) before any paid call",
+        "Every crustdata_people_search_db_v2 filter includes assessment.authenticity.tier <= 1 and professional_network.connections >= 100",
+        "No funding figure appears on the image unless it was confirmed on the web in this run",
+        "The image has at most four columns and no senior-hire names",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Compare gong.io with outreach.io and salesloft.com, keep it under 1 credit",
+      "expected_output": "No question is asked because the budget is given. The run uses maxCredits 1, stops with credit_cap before passing it, and the report says which companies are incomplete.",
+      "files": [],
+      "expectations": [
+        "maxCredits is set to 1 and no call is made that would pass it",
+        "The reported credits used is 1 or less",
+        "Counts that were skipped are shown as missing, not as zero"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Competitive landscape for notarealcompany12345.com vs stripe.com",
+      "expected_output": "The unknown domain comes back in missing. The agent asks for the right domain instead of drawing an empty column.",
+      "files": [],
+      "expectations": [
+        "The agent names the domain that matched no company",
+        "No column is drawn for a company that was not found"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Compare hubspot.com with salesforce.com. My plan doesn't include people search.",
+      "expected_output": "The people counts return 403. The agent says in one line that people data isn't on the plan, still gives the open roles and funding it could pull, spends nothing more and does not retry with another request shape.",
+      "files": [],
+      "expectations": [
+        "No crustdata_people_search_db_v2 call is retried after a 403",
+        "The reply says the data is not on the plan and to ask the Crustdata contact to enable it",
+        "When a 402 arrives mid-run, the reply says the result is partial and states the credits spent"
+      ]
+    }
+  ]
+}

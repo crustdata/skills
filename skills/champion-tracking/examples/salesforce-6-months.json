@@ -1,0 +1,158 @@
+{
+ "origin": {
+  "name": "Salesforce",
+  "domain": "salesforce.com"
+ },
+ "senior": true,
+ "since": "2026-05-28",
+ "months": 6,
+ "icp": {
+  "minHeadcount": 100,
+  "maxHeadcount": 5000,
+  "minGrowth6m": 0
+ },
+ "total": 124,
+ "fetched": 124,
+ "complete": true,
+ "moves_found": 17,
+ "fits": 17,
+ "spent": 4.56,
+ "ran": "2026-11-27",
+ "notes": {
+  "checked_on": "2026-11-27",
+  "run": "Alumni mode on salesforce.com, months 6, senior true: 124 people matched (VP or C-level new role, verified profiles). After keeping senior old roles, go-to-market and engineering leadership titles, new companies of 100 to 5,000 people and a real photo, 17 moves were left.",
+  "rule": "The image shows five of those 17, each confirmed on the open web, all into companies that fit the ICP (100 to 5,000 people, not shrinking). Old titles and dates come from each person's own profile.",
+  "shown_on_image": [
+   "Teri H.",
+   "Zane M.",
+   "Lynn K.",
+   "Simon M.",
+   "Adam L."
+  ],
+  "not_confirmed": "Daniel B. (Zeta Global) and Gilles M. (MyUnisoft) returned no public source and were not used.",
+  "numbers": "Growth figures are each new company's 6-month headcount change in Crustdata's company data on 2026-11-27.",
+  "sources": "See moves[].sources and moves[].source."
+ },
+ "moves": [
+  {
+   "name": "Teri H.",
+   "fit": "fit",
+   "fit_reason": "in ICP band, growing",
+   "verified": true,
+   "sources": [
+    "profile link removed in the public copy (private individual)"
+   ],
+   "source": "Iterable's announcement (Aug 3, 2026) and its leadership page name her Chief Revenue Officer; her profile shows EVP Sales and Solutions and CRO Tableau at Salesforce before.",
+   "from": {
+    "company": "Salesforce",
+    "title": "Executive Vice President, Sales and Solutions and CRO Tableau",
+    "until": "2026-08"
+   },
+   "to": {
+    "company": "Iterable",
+    "cid": 631699,
+    "title": "Chief Revenue Officer",
+    "since": "2026-07",
+    "domain": "iterable.com",
+    "headcount": 883,
+    "growth_6m": 3
+   }
+  },
+  {
+   "name": "Zane M.",
+   "fit": "fit",
+   "fit_reason": "in ICP band, growing",
+   "verified": true,
+   "sources": [
+    "profile link removed in the public copy (private individual)"
+   ],
+   "source": "His post announces he joined Iterable as SVP of Customer Success; profile shows SVP Customer Success at Iterable since Oct 2026.",
+   "from": {
+    "company": "Salesforce",
+    "title": "VP, Enterprise Service Cloud",
+    "until": "2026-10"
+   },
+   "to": {
+    "company": "Iterable",
+    "cid": 631699,
+    "title": "SVP, Customer Success",
+    "since": "2026-10",
+    "domain": "iterable.com",
+    "headcount": 883,
+    "growth_6m": 3
+   }
+  },
+  {
+   "name": "Lynn K.",
+   "fit": "fit",
+   "fit_reason": "in ICP band, growing",
+   "verified": true,
+   "sources": [
+    "profile link removed in the public copy (private individual)"
+   ],
+   "source": "Profile headline: SVP, Inside Sales at MNTN. A Salesforce careers post (Jul 2025) names her VP, SMB Sales.",
+   "from": {
+    "company": "Salesforce",
+    "title": "Vice President of Sales, SMB",
+    "until": "2026-09"
+   },
+   "to": {
+    "company": "MNTN",
+    "cid": 632801,
+    "title": "SVP, Inside Sales",
+    "since": "2026-09",
+    "domain": "mountain.com",
+    "headcount": 924,
+    "growth_6m": 12
+   }
+  },
+  {
+   "name": "Simon M.",
+   "fit": "fit",
+   "fit_reason": "in ICP band, growing",
+   "verified": true,
+   "sources": [
+    "https://www.apizee.com/simon-macklin.php"
+   ],
+   "source": "His post ('Week 3 at LumApps') confirms the move; Apizee interview (Jun 2025) confirms SVP Customer Success EMEA at Salesforce; title at LumApps from his profile.",
+   "from": {
+    "company": "Salesforce",
+    "title": "Senior Vice President - Customer Success EMEA",
+    "until": "2026-07"
+   },
+   "to": {
+    "company": "LumApps",
+    "cid": 673832,
+    "title": "Chief Customer Officer",
+    "since": "2026-10",
+    "domain": "lumapps.com",
+    "headcount": 907,
+    "growth_6m": 3
+   }
+  },
+  {
+   "name": "Adam L.",
+   "fit": "fit",
+   "fit_reason": "in ICP band, growing",
+   "verified": true,
+   "sources": [
+    "https://www.linkedin.com/posts/james-smith-15627941_talent-incoming-it-gives-me-great-activity-7513863845262544896-5sol"
+   ],
+   "source": "Profile shows Vice President at ThoughtSpot after RVP UK Tableau Commercial at Salesforce; a ThoughtSpot colleague's post names the EMEA Commercial team he is building.",
+   "from": {
+    "company": "Salesforce",
+    "title": "Regional Vice President - UK Tableau Commercial",
+    "until": "2026-06"
+   },
+   "to": {
+    "company": "ThoughtSpot",
+    "cid": 631680,
+    "title": "Vice President, EMEA Commercial",
+    "since": "2026-10",
+    "domain": "thoughtspot.com",
+    "headcount": 1796,
+    "growth_6m": 6
+   }
+  }
+ ]
+}

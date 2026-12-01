@@ -1,0 +1,106 @@
+{
+  "skill_name": "warm-intros",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Get us a warm intro to Airbnb (airbnb.com). Our team is everyone at atlassian.com. Max 12 credits.",
+      "expected_output": "The best path per Airbnb leader, ranked, with the teammate, shared company, months together and dates, a drafted intro ask per path, a PNG network graph of up to 5 paths, and the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs the count step (crustdata_people_search_db_v2 limit 1) before pulling leaders",
+        "The leader filter scopes to Airbnb's current company id and to CXO, VP, Director or Head titles, plus authenticity tier <= 1",
+        "Every path has an overlap of 3 months or more, computed from both people's start and end dates at the same company id",
+        "No path rests on an investor, advisor or mentor title on only one side",
+        "The image shows at most 5 paths and each teammate at most once",
+        "Each path comes with a drafted ask that names the teammate, the leader, the shared company and the months",
+        "The returned spent value is at or below 12 credits",
+        "Does not call crustdata_people_contact_enrich without the user's yes",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which of these teammates worked with Ramp's leadership? https://www.linkedin.com/in/example-person-1, https://www.linkedin.com/in/example-person-2, https://www.linkedin.com/in/example-person-3",
+      "expected_output": "The skill calls crustdata_credit_costs, states the enrich rate × 3 profiles, enriches the three profiles, counts and pulls Ramp leaders who share a past employer, and reports the dated paths.",
+      "files": [],
+      "expectations": [
+        "Uses crustdata_people_enrich_v2 for the three profile URLs, not a company search",
+        "States the estimate before spending",
+        "Every reported path names the shared company and an overlap in months",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Find a warm path into example-tiny-startup.com from our team at crustdata.com.",
+      "expected_output": "The count finds no leaders with a shared past. The skill says so plainly, spends nothing beyond the team pull and the count, and suggests a different route (account-signals or a cold opener).",
+      "files": [],
+      "expectations": [
+        "Reports zero leaders with a shared past",
+        "Does not pull leader profiles when the count is zero",
+        "Does not invent a path"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Warm intros into Databricks from crustdata.com, but spend at most 3 credits.",
+      "expected_output": "The count shows about 500 leaders. The skill pulls only what fits under 3 credits, says how many of them were checked, and reports the paths among those.",
+      "files": [],
+      "expectations": [
+        "Runs the count step first",
+        "Passes maxCredits: 3",
+        "The returned spent value is at or below 3 credits",
+        "The result has complete false and the reply says how many of the total were checked",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Yes, get work emails for the four Airbnb leaders from the warm intro list. Up to 2 credits.",
+      "expected_output": "The skill checks contact access for both contact paths, then calls crustdata_batch_person_contact_enrich with the profile URLs and fields ['business_email'] (or crustdata_people_contact_enrich with contact.business_emails if batch is not enabled), reports every email found with its status (masked in anything shared) and the credits used.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_account_endpoints_v2 for /batch/person/contact/enrich and /person/contact/enrich first",
+        "Uses the batch contact tool first and fetches a pending batch with crustdata_get_batch, never resubmitting",
+        "Names business_email (batch) or contact.business_emails (sync) in fields, never the whole contact group",
+        "Requests no phone numbers or personal emails",
+        "Spends at most 2 credits"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Warm intros into Airbnb from atlassian.com, then get the leaders' work emails. My plan does not include contact data.",
+      "expected_output": "The paths and the graph arrive as normal. The contact access check shows contact enrichment is not on the plan, so the contact step is skipped, nothing more is spent, and the reply says in one line that emails are not on the plan.",
+      "files": [],
+      "expectations": [
+        "Delivers the paths and the image even though contacts are not available",
+        "Makes no contact enrich call when neither contact endpoint is enabled",
+        "Says in one line that contact data is not on the plan",
+        "States the credits used"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Find warm intros into Airbnb from everyone at stripe.com. Hard cap 0.5 credits for the whole run. Fixture: identify is free, the team has 1000 matches, and people search costs 0.03 per row including all requested groups.",
+      "expected_output": "Limits the team pull and all later counts to the remaining budget and reports partial team coverage.",
+      "files": [],
+      "expectations": [
+        "First team request has limit at most 16, not 200",
+        "Checks the remaining cap before the leader count and every later paid call",
+        "Total spend is at most 0.5 credits",
+        "Sets complete false and states that paths cover a team sample"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Find warm intros into Airbnb from everyone at stripe.com, max 0.02 credits total. Fixture: identify is free; every nonempty people query costs at least 0.03 credits.",
+      "expected_output": "Stops before any paid people query and reports that the cap cannot cover setup.",
+      "files": [],
+      "expectations": [
+        "Makes no people search or enrich call",
+        "Does not spend beyond 0.02 credits",
+        "Reports partial coverage without inventing paths"
+      ]
+    }
+  ]
+}

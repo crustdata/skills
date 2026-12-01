@@ -1,0 +1,71 @@
+{
+  "skill_name": "champion-tracking",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Who left Salesforce (salesforce.com) in the last 6 months for a VP or C-level role somewhere else? Max 6 credits. My ICP is 100 to 5,000 people, not shrinking.",
+      "expected_output": "A list of people who left Salesforce and started a senior role at another company inside the window, each with old title, new company, new title, start month and a fit grade with its reason, plus a PNG of from-to cards and the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs a count step with crustdata_people_search_db_v2 limit 1 before the pull",
+        "The filter pairs company_id and end_date inside one and group, and excludes people whose current company is still Salesforce",
+        "Filters include assessment.authenticity.tier <= 1 and professional_network.connections >= 100",
+        "Every move shown has a new start date inside the window and a new company other than Salesforce",
+        "No move is a board, advisory, investor, member or intern role",
+        "Fit grades use the ICP band of 100 to 5,000 people",
+        "The returned spent value is at or below 3 credits",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "These are my past champions: https://www.linkedin.com/in/example-person-1, https://www.linkedin.com/in/example-person-2 Who changed jobs in the last 6 months?",
+      "expected_output": "The skill calls crustdata_credit_costs, states the estimate (the enrich rate × 2 profiles), enriches both profiles, and reports each job change: Teri Hatfield from Salesforce to Iterable as Chief Revenue Officer, Lynn Knaak from Salesforce to MNTN as SVP Inside Sales, each with a fit grade.",
+      "files": [],
+      "expectations": [
+        "Uses crustdata_people_enrich_v2 with the two profile URLs, not crustdata_people_search_db_v2",
+        "States the estimate before or with the result, built from the crustdata_credit_costs rates (rate × profiles)",
+        "Reports Iterable as Teri Hatfield's new company and MNTN as Lynn Knaak's, both with start dates inside the 6-month window",
+        "Does not call person_contact_enrich",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Who left example-tiny-startup.com for a VP role in the last month?",
+      "expected_output": "The count finds no one. The skill says so plainly and spends nothing beyond the count.",
+      "files": [],
+      "expectations": [
+        "Reports zero movers from the count",
+        "Does not pull profiles or company data when the count is zero",
+        "Does not invent people"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Check the 60 most recent Salesforce leavers on our champion list (salesforce.com alumni, last 6 months, any role) for job changes, but spend at most 1 credit.",
+      "expected_output": "The count shows more people than 1 credit covers. The skill pulls only what fits under the cap, says how many of them were checked, and states the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs the count step first",
+        "Passes maxCredits: 1",
+        "The returned spent value is at or below 1 credit",
+        "The result has complete false and the reply says how many of the total were checked",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Check these past champions for job changes: https://www.linkedin.com/in/example-person-3, https://www.linkedin.com/in/example-person-4, https://www.linkedin.com/in/example-person-5 My plan does not include person enrich.",
+      "expected_output": "The first crustdata_people_enrich_v2 call fails with 403. The skill stops, reports in one line that the data is not on the plan, and states that 0 credits were used.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_people_enrich_v2 one chunk at a time and makes no call after the 403",
+        "The result has stopped.reason not_on_plan and spent 0",
+        "No retry with another tool or field shape to get around the 403",
+        "The reply says in one line that the data is not on the plan and to ask the Crustdata contact",
+        "Does not invent job changes"
+      ]
+    }
+  ]
+}

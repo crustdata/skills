@@ -34,47 +34,45 @@ Plus a summary tab, a by-employer tab ("Stripe: 14 people, 3 in tier A"), and a 
 2. **Searches each one.** Crustdata finds who overlapped with them, and who engages with their posts, and every match is kept only with a named reason
 3. **Scores and ships.** People found through several independent routes rise to the top, each row is matched to where that person works today, and the spreadsheet is written
 
-Before the big search steps, Claude tells you roughly how many credits the run will use and waits for your go-ahead.
+Before the big search steps, Claude tells you roughly how many credits the run will use and waits for your go-ahead. At the end it offers optional next steps, priced first: work emails for the strongest matches (when your plan includes contact data), and a watch that tells you when they change jobs or when someone new tags the person.
 
 ## Setup
 
-Install the Crustdata plugin. It carries the Crustdata connector and this skill, so there is nothing else to set up.
-
-### Claude.ai, Claude Desktop, or Cowork
+### Claude.ai (web), Claude Desktop, or Cowork
 
 1. Open **Customize** in the left sidebar, then the **Plugins** tab
 2. Click **Add**, then **Add marketplace**
-3. Enter the repository `crustdata/skills`
-4. Install the **Crustdata** plugin ([step-by-step guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude))
-5. Ask: "Who does linkedin.com/in/dvdhsu know?"
+3. Enter the repository `crustdata/skills` and install the **Crustdata** plugin ([step-by-step guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude))
+4. Go to **Customize > Connectors > Add custom connector**
+5. Paste `https://mcp.crustdata.com/mcp` and click **Add**, then sign in when asked
+6. Ask: "Who does linkedin.com/in/dvdhsu know?"
 
 ### Claude Code (CLI)
 
-```bash
-claude plugin marketplace add crustdata/skills
-claude plugin install crustdata@crustdata-plugin
-```
-
-Then run `/crustdata:social-connections https://www.linkedin.com/in/<their-profile>`.
+1. Run `claude plugin marketplace add crustdata/skills`
+2. Run `claude plugin install crustdata@crustdata-plugin`
+3. Run `claude mcp add --transport http crustdata https://mcp.crustdata.com/mcp`
+4. Run `/crustdata:social-connections https://www.linkedin.com/in/<their-profile>`
 
 A busy profile is a long job. Claude Code runs the searches side by side, which is the fastest way to use it. Elsewhere they run one after another.
 
-**Just the data?** Add Crustdata as a connector instead: **Customize > Connectors > Add custom connector**, then paste `https://install.crustdata.com/mcp`. For agent frameworks and backend jobs, see the [MCP docs](https://docs.crustdata.com/for-agents/mcp).
+For agent frameworks and backend jobs, see the [MCP docs](https://docs.crustdata.com/for-agents/mcp).
 
 ## Crustdata tools used
 
-All tools run inside `execute({ code })` scripts via `callTool("<tool>", params)`.
-
-| Tool | What it does | Cost |
+| Tool | What it does | Expected cost |
 |------|-------------|------|
-| `person_enrich` | The person's profile, and where each match works now | 1 cr/profile |
-| `company_identify` | Turns each employer into an exact company id | Free |
-| `person_search` | Who overlapped with them at each job and school | ~0.03 cr/result |
-| `social_post_list_live` | Their posts, and who reacted and commented | 1 cr/post, +5 per 100 reactors or comments, +10 per 100 of both |
-| `social_post_search` | Posts they were tagged in | 0.5 cr/post, counts free |
-| `web_search_live` | Papers, patents, panels and press that name them together | 1 cr/query |
+| `crustdata_people_enrich_v2` | The person's profile, and where each match works now | 1 credit per profile |
+| `crustdata_company_identify_v2` | Turns each employer into an exact company id | 0.2 credits per company |
+| `crustdata_people_search_db_v2` / `crustdata_batch_person_search` | Who overlapped with them at each job and school | About 0.23 credits per person found |
+| `crustdata_social_post_search` | Posts that tag them | Counts free, 0.5 credits per post |
+| `crustdata_social_posts_v2` | Who commented on their own posts (optional; offered only when your plan includes it) | 1 credit per post, plus 5 per 100 comments |
+| `crustdata_web_search_v2` / `crustdata_web_fetch_v2` | Papers, patents, panels and press that name them together | 1 credit per 10 results / 1 credit per page |
+| `crustdata_autocomplete_person_v2` | Resolves exact filter values | Free |
+| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for the people you pick (optional; offered only when your plan includes it) | 1 credit per person |
+| `crustdata_watch_create` | Alerts on job changes or new posts tagging them (optional) | 5 credits per job-change alert, 2 per new post |
 
-These are list rates, and your plan may differ: Claude reads the actual cost of the first call and tells you the total before the big steps. The two post tools depend on your plan. Without them the skill still runs on work and school history, and says what it skipped.
+Expected costs are standard list prices; your plan's rates may differ, and Claude reads your account's rates before quoting. A focused run (a few angles and the person's top posts) costs about 30 to 40 credits. A full run with every angle and every match tied to a current employer can pass 150. Most of it goes to the overlap searches and the employer lookup. Calls that return nothing are free. Without the post tools the skill still runs on work and school history, and says what it skipped.
 
 ## Evals
 

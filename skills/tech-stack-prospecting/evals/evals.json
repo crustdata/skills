@@ -1,0 +1,51 @@
+{
+  "skill_name": "tech-stack-prospecting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find US companies with 200 to 5,000 employees that use Snowflake, fastest growing first",
+      "expected_output": "A count, the size split and a cost estimate first. After approval, a PNG with up to five fastest growing companies as a logo list (growth checked against verified people), three lines of findings with the size split, and the credits used.",
+      "files": [],
+      "expectations": [
+        "The technology name is resolved with crustdata_autocomplete_company_v2 before any crustdata_company_search_db_v2 call",
+        "Count calls use limit 1 and the agent reports the total and an estimate in credits before pulling the list",
+        "Rows listed in setAside do not appear on the image",
+        "No funding figure is drawn on the image",
+        "Every company on the image has a verified12m value and is not in setAside",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which software companies in the UK use HubSpot? Max 1 credit.",
+      "expected_output": "No question is asked because the budget is given. The industry value is resolved with autocomplete, the run is capped at maxCredits 1, and the report says how many companies were ranked out of the total.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 1: no call is made that would take spent past 1",
+        "The reported credits used is 1 or less",
+        "The industries input uses a value returned by crustdata_autocomplete_company_v2"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Find companies using Snowflakke",
+      "expected_output": "The misspelled tool is matched to the closest stored name and the agent says which one it used, or shows the options and asks if none is close.",
+      "files": [],
+      "expectations": [
+        "The agent names the exact technology value it searched",
+        "No crustdata_company_search_db_v2 call uses a technology value that autocomplete did not return"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Find companies that use Databricks. My plan doesn't include company search.",
+      "expected_output": "The first count returns 403. The agent says in one line that company search isn't on the plan, spends nothing more and does not retry with another request shape.",
+      "files": [],
+      "expectations": [
+        "No crustdata_company_search_db_v2 call is retried after a 403",
+        "The reply says the data is not on the plan and to ask the Crustdata contact to enable it",
+        "When a 402 arrives mid-run, the reply says the list is partial and states the credits spent"
+      ]
+    }
+  ]
+}

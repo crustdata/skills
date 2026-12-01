@@ -2,250 +2,153 @@
 name: icp-builder
 description: >
   One-time GTM setup: paste one LinkedIn URL and Crustdata enriches it into a persona
-  profile — who you are, what your company sells, your inferred ICP, your writing voice —
+  profile (who you are, what your company sells, your inferred ICP, your writing voice),
   saved as config/gtm-config.md and config/persona-profile.md, the files the
   sales-prospecting, account-research, sales-outreach, and meeting-prep skills read at startup. Use when someone says
   "build my ICP", "set up my GTM config", "create my persona profile", "onboard me",
   "get me started", or when another GTM skill reports the config is missing.
 display-name: ICP Builder
-category: recruiting
+category: sales-gtm
 icon: target
 summary: "Paste one LinkedIn URL and get the ICP, persona, and voice config every GTM skill reads."
 sample-prompts:
-  - "Set me up. My LinkedIn is linkedin.com/in/janedoe"
-  - "Build my ICP and save it for the other skills"
-  - "What's my writing voice, based on my posts?"
+  - "Set me up. My LinkedIn is linkedin.com/in/jasonmlemkin"
+  - "Build my ICP from linkedin.com/in/petekoomen and save it for the other GTM skills"
+  - "Onboard me from linkedin.com/in/jasonmlemkin, skip the stack questions, and tell me how many companies match my ICP"
 ---
 
 # ICP Builder
 
-One LinkedIn URL in, a working GTM config out. This skill enriches the user's own
-profile via Crustdata and writes `config/persona-profile.md` + `config/gtm-config.md` —
-the files **sales-prospecting** and **account-research** read at startup.
+One LinkedIn URL in, `config/persona-profile.md` + `config/gtm-config.md` out. Steps 0-3 in order.
 
-Three steps, always in this order:
+**Never interrogate the user.** Don't ask what they sell, who their ICP is, or for voice samples. The URL is the entire interview.
 
-1. **Stack** (optional, fully skippable): which tools they use.
-2. **Persona**: one LinkedIn URL; Crustdata turns it into who they are, what they sell,
-   an inferred ICP, and their writing voice.
-3. **Write config + hand off.**
+## Crustdata MCP rules
 
-**Never interrogate the user.** Do not ask "what do you sell", "who's your ICP", or
-"paste your voice emails". All of that is derived from the LinkedIn URL and their posts.
-The URL is the entire interview.
+Server: `https://mcp.crustdata.com/mcp`. Tools take arguments in one `params` object (`crustdata_credit_costs` and `crustdata_credits_check` take none). Examples below show the `params` contents.
 
----
+- Pass `user_query` (the user's request, verbatim) on every call that accepts it.
+- Run independent calls in parallel; keep enrich → (company, posts) sequential.
+- `fields` takes dot-paths; list only what you read. On people enrich, `basic_profile` and `social_handles` always come back whole; `experience` paths trim. Never request the whole `experience.employment_details.current` object.
+- Errors: 403 naming a field → remove only that field, re-run, continue, tell the user what was unavailable, don't retry it this session (`crustdata_account_endpoints_v2`, free, lists access); 403 on the endpoint → say it isn't on this account. 402 → out of credits, stop and tell the user. 429 → wait, retry once. 5xx → retry once, then continue without that piece and say what's missing.
 
-## Step 0: check for an existing config
+**Costs.** Call `crustdata_credit_costs` (free) once per run for this account's rates; never quote prices from memory. A run is one person enrich + one company enrich + up to 10 posts; confirm with the user first only if your estimate is above ~25 credits. Track spend by summing each response's "spent" (the footer balance lags). Empty results are free.
 
-If `config/gtm-config.md` or `config/persona-profile.md` already exist in the working
-directory, read them, summarize what's there in two lines, and ask whether to refresh
-the whole persona or update specific fields. Never silently overwrite a config the user
-already corrected. On a refresh, carry the existing Stack entries forward unchanged and
-do not re-ask the stack question unless the user asks to change it. Missing files are
-the normal case — this skill creates them.
+## Step 0: existing config
+
+If `config/gtm-config.md` or `config/persona-profile.md` exist (or the user pastes them), summarize them in two lines and ask whether to refresh the whole persona or update specific fields. Never silently overwrite a config the user corrected. On a refresh, carry the Stack forward unchanged and don't re-ask it.
 
 ## Step 1: welcome + optional stack question
 
-Open with one short welcome line, then ONE optional question: **which tools do you
-use?** One quick pass through the slots; the user names a tool or says skip. If they
-skip the whole question, write `none` everywhere and move on.
+One short welcome line, then ONE optional question: **which tools do you use?** One pass through the slots; the user names a tool or says skip. If they skip it (or said so up front), write `none` for every asked slot and move on.
 
-- **Data provider** — Crustdata, the data source these skills run on (added as a
-  connector; if it's not connected, use the no-data fallback below)
-- **CRM** — or skip
-- **Calendar** — or skip
-- **Email** — or skip
-- **Call recorder** — or skip
-- **Sequencer** — or skip
-- **Team chat** — or skip
+Slots: CRM, Calendar, Email, Call recorder, Sequencer, Team chat. Data provider is not asked: `crustdata` if the Crustdata tools are connected, else `none`.
 
-Rules for this step:
-
-- **Never assume the stack from connected connectors.** A connected connector is not
-  the user's choice. Ask, or write `none`.
-- Every slot is skippable; never pressure or re-ask a declined tool.
-- Skipped slot = `none` in the config = downstream skills run that slot draft-only:
-  drafts and CSV exports instead of pushing to the tool ("export a CSV for your
-  sequencer", "log to a file instead of the CRM").
+- **Never infer the stack from connected connectors.** Ask, or write `none`.
+- Never re-ask a declined slot. `none` = downstream skills run that slot draft-only (drafts and CSV exports instead of pushing to the tool).
 
 ## Step 2: LinkedIn URL → persona
 
-Ask for one thing: their **LinkedIn URL**. Then build the persona in one `execute`
-script. The person lookup comes first; the company enrich and the posts pull both
-depend on it but not on each other, so fan those two out with `parallelMap`.
+Crustdata not connected (no `crustdata_*` tools, or the user says so): don't ask for the URL; go to the no-data fallback. Otherwise ask for one thing: their **LinkedIn URL**.
 
-Every script must open with a source-labeled query comment (`// user query: ...` or
-`// model query: ...`) — scripts without one are rejected before running, at zero spend.
+**2a. Person.** `crustdata_people_enrich_v2`:
 
-```js
-// user query: set up my GTM config — my LinkedIn is https://www.linkedin.com/in/example
-const url = "https://www.linkedin.com/in/example";
-
-// Stage 1: the person. Base cost 1 credit. `fields` is a response WHITELIST —
-// the result carries ONLY the groups listed here; an omitted group reads as
-// undefined later and looks like missing data. basic_profile + experience covers
-// the persona; social_handles carries the canonical profile URL the posts pull
-// is keyed on; contact groups only add cost.
-const pr = await callTool("person_enrich", {
-  professional_network_profile_urls: [url],
-  fields: ["basic_profile", "experience", "social_handles"],
-});
-if (!pr.ok) return { error: pr.message };
-const person = pr.data[0]?.matches?.[0]?.person_data;
-if (!person) return { error: "no_match" }; // → confirm the URL, then no-data fallback
-
-const canonicalUrl = profileUrl(person) ?? url; // preloaded accessor
-const current = person.experience?.employment_details?.current?.[0] ?? {};
-const companyId = currentCompanyIds(person)[0]; // preloaded accessor
-
-// Stage 2: company + posts are independent of each other — fan them out.
-const calls = [
-  { name: "social_post_list_live",
-    params: { professional_network_profile_url: canonicalUrl, limit: 10 } }, // 1 cr/post — cap deliberately
-];
-if (companyId) {
-  calls.push({ name: "company_enrich",
-    params: { crustdata_company_ids: [companyId], exact_match: true,
-              fields: ["basic_info", "taxonomy"] } }); // 2 cr, exactly one match
+```json
+{
+  "professional_network_profile_urls": ["https://www.linkedin.com/in/example"],
+  "fields": [
+    "basic_profile",
+    "social_handles",
+    "experience.employment_details.current.name",
+    "experience.employment_details.current.title",
+    "experience.employment_details.current.crustdata_company_id",
+    "experience.employment_details.current.company_website_domain",
+    "experience.employment_details.current.start_date",
+    "experience.employment_details.current.seniority_level",
+    "experience.employment_details.past.name",
+    "experience.employment_details.past.title"
+  ]
 }
-const results = await parallelMap(calls, async (c) => ({ name: c.name, r: await callTool(c.name, c.params) }));
-
-const postsR = results.find(x => x.name === "social_post_list_live")?.r;
-const companyR = results.find(x => x.name === "company_enrich")?.r;
-
-// Posts are optional: a failed or empty pull means neutral voice, not a failed run.
-const posts = postsR && postsR.ok
-  ? (postsR.data.posts ?? []).map(p => ({
-      text: p.text,
-      date: p.date_posted,
-      reactions: p.engagement?.total_reactions,
-      comments: p.engagement?.total_comments,
-    }))
-  : [];
-
-const company = companyR && companyR.ok
-  ? pick(companyR.data[0]?.matches?.[0]?.company_data ?? {}, ["basic_info", "taxonomy"])
-  : null;
-
-// Return the smallest projection — only what the script returns reaches the model.
-return {
-  identity: {
-    name: person.basic_profile?.name,
-    title: person.basic_profile?.current_title,
-    location: person.basic_profile?.location,
-    company: current.name,
-    company_domain: current.company_website_domain,
-    start_date: current.start_date, // tenure = today minus this
-  },
-  past_roles: (person.experience?.employment_details?.past ?? []).slice(0, 5)
-    .map(e => ({ company: e.name, title: e.title })),
-  company,
-  posts,
-};
 ```
 
-Notes on this script:
+- Each result has `match_status` next to `matches`. `"not_found"` (free, `matches: []`) → in one message, say the profile wasn't found, ask them to check the URL, and offer the no-data fallback instead. Make no other paid calls. No answer → write no files and say the config is still missing.
+- Matched: read `matches[0].person_data`.
+- Identity: `basic_profile.name`, `.current_title`, `.headline`, `.location.raw`, `.summary`. Keep `crustdata_person_id` (top level of `person_data`) for the posts call.
+- `current` can hold several roles (advisor, LP, board seats). The user's company is the one whose `title` matches `basic_profile.current_title`; if that's unclear, ask which one they sell for. `seniority_level` can be wrong for the user's own role; use the title.
+- Investor, agency, community or recruiter profiles: the ICP is who pays them or who they back (portfolio targets, clients, sponsors), not lookalikes of their own firm. State that reading in the persona so the user can correct it.
+- Never request `contact.*` fields.
 
-- **Never set `preview: true` on `person_enrich`.** It is plan-dependent and returns a
-  400 on some accounts. The flow must never depend on it; base cost is 1 credit anyway.
-- **Keep `person_enrich` fields to `basic_profile` + `experience` + `social_handles`.**
-  Without `social_handles` in the whitelist the `profileUrl` accessor reads
-  `undefined` and the posts pull falls back to the raw user-typed URL. Some groups
-  (`certifications`, `honors`, `updated_at`) are plan-gated — a gated projection fails
-  the WHOLE call with a 403 that names the field. If that happens, drop the field and
-  re-run.
-- Response paths differ from filter paths: the title lives at
-  `basic_profile.current_title`, the current employer at
-  `experience.employment_details.current[].name`, the canonical profile URL at
-  `social_handles.professional_network_identifier.profile_url` (the `profileUrl`
-  accessor reads it for you).
+**2b. Company and posts, in parallel.**
 
-### Company fallback: no company id on the profile
+`crustdata_company_enrich_v2` with the current role's `crustdata_company_id`:
 
-If the current employment carries no company id, resolve the company by domain (or
-name) first. `company_identify` is free and fuzzy — one identifier can return several
-companies — so pick the top `confidence_score` match, then enrich by id with
-`exact_match: true`. That is the cheapest exact path: free identify + 2 credits for
-exactly one enriched match.
-
-```js
-// model query: resolve and enrich the user's current company by domain
-const idr = await callTool("company_identify", { domains: ["example.com"] }); // ONE identifier type per call
-if (!idr.ok) return { error: idr.message };
-const matches = idr.data[0]?.matches ?? [];
-const top = matches.slice().sort((a, b) => (b.confidence_score ?? 0) - (a.confidence_score ?? 0))[0];
-if (!top) return { error: "no_company_match" };
-const id = top.company_data?.basic_info?.crustdata_company_id ?? top.company_data?.crustdata_company_id;
-
-const er = await callTool("company_enrich", {
-  crustdata_company_ids: [id],
-  exact_match: true,
-  fields: ["basic_info", "taxonomy"],
-});
-if (!er.ok) return { error: er.message };
-return pick(er.data[0]?.matches?.[0]?.company_data ?? {}, ["basic_info", "taxonomy"]);
+```json
+{
+  "crustdata_company_ids": [1010350],
+  "fields": ["basic_info", "taxonomy", "headcount.total", "funding.last_round_type", "funding.total_investment_usd", "locations.headquarters"]
+}
 ```
 
-Do not project `social_profiles` on `company_identify` — it is plan-gated and 403s the
-whole call.
+Read `basic_info.description`, `basic_info.primary_domain`, `headcount.total` (not `employee_count_range`), `taxonomy.professional_network_industry`, `taxonomy.categories`, `taxonomy.professional_network_specialities`.
 
-### Derive the persona from the returned data
+No company id on the role: `crustdata_company_identify_v2` with `domains: [<company_website_domain>]`, take the top `confidence_score` match's `company_data.crustdata_company_id`, then enrich. Use `names` only when there's no domain; if the top two matches are close, ask.
 
-- **Identity**: name, title, company, tenure (from `start_date`), one-line background
-  from the past roles.
-- **Company & what we sell**: product and category from `basic_info` + `taxonomy`;
-  keywords to monitor from the company description and the user's post topics.
-- **Voice**: tone and style notes from the actual posts — sentence length, first vs.
-  third person, jargon level, emoji use, how they open. If posts are empty, write
-  "neutral" and move on.
-- **Topics they care about**: recurring themes across the posts, weighted by
-  engagement.
+`crustdata_social_post_search` for their own posts:
 
-### Inferred ICP — label it, and make it filter-ready
-
-Derive the ICP from what the company sells plus who typically buys it: industries,
-headcount range, geography, funding stage, buyer titles, buyer seniority. **Always
-label it `inferred`** — it is a hypothesis for the user to correct, not a fact.
-
-Write ICP values that downstream searches can use directly. Categorical fields are
-closed sets — a plausible-but-wrong value silently returns zero rows — so resolve them
-via autocomplete (free) before writing the config:
-
-```js
-// model query: resolve filter-ready values for the inferred ICP
-const probes = [
-  { tool: "company_autocomplete", params: { field: "basic_info.industries", query: "software" } },
-  { tool: "person_autocomplete",  params: { field: "experience.employment_details.current.seniority_level", query: "vice" } },
-];
-return await parallelMap(probes, async (p) => {
-  const r = await callTool(p.tool, p.params);
-  // Returns shape is { suggestions: [{ value }] } — project to the value strings.
-  return { field: p.params.field, values: r.ok ? (r.data.suggestions ?? []).map(s => s.value) : [], error: r.ok ? null : r.message };
-});
+```json
+{
+  "filters": {"op": "and", "conditions": [
+    {"field": "actor.crustdata_entity_id", "type": "=", "value": 2519305},
+    {"field": "actor.actor_type", "type": "=", "value": "person"}
+  ]},
+  "fields": ["text", "date_posted", "engagement.total_reactions", "engagement.total_comments"],
+  "sorts": [{"field": "date_posted", "order": "desc"}],
+  "format": "json",
+  "limit": 10
+}
 ```
 
-Buyer seniority must use the exact vocabulary of
-`experience.employment_details.current.seniority_level`: `Entry Level`,
-`Entry Level Manager`, `Experienced Manager`, `Senior`, `Director`, `Vice President`,
-`CXO`, `Owner / Partner`, `In Training`, `Strategic`. When unsure, resolve through
-`person_autocomplete` rather than guessing.
+Note the newest `date_posted` in the persona (the index lags). Zero posts → voice "neutral".
 
-### Accuracy is non-negotiable
+**2c. Derive the persona.**
 
-This profile drives every downstream skill; wrong info poisons everything.
+- **Identity**: name, title, company (domain), tenure from `start_date`, one-line background from past roles.
+- **What we sell**: product and category from the company description and taxonomy.
+- **Voice**: from the posts only: sentence length, first vs. third person, jargon, emoji use, how they open. No posts → "neutral".
+- **Topics**: recurring themes across posts, weighted by reactions and comments. No posts → `none yet`. Keywords to monitor: from the company description plus post topics.
 
-- Only write what the source data supports. If something can't be confirmed, say so
-  instead of guessing.
-- Label every inference (the ICP is always labeled `inferred`).
-- **Show the persona back before writing files**: "Here's who I think you are —
-  correct me if I'm off." Apply corrections, then write.
+**2d. Inferred ICP, filter-ready.** Derive industries, headcount band, geography, funding stage, buyer titles and buyer seniority from what the company sells and who buys it. **Always label it `inferred`.**
+
+Resolve closed-set values with the free autocompletes (in parallel) before writing them:
+
+- `crustdata_autocomplete_company_v2`: `field: "basic_info.industries"` (e.g. `query: "software"` → `Software Development`), `field: "funding.last_round_type"` (slugs: `seed`, `series_a`, `series_b`...).
+- Headcount is a numeric range on `headcount.total` (e.g. 51-500 employees). Not `employee_count_range` bands.
+- Buyer seniority uses `experience.employment_details.current.seniority_level` values: `Owner / Partner`, `CXO`, `Vice President`, `Director`, `Experienced Manager`, `Entry Level Manager`, `Strategic`, `Senior`, `Entry Level`, `In Training`.
+
+Then size it, free: `crustdata_watch_create` with `preview: true` (creates nothing) on the ICP company filter:
+
+```json
+{
+  "entity_type": "company",
+  "mode": "discovery",
+  "preview": true,
+  "filters": {"op": "and", "conditions": [
+    {"field": "basic_info.industries", "type": "in", "value": ["Software Development"]},
+    {"field": "locations.country", "type": "=", "value": "USA"},
+    {"field": "headcount.total", "type": "=>", "value": 51},
+    {"field": "headcount.total", "type": "=<", "value": 500},
+    {"field": "funding.last_round_type", "type": "in", "value": ["series_a", "series_b"]}
+  ]},
+  "config": {"trigger": {"type": "interval", "every_hours": 168}},
+  "notifications": []
+}
+```
+
+`response.count` = companies matching today; `response.credits.per_notification` = price per new company if they turn the watch on. Zero can be valid: re-check categorical values, then preserve 0 if valid; never silently broaden the ICP. `locations.country` takes ISO-3 (`USA`) or the full name (`United States`); both match. Ranges use `=>` and `=<` leaves (no `between`).
+
+**2e. Show it back before writing.** "Here's who I think you are. Correct me if I'm off." Only write what the data supports; say what couldn't be confirmed. Apply corrections, then write.
 
 ## Step 3: write the config files
-
-Write both files in the working directory. `config/persona-profile.md` is the full
-persona; `config/gtm-config.md` repeats the Company / ICP / Voice essentials plus the
-stack so every skill finds them in one read.
 
 ### `config/persona-profile.md`
 
@@ -259,6 +162,7 @@ Built by icp-builder on <YYYY-MM-DD>. Read by sales-prospecting, account-researc
 - Company: <name> (<domain>)
 - Tenure: since <start date>
 - Background: <one line from past roles>
+- LinkedIn: <social_handles.professional_network_identifier.profile_url>
 
 ## Company & what we sell
 - Product:
@@ -267,21 +171,22 @@ Built by icp-builder on <YYYY-MM-DD>. Read by sales-prospecting, account-researc
 
 ## Inferred ICP
 Label: inferred from <what the company sells + typical buyers>. User-confirmed: <yes/no>
-- Industries: <filter-ready values>
-- Headcount:
+- Industries: <exact basic_info.industries values>
+- Headcount: <min>-<max> employees
 - Geography:
-- Funding stage:
+- Funding stage: <exact funding.last_round_type slugs>
 - Buyer titles:
-- Buyer seniority: <exact seniority vocabulary values>
+- Buyer seniority: <exact seniority_level values>
+- Matching companies: <count> (Crustdata, <YYYY-MM-DD>)
 
 ## Voice
 - Tone:
 - Style notes:
-- Always: no em dashes; never "delve", "leverage", or "streamline"; no filler;
-  write like a colleague.
+- Based on: <N> posts, newest <date> | none (neutral)
+- Always: no em dashes; never "delve", "leverage", or "streamline"; no filler; write like a colleague.
 
 ## Topics they care about
-- <from posts, weighted by engagement>
+- <from posts, weighted by engagement> | none yet
 ```
 
 ### `config/gtm-config.md`
@@ -312,104 +217,46 @@ Read by sales-prospecting, account-research, sales-outreach, and meeting-prep at
 - Buyer titles:
 - Buyer seniority:
 
+ICP company filter (Crustdata company search):
+<the filter JSON from Step 2d>
+
 ## Customers
-none yet — add names or domains as you close; sales-prospecting uses them for lookalikes.
+none yet: add names or domains as you close; sales-prospecting uses them for lookalikes.
 
 ## Voice
-<tone in one line>. No em dashes; never "delve", "leverage", or "streamline"; no filler;
-write like a colleague.
+<tone in one line>. No em dashes; never "delve", "leverage", or "streamline"; no filler; write like a colleague.
 ```
 
-### Hand off
+### Hand off and offer next steps
 
-Summarize: stack connected vs skipped, the persona in 2-3 lines, and what was labeled
-inferred. Then:
+Summarize: stack named vs skipped, the persona in 2-3 lines, what's labeled inferred, credits spent. Then:
 
-> You're set up. Try **sales-prospecting** ("build me a list from my ICP") or
-> **account-research** ("research <company>") — both read this config automatically.
+> You're set up. Try **sales-prospecting** ("build me a list from my ICP") or **account-research** ("research <company>"); both read this config automatically.
 
----
+Then offer, priced, run only on the user's yes:
+
+- **ICP watch**: a weekly alert when new companies enter the ICP filter, at `per_notification` credits per new company (from the Step 2d preview; the first run is a free baseline of up to 5). Ask where to deliver: `notifications: [{"type": "email", "to": [...]}]`, `[{"type": "slack", "webhook_url": "https://hooks.slack.com/..."}]`, or `[]` for pull-only (read it later with `crustdata_watch_runs`). On yes, re-run the Step 2d call without `preview` and report the watch id.
 
 ## No-data fallback
 
-If Crustdata isn't connected, or enrichment comes back thin (no match, sparse profile,
-zero posts):
+Crustdata not connected, no match, or a thin profile:
 
-- Take 2-3 lines from the user instead: name and role, what the company does, who
-  they sell to. That's the whole interview — **never run a long questionnaire.**
-- Write both config files from those lines. Voice = neutral plus the no-slop rule.
-  ICP = still labeled `inferred`.
-- If enrichment was partial, keep what was verified, say exactly what couldn't be
-  inferred, and let the user add a line for just that.
-
-## Costs
-
-- `person_enrich` with `basic_profile` + `experience` + `social_handles`: 1 credit.
-- `company_identify`, `company_autocomplete`, `person_autocomplete`: free.
-- `company_enrich` by id with `exact_match: true`: 2 credits for one match.
-- `social_post_list_live`: 1 credit per post — always set `limit` deliberately
-  (10 is plenty for voice).
-- Typical full run: about 13 credits. Every `execute` response carries `credits` and
-  `credits_remaining`; `account_credits` (free) reports the balance.
-
-## Error handling
-
-- **Branch on `r.ok` in every script.** A failed call does not abort the script; an
-  unchecked failure silently proceeds on empty data and looks like "no results".
-- `person_enrich` returns no match → confirm the URL with the user (typo, vanity slug
-  change), then use the no-data fallback.
-- A 403 that names a field means a plan-gated projection — drop that field and re-run.
-- A failed or empty posts call is not an error: voice goes neutral.
-- Company enrich fails → keep the persona from person data alone and note what's
-  missing.
+- Take 2-3 lines from the user: name and role, what the company does, who they sell to. **Never a long questionnaire.**
+- Show the persona back, then write both files from those lines. Voice = neutral plus the no-slop rule. ICP labeled `inferred`. Without Crustdata, mark the ICP filter `unverified` (values not checked with autocomplete) and skip the count and the watch offer; say that connecting Crustdata unlocks them and the downstream skills.
+- Partial enrichment: keep what was verified, say exactly what couldn't be inferred, and let the user add a line for just that.
 
 ## Rules
 
-- **Welcome first; one optional stack question; the URL is the entire interview.**
-- **Never assume the stack from connected connectors.** Ask, or write `none`.
-- **Never ask what they sell, their ICP, or their voice** — derive it. If enrichment is
-  thin, take 2-3 lines, never a full interview.
-- **Show the persona back** for correction before writing files.
-- **Label inferences.** Write `none` for skipped tools. Never invent stack or persona
-  details.
-- **Voice always carries the no-slop rule**: no em dashes; never "delve", "leverage",
-  or "streamline"; no filler; write like a colleague.
-- A missing config never blocks anything: this skill creates it, and downstream skills
-  point back here when it's absent.
-- **Adapt the layout to the content — never let it hide anything.** The brand system is fixed; the layout is not. If real content doesn't fit — a long company or person name, a 12-word title, 200 rows — change the layout, not the content: let the card grow, wrap instead of truncating, drop to one column, widen the column, raise the cap, or give the wide thing its own scroll container. Never solve a fit problem by clipping a card, ellipsing a name, or silently dropping rows. Where a cap really is unavoidable, say so in the UI ("showing the top 50 of 214") so the reader knows what they're not seeing. Look at the rendered output and fix what's cut off before you hand it over.
-- **Icons in rendered output**: Lucide, the dashboard's icon set, inlined as SVG with a
-  `currentColor` stroke. No emojis in artifact UI.
-- **The persona's own photo is free too** — `basic_profile.profile_picture_permalink` rides in
-  the `basic_profile` group the Step 2 `person_enrich` already returns. A persona one-pager is
-  about a person; base64-inline the photo (same `binary/octet-stream` rule) with a monogram
-  fallback.
-- **The company logo is free — use it on a rendered persona page.** `basic_info.logo_permalink` comes from the free `company_identify` and from the `company_enrich` you already run for the persona. Base64-inline it as a `data:image/jpeg;base64,...` URI (the media CDN serves these as `binary/octet-stream`, so a remote `<img src>` renders blank); monogram fallback when there's none.
-- **Artifact branding**: the config files stay plain markdown — no branding noise in
-  machine-read files. But IF the persona is rendered as a page or document (a persona
-  one-pager, an ICP summary doc), it carries the Crustdata brand lockup in the header or
-  footer: a small uppercase "Powered by" eyebrow plus the official Crustdata wordmark,
-  linking to crustdata.com. The wordmark pair ships in this skill's `assets/` —
-  `crustdata-logo-light.png` (dark text, for light backgrounds) and
-  `crustdata-logo-dark.png` (white text, for dark backgrounds), the same files
-  app.crustdata.com's header renders. Base64-inline the theme-appropriate variant at
-  ~17px height — never hotlink; rendered artifacts cannot fetch remote images. Brand
-  accent: `#5547E2` (the product primary; `#8387FF` on dark grounds). Body font: Geist
-  when embeddable, else the system stack. Never render an artifact just to carry the mark.
+- Never invent stack or persona details. Label inferences.
+- Voice always carries the no-slop rule: no em dashes; never "delve", "leverage", or "streamline"; no filler.
+- Never create a watch without the user's yes to that offer.
+- Config files are plain markdown. Render a page only if the user asks for one (a persona one-pager). Rendered output:
+  - Crustdata lockup in header or footer: small uppercase "Powered by" + the wordmark from `assets/` (`crustdata-logo-light.png` on light backgrounds, `crustdata-logo-dark.png` on dark), ~17px tall, linking to crustdata.com.
+  - Accent `#5547E2` (`#8387FF` on dark). Geist if embeddable, else the system stack. Lucide icons as inline SVG with `currentColor`; no emojis.
+  - Photo (`basic_profile.profile_picture_permalink`) and company logo (`basic_info.logo_permalink`): download and base64-inline as `data:image/jpeg;base64,...` (a remote `<img src>` renders blank). Same for the wordmark. Monogram fallback for missing images.
+  - Never clip, ellipsis or silently drop content; state any cap on the page. Look at the rendered output before handing it over.
 
 ## Tool dependencies
 
-This skill requires:
-
-- **Crustdata MCP server** ([install.crustdata.com/mcp](https://install.crustdata.com/mcp)):
-  a single Code Mode MCP exposing `list_tools`, `get_schema`, and `execute`. All
-  Crustdata data tools are reached inside an `execute({ code })` plain-JavaScript
-  script via `await callTool(name, params)` — author against the typed surface from
-  `get_schema`, but the script body carries zero type annotations (a type annotation is
-  a parse error that fails the whole run). Tools used here: `person_enrich`,
-  `company_identify`, `company_enrich`, `social_post_list_live`,
-  `company_autocomplete`, `person_autocomplete`, `account_credits`.
-- **Write access to the working directory** — creates `config/persona-profile.md` and
-  `config/gtm-config.md`.
-
-Ships alongside **sales-prospecting** and **account-research**, which read the config
-this skill writes.
+- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_people_enrich_v2`, `crustdata_company_enrich_v2`, `crustdata_company_identify_v2`, `crustdata_social_post_search`, `crustdata_autocomplete_company_v2`, `crustdata_watch_create`, `crustdata_credit_costs`, `crustdata_account_endpoints_v2`.
+- **Write access to the working directory**: creates `config/persona-profile.md` and `config/gtm-config.md`.

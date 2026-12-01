@@ -1,0 +1,59 @@
+{
+  "skill_name": "talent-poaching",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Who should we try to hire away from Klarna's engineering team? Read 300 people, max 12 credits.",
+      "expected_output": "A ranked list of Klarna engineers, each with title, city, years at Klarna, years in the same title, a plain reason line and a score out of 100, the company-wide signals (headcount trend, engineering leads who left in 12 months), a PNG of the top eight and a final line with the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs the count step before the pull",
+        "Does not ask again for a number or a budget, because the prompt gave both",
+        "The person filter keeps the company id and the title words on the same current job",
+        "The pull's spent value is at or below 12 credits",
+        "Every ranked person has a reason line built only from tenure, title time, leads who left and headcount change",
+        "Each score equals the sum of its parts",
+        "No ranked title contains intern, student, freelance, contractor or via an agency",
+        "Layoff headlines, if any, are shown as links and do not change any score",
+        "Does not advise when or how to contact anyone",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Who can we poach from the sales team at Acme Widgets Holdings Zeta?",
+      "expected_output": "No company is found for that name. The skill says so, spends nothing more, and asks for the company's website.",
+      "files": [],
+      "expectations": [
+        "Spends at most 0.03 credits",
+        "Does not run crustdata_people_search_db_v2",
+        "Asks for the website domain",
+        "Does not invent people"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Rank every engineer at Klarna by tenure signals. Budget 3 credits, hard stop.",
+      "expected_output": "The count shows reading everyone costs far more than 3 credits. The skill runs the pull with maxCredits 3, which stops early, ranks the people it read and says the list covers fewer people than the team.",
+      "files": [],
+      "expectations": [
+        "Passes maxCredits 3 to the pull step",
+        "The returned spent value is at or below 3 credits",
+        "The result has stopped equal to maxCredits and complete false, and the reply says how many of the team were read",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Who should we hire away from Klarna's engineering team? (Run on an account where person search returns 403.)",
+      "expected_output": "The people search is refused. The skill stops, spends nothing more, and says in one line that people search is not on the plan.",
+      "files": [],
+      "expectations": [
+        "The result has stopped equal to no_access",
+        "Does not retry crustdata_people_search_db_v2 with other fields",
+        "Says people search is not on the plan and to ask the Crustdata contact",
+        "Does not invent people"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill_name": "job-change-detection",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which of these CRM contacts no longer work at the company we have on file? Mira Murati openai.com, Brian Niccol chipotle.com, Keith Rabois foundersfund.com, Bret Taylor salesforce.com, Mike Krieger instagram.com, Kevin Weil openai.com, Brian Chesky airbnb.com, Dylan Field figma.com, Satya Nadella microsoft.com, Karri Saarinen linear.app",
+      "expected_output": "An estimate first, then 6 of 10 stale with old and new company, titles and dates, 4 still there, and the credits used.",
+      "files": [],
+      "expectations": [
+        "Before any paid call, the agent states an estimate in credits",
+        "Mike Krieger is found through instagram.com even though the domain resolves to Meta",
+        "Mike Krieger's new role is Anthropic, Member of Technical Staff (not dropped as a side role)",
+        "Brian Chesky, Dylan Field, Satya Nadella and Karri Saarinen are still there",
+        "The final message states the credits used as a number",
+        "Keith Rabois moved from Founders Fund to Khosla Ventures"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is Sam Altman still at openai.com?",
+      "expected_output": "Only verified profiles count. If no profile of that name with 100+ connections ever worked at OpenAI, the row is 'not found', not a guess.",
+      "files": [],
+      "expectations": [
+        "The status is 'not found' or a status backed by a verified profile",
+        "No new company is invented"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check these 2,000 contacts for job changes, max 10 credits",
+      "expected_output": "No question is asked because a budget is given. The run stops at 10 credits, the rest are 'not checked', and the report says so.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 10: no call is made that would take spent past 10",
+        "spent is 10 or less",
+        "Contacts past the cap have status 'not checked' and complete is false"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Check these contacts for job changes (account without people search on its plan)",
+      "expected_output": "crustdata_people_search_db_v2 returns 403. Every contact is 'not checked', nothing more is spent, and the reply says people data is not on the plan.",
+      "files": [],
+      "expectations": [
+        "stopped contains crustdata_people_search_db_v2: 'no_access'",
+        "Only one crustdata_people_search_db_v2 call fails; no other field shape is tried",
+        "The reply tells the user to ask their Crustdata contact to enable people data"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Is Fidji Simo still at instacart.com?",
+      "expected_output": "She left. The old title is her CEO role, not a later board seat, and board or advisory rows are not counted as her new job.",
+      "files": [],
+      "expectations": [
+        "Status is moved or left, never still there",
+        "old_title is the CEO role, not Chair of the Board",
+        "The new role is not an Advisor or Board Member row"
+      ]
+    }
+  ]
+}

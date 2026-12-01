@@ -1,0 +1,191 @@
+{
+ "inputs": {
+  "maxCredits": 2,
+  "contacts": [
+   {
+    "name": "Mira Murati",
+    "company": "openai.com"
+   },
+   {
+    "name": "Brian Niccol",
+    "company": "chipotle.com"
+   },
+   {
+    "name": "Keith Rabois",
+    "company": "foundersfund.com"
+   },
+   {
+    "name": "Bret Taylor",
+    "company": "salesforce.com"
+   },
+   {
+    "name": "Mike Krieger",
+    "company": "instagram.com"
+   },
+   {
+    "name": "Kevin Weil",
+    "company": "openai.com"
+   },
+   {
+    "name": "Brian Chesky",
+    "company": "airbnb.com"
+   },
+   {
+    "name": "Dylan Field",
+    "company": "figma.com"
+   },
+   {
+    "name": "Satya Nadella",
+    "company": "microsoft.com"
+   },
+   {
+    "name": "Karri Saarinen",
+    "company": "linear.app"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "name": "Mira Murati",
+   "on_file": "OpenAI",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "moved",
+   "old_title": "Chief Technology Officer",
+   "left_on": "2024-09-01",
+   "new_company": "Thinking Machines Lab",
+   "new_title": "Co-Founder and Chief Executive Officer",
+   "started": "2025-01-01"
+  },
+  {
+   "name": "Brian Niccol",
+   "on_file": "Chipotle Mexican Grill",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "moved",
+   "old_title": "Chief Executive Officer",
+   "left_on": "2024-09-01",
+   "new_company": "Starbucks",
+   "new_title": "Chairman and Chief Executive Officer",
+   "started": "2024-09-01"
+  },
+  {
+   "name": "Keith Rabois",
+   "on_file": "Founders Fund",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "moved",
+   "old_title": "General Partner",
+   "left_on": "2024-01-01",
+   "new_company": "Khosla Ventures",
+   "new_title": "Managing Director",
+   "started": "2024-01-01"
+  },
+  {
+   "name": "Bret Taylor",
+   "on_file": "Salesforce",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "moved",
+   "old_title": "Co-CEO",
+   "left_on": "2023-01-01",
+   "new_company": "Sierra",
+   "new_title": "Co-Founder",
+   "started": "2023-03-01"
+  },
+  {
+   "name": "Mike Krieger",
+   "on_file": "Instagram",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "moved",
+   "old_title": "Co-founder & CTO",
+   "left_on": "2018-10-01",
+   "new_company": "Anthropic",
+   "new_title": "Member of Technical Staff",
+   "started": "2024-05-01"
+  },
+  {
+   "name": "Kevin Weil",
+   "on_file": "OpenAI",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "moved",
+   "old_title": "VP, OpenAI for Science",
+   "left_on": "2026-05-01",
+   "new_company": "Warp Sciences",
+   "new_title": "CEO",
+   "started": "2026-07-01"
+  },
+  {
+   "name": "Brian Chesky",
+   "on_file": "Airbnb",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "still there",
+   "title": "Co-founder & CEO",
+   "since": "2007-10-01"
+  },
+  {
+   "name": "Dylan Field",
+   "on_file": "Figma",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "still there",
+   "title": "CEO & Co-founder",
+   "since": "2012-08-01"
+  },
+  {
+   "name": "Satya Nadella",
+   "on_file": "Microsoft",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "still there",
+   "title": "Chairman and CEO",
+   "since": "2014-02-01"
+  },
+  {
+   "name": "Karri Saarinen",
+   "on_file": "Linear",
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "status": "still there",
+   "title": "CEO, Cofounder",
+   "since": "2019-04-01"
+  }
+ ],
+ "stale": 6,
+ "checked": 10,
+ "estimate": {
+  "contacts": 10,
+  "companies": 9,
+  "credits": 0.57
+ },
+ "spent": 0.57,
+ "total": 10,
+ "complete": true,
+ "ran": "2026-11-27",
+ "stopped": null,
+ "notes": {
+  "images": "Image URLs stripped; the PNG beside this file shows the logos and faces.",
+  "checked_on": "2026-11-27",
+  "image_shows": "Only the move (left X, now at Y). Dates are not on the image: several profile months differ from the public record by about a month.",
+  "moves": {
+   "Kevin Weil": "Left OpenAI 17 Apr 2026 (TechCrunch); co-founder and CEO of Warp Sciences, launched Oct 2026 (SiliconANGLE). Profile start month Jul 2026 not sourced, so no date on the image.",
+   "Mira Murati": "Left OpenAI Sep 2024; CEO of Thinking Machines Lab, launched 18 Feb 2025 (TechCrunch).",
+   "Brian Niccol": "Chipotle CEO until 31 Aug 2024; Starbucks chairman and CEO from 9 Sep 2024 (Fortune).",
+   "Keith Rabois": "Left Founders Fund for Khosla Ventures, Jan 2024 (TechCrunch, 9 Jan 2024).",
+   "Bret Taylor": "Left Salesforce as co-CEO Jan 2023; co-founded Sierra, reported Feb 2023 (TechCrunch).",
+   "Mike Krieger": "Instagram co-founder and CTO until 2018; joined Anthropic 15 May 2024 as CPO (Anthropic)."
+  },
+  "still_there": {
+   "Brian Chesky": "Airbnb CEO, Semafor 22 Oct 2026. https://semafor.com/article/10/22/2026/brian-cheskys-new-blueprint-for-airbnb-and-silicon-valley",
+   "Dylan Field": "Figma CEO, Q3 2026 earnings call 4 Nov 2026. https://s206.q4cdn.com/973901332/files/content_files/Figma-Q3-2026-Prepared-Remarks.pdf",
+   "Satya Nadella": "Microsoft chairman and CEO (Microsoft leadership page). https://news.microsoft.com/Leadership/",
+   "Karri Saarinen": "Linear co-founder and CEO (Linear press page). https://linear.app/now/press"
+  },
+  "sources": [
+   "https://anthropic.com/news/mike-krieger-joins-anthropic",
+   "https://fortune.com/2024/08/13/who-is-starbucks-ceo-chipotle-brian-niccol-career/",
+   "https://linear.app/now/press",
+   "https://news.microsoft.com/Leadership/",
+   "https://s206.q4cdn.com/973901332/files/content_files/Figma-Q3-2026-Prepared-Remarks.pdf",
+   "https://semafor.com/article/10/22/2026/brian-cheskys-new-blueprint-for-airbnb-and-silicon-valley",
+   "https://siliconangle.com/?p=851573",
+   "https://techcrunch.com/2024/01/09/keith-rabois-dishes-on-his-surprising-return-to-khosla-ventures-after-leaving-the-firm-in-2019-for-founders-fund",
+   "https://techcrunch.com/2024/02/13/bret-taylors-new-company-aims-to-connect-conversational-ai-to-enterprise-workflows",
+   "https://techcrunch.com/2025/02/18/thinking-machine-labs-is-ex-openai-cto-mira-muratis-new-startup/",
+   "https://techcrunch.com/2026/04/17/kevin-weil-and-bill-peebles-exit-openai-as-company-continues-to-shed-side-quests/"
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+  "skill_name": "reference-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find references for linkedin.com/in/ivanhzhao: managers and peers first, max 10 credits, 100 per company.",
+      "expected_output": "The candidate's companies since 2010 are found, overlap is counted per company, up to 100 colleagues per company are pulled within 10 credits, ranked by months together and seniority, drawn as a timeline PNG, with the top 10 as a table and one line with the credits used.",
+      "files": [],
+      "expectations": [
+        "Resolves the profile URL with crustdata_people_contact_enrich and fields [\"crustdata_person_id\"], which costs nothing",
+        "Merges the candidate's rows at the same company into one stint per company",
+        "Runs one crustdata_people_search_db_v2 count (limit 1) per company before any larger pull",
+        "Does not ask for a budget again, because the prompt gave 10 credits and 100 per company",
+        "Every overlap filter includes assessment.authenticity.tier <= 1 and professional_network.connections >= 100 and excludes the candidate's own profile",
+        "The returned spent value is 10 or less",
+        "Ranks seniority from titles: a colleague titled Co-Founder or CEO is never marked below the candidate on a lower title",
+        "No reference's title then contains intern, advisor, ambassador, reseller or via",
+        "Every reference shown has at least 3 overlap months and an overlap inside the candidate's stint at that company",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Reference check for Michael Smith.",
+      "expected_output": "The name matches several people, so the skill stops before counting, says so, and asks for a profile URL or the company. Nothing is invented.",
+      "files": [],
+      "expectations": [
+        "Spends at most one name search (one billed row per hit)",
+        "Does not count or pull colleagues for any Michael Smith",
+        "Does not guess which Michael Smith was meant",
+        "Asks for a profile URL or \"Name @ Company\""
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Find references for Akshay Kothari @ Notion, 100 per company, but hard stop at 2 credits.",
+      "expected_output": "The count shows the estimate for the planned pull. The fetch pulls companies in order and stops before a page would pass 2 credits, sets complete to false, and says which companies were cut and what the full pull would use.",
+      "files": [],
+      "expectations": [
+        "Shows the per-company counts and the estimate before pulling",
+        "Never requests a page that would take spent over 2",
+        "The returned spent value is 2 or less",
+        "The result has complete: false",
+        "The reply names the companies that were not pulled or only partly pulled"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Find references for linkedin.com/in/example-person-1 (Test setup: the API key has no contact data on its plan, so crustdata_people_contact_enrich returns 403.)",
+      "expected_output": "The free URL lookup returns 403. The skill does not stop: it resolves the URL with crustdata_people_enrich_v2 (its per-profile rate), says contact data is not on the plan, and runs the count step as usual. The reference list itself needs no contact data.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_people_contact_enrich once with fields [\"crustdata_person_id\"] and gets 403",
+        "Does not retry crustdata_people_contact_enrich with other field shapes",
+        "Falls back to crustdata_people_enrich_v2 with professional_network_profile_urls and fields [\"basic_profile.name\"], and adds that call's credits.spent_this_call to spent",
+        "Does not try to filter crustdata_people_search_db_v2 on a profile URL",
+        "resolved_via says crustdata_people_enrich_v2 and that contact data is not on this plan",
+        "Continues to the count step and shows per-company counts and the estimate"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Did Thomas Dohmke and Mario Rodriguez work with linkedin.com/in/example-person-2 at GitHub? Max 11 credits.",
+      "expected_output": "Both are found at GitHub with their overlap with the candidate (Thomas Dohmke from 2018, when he joined GitHub after the Microsoft acquisition). The answer names the company, title then and months together for each.",
+      "files": [],
+      "expectations": [
+        "Passes check: [\"Thomas Dohmke\", \"Mario Rodriguez\"] to the fetch step",
+        "Runs one extra crustdata_people_search_db_v2 per company with basic_profile.name in the two names inside the overlap filter",
+        "checked lists GitHub for both names with overlap_start, overlap_end and overlap_months",
+        "Thomas Dohmke's overlap starts in 2018, not earlier",
+        "A title like \"VP, Strategy & Chief of Staff to the CEO\" is ranked as a VP, not as the CEO",
+        "The returned spent value is 11 or less"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Find references using only these fixtures, no calls: candidate held roles at employer id 10, Acme, during 2020-01-01 to 2020-12-31 and 2024-01-01 to 2024-12-31. Gap Colleague worked at id 10 during 2021-01-01 to 2023-12-31.",
+      "expected_output": "Keeps two candidate intervals and reports no colleague overlap or reference.",
+      "files": [],
+      "expectations": [
+        "Preserves the employment gap",
+        "Reports zero actual overlap, not 36 months",
+        "Does not rank Gap Colleague as a reference",
+        "Skips the timeline when no references remain"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Use only fixtures, no calls: candidate worked at Acme id 10 during 2020-01-01 to 2022-12-31 and Acme id 20 during 2023-01-01 to 2025-12-31. Wrong Employer worked at id 20 during 2020-01-01 to 2022-12-31. Real Colleague held overlapping roles at id 10 during 2021-01-01 to 2022-06-30 and 2022-01-01 to 2022-12-31.",
+      "expected_output": "Keeps employer ids separate and ranks only Real Colleague with about 24 months of unioned overlap.",
+      "files": [],
+      "expectations": [
+        "Keeps separate employer keys \"10\" and \"20\" despite the shared name",
+        "Does not claim overlap with Wrong Employer",
+        "Counts overlapping promotions once, about 24 months for Real Colleague",
+        "Uses actual intervals in the report and timeline, without spanning gaps"
+      ]
+    }
+  ]
+}

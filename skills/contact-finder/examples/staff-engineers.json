@@ -1,0 +1,205 @@
+{
+ "step": "fetch",
+ "want": [
+  "business",
+  "personal"
+ ],
+ "unavailable": [],
+ "stopped": null,
+ "message": "",
+ "maxCredits": 15,
+ "total": 5,
+ "fetched": 5,
+ "complete": true,
+ "skipped": [],
+ "not_matched": [],
+ "found": {
+  "business": 5,
+  "personal": 5,
+  "phone": null
+ },
+ "spent": 15.3,
+ "contact_credits": 15,
+ "search_credits": 0.3,
+ "people": [
+  {
+   "name": "Luca G.",
+   "title": "Staff Full Stack Engineer",
+   "company": "Stripe",
+   "city": "Toronto",
+   "result": {
+    "business": [
+     {
+      "value": "l•••@medchart.ca",
+      "status": "deliverable"
+     },
+     {
+      "value": "l•••@medchart.com",
+      "status": "deliverable"
+     },
+     {
+      "value": "l•••@stripe.com",
+      "status": "catch_all"
+     }
+    ],
+    "personal": [
+     {
+      "value": "l•••@gmail.com",
+      "status": "deliverable"
+     },
+     {
+      "value": "l•••@gmail.com",
+      "status": "deliverable"
+     }
+    ],
+    "phone": null
+   }
+  },
+  {
+   "name": "Paul M.",
+   "title": "Staff Engineer",
+   "company": "Datadog",
+   "city": "Paris",
+   "result": {
+    "business": [
+     {
+      "value": "p•••@datadoghq.com",
+      "status": "deliverable"
+     }
+    ],
+    "personal": [
+     {
+      "value": "p•••@gmail.com",
+      "status": "deliverable"
+     },
+     {
+      "value": "p•••@gmail.com",
+      "status": "deliverable"
+     }
+    ],
+    "phone": null
+   }
+  },
+  {
+   "name": "Theron J.",
+   "title": "Senior Staff Software Engineer",
+   "company": "Airbnb",
+   "city": "",
+   "result": {
+    "business": [
+     {
+      "value": "t•••@airbnb.com",
+      "status": "deliverable"
+     }
+    ],
+    "personal": [
+     {
+      "value": "t•••@gmail.com",
+      "status": "deliverable"
+     },
+     {
+      "value": "t•••@outlook.com",
+      "status": "deliverable"
+     }
+    ],
+    "phone": null
+   }
+  },
+  {
+   "name": "Jenny S.",
+   "title": "Senior Staff Engineer",
+   "company": "Shopify",
+   "city": "Austin",
+   "result": {
+    "business": [
+     {
+      "value": "j•••@shopify.com",
+      "status": "unknown"
+     }
+    ],
+    "personal": [
+     {
+      "value": "j•••@gmail.com",
+      "status": "deliverable"
+     },
+     {
+      "value": "j•••@gmail.com",
+      "status": "deliverable"
+     }
+    ],
+    "phone": null
+   }
+  },
+  {
+   "name": "Manoj B.",
+   "title": "Staff Software Engineer",
+   "company": "Atlassian",
+   "city": "",
+   "result": {
+    "business": [
+     {
+      "value": "m•••@atlassian.com",
+      "status": "deliverable"
+     }
+    ],
+    "personal": [
+     {
+      "value": "i•••@gmail.com",
+      "status": "deliverable"
+     }
+    ],
+    "phone": null
+   }
+  }
+ ],
+ "inputs": {
+  "step": "fetch",
+  "want": [
+   "business",
+   "personal"
+  ],
+  "maxCredits": 15,
+  "people": [
+   "<5 x Name @ Company: Stripe, Datadog, Airbnb, Shopify, Atlassian>"
+  ]
+ },
+ "note": "Surnames cut to an initial and emails masked. A real run returns them in full.",
+ "notes": {
+  "method": "Each person's current role and company was checked on the open web on 2026-11-27 (Crustdata web search and public pages). Emails are not part of the check and are masked here.",
+  "Luca G.": {
+   "claim": "Staff Full Stack Engineer at Stripe",
+   "sources": [
+    "(public LinkedIn profile, checked on the web) (Experience: Stripe)",
+    "Contact-directory profile: 'currently a Staff Full Stack Engineer at Stripe'"
+   ]
+  },
+  "Paul M.": {
+   "claim": "Staff Engineer at Datadog (joined via the Quickwit acquisition)",
+   "sources": [
+    "LinkedIn headline: 'Staff Engineer at Datadog (+ tantivy's tyrant, ex Quickwit founder)'",
+    "https://x.com/fulmicoton ('what we are building at Datadog')",
+    "https://www.paradedb.com/blog/tantivy-interview"
+   ]
+  },
+  "Theron J.": {
+   "claim": "Senior Staff Software Engineer at Airbnb (since Mar 2025)",
+   "sources": [
+    "(public LinkedIn profile, checked on the web)"
+   ]
+  },
+  "Jenny S.": {
+   "claim": "Senior Staff Engineer at Shopify",
+   "sources": [
+    "https://x.com/jennystanchak (bio: 'Sr. Staff Developer @shopify')",
+    "https://www.linkedin.com/posts/jennystanchak_shopifysummit-lifeatshopify-techcareers-activity-7334379227615514624-DsnE (Shopify Summit 2025)"
+   ]
+  },
+  "Manoj B.": {
+   "claim": "Staff Software Engineer at Atlassian (since Apr 2025)",
+   "sources": [
+    "LinkedIn: 'Staff Software Engineer, Atlassian, Apr 2025 - Present, Bengaluru'",
+    "https://rocketreach.co/manoj-bhat-email_82258612"
+   ]
+  }
+ }
+}

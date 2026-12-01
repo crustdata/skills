@@ -1,0 +1,257 @@
+{
+ "inputs": {
+  "maxCredits": 2,
+  "rows": [
+   {
+    "domain": "figma.com",
+    "name": "Dylan Field"
+   },
+   {
+    "domain": "vercel.com",
+    "name": "Guillermo Rauch"
+   },
+   {
+    "domain": "ramp.com",
+    "name": "Eric Glyman"
+   },
+   {
+    "domain": "attio.com",
+    "name": "Nicolas Sharp"
+   },
+   {
+    "domain": "deel.com",
+    "name": "Alex Bouaziz"
+   },
+   {
+    "domain": "posthog.com",
+    "name": "James Hawkins"
+   },
+   {
+    "domain": "linear.app",
+    "name": "Karri Saarinen"
+   },
+   {
+    "domain": "clay.com",
+    "name": "Kareem Amin"
+   },
+   {
+    "domain": "stripe.com",
+    "name": "Patrick Collison"
+   },
+   {
+    "domain": "mercury.com",
+    "name": "Immad Akhund"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "domain": "figma.com",
+   "contact": "Dylan Field",
+   "company": "Figma",
+   "industry": "Design Services",
+   "headcount": "1001-5000",
+   "profiles": 3012,
+   "funding": 1448624736,
+   "last_round": "post_ipo_equity",
+   "hq": "San Francisco, California, United States",
+   "title": "CEO & Co-founder",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "vercel.com",
+   "contact": "Guillermo Rauch",
+   "company": "Vercel",
+   "industry": "Software Development",
+   "headcount": "501-1000",
+   "profiles": 1029,
+   "funding": 863000000,
+   "last_round": "series_f",
+   "hq": "San Francisco, California, United States",
+   "title": "CEO",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "ramp.com",
+   "contact": "Eric Glyman",
+   "company": "Ramp",
+   "industry": "Financial Services",
+   "headcount": "1001-5000",
+   "profiles": 2909,
+   "funding": 5567000000,
+   "last_round": "series_g",
+   "hq": "New York, New York, United States",
+   "title": "Co-Founder, Co-CEO",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "attio.com",
+   "contact": "Nicolas Sharp",
+   "company": "Attio",
+   "industry": "Software Development",
+   "headcount": "51-200",
+   "profiles": 206,
+   "funding": 116220932,
+   "last_round": "series_b",
+   "hq": "London, England, United Kingdom",
+   "title": "Co-Founder and CEO",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "deel.com",
+   "contact": "Alex Bouaziz",
+   "company": "Deel",
+   "industry": "Human Resources Services",
+   "headcount": "5001-10000",
+   "profiles": 9419,
+   "funding": 1281999396,
+   "last_round": "series_e",
+   "hq": "San Francisco, California, United States",
+   "title": "Co-founder & CEO",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "posthog.com",
+   "contact": "James Hawkins",
+   "company": "PostHog",
+   "industry": "Software Development",
+   "headcount": "51-200",
+   "profiles": 234,
+   "funding": 182150000,
+   "last_round": "series_e",
+   "hq": "San Francisco, California, United States",
+   "title": "co-ceo",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "linear.app",
+   "contact": "Karri Saarinen",
+   "company": "Linear",
+   "industry": "Software Development",
+   "headcount": "51-200",
+   "profiles": 303,
+   "funding": 233200000,
+   "last_round": "secondary_market",
+   "hq": "San Francisco, California, United States",
+   "title": "CEO, Cofounder",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "clay.com",
+   "contact": "Kareem Amin",
+   "company": "Clay",
+   "industry": "Software Development",
+   "headcount": "501-1000",
+   "profiles": 1580,
+   "funding": 392000000,
+   "last_round": "series_d",
+   "hq": "New York, New York, United States",
+   "title": "Cofounder/CEO",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "stripe.com",
+   "contact": "Patrick Collison",
+   "company": "Stripe",
+   "industry": "Technology, Information and Internet",
+   "headcount": "5001-10000",
+   "profiles": 16889,
+   "funding": 10440247725,
+   "last_round": "secondary_market",
+   "hq": "South San Francisco, California, United States",
+   "title": "CEO",
+   "seniority": "CXO"
+  },
+  {
+   "domain": "mercury.com",
+   "contact": "Immad Akhund",
+   "company": "Mercury",
+   "industry": "Financial Services",
+   "headcount": "1001-5000",
+   "profiles": 1818,
+   "funding": 657128517,
+   "last_round": "series_d",
+   "hq": "San Francisco, California, United States",
+   "title": "CEO & Founder",
+   "seniority": "CXO"
+  }
+ ],
+ "coverage": [
+  {
+   "field": "industry",
+   "found": 10,
+   "of": 10
+  },
+  {
+   "field": "headcount",
+   "found": 10,
+   "of": 10
+  },
+  {
+   "field": "funding",
+   "found": 10,
+   "of": 10
+  },
+  {
+   "field": "hq",
+   "found": 10,
+   "of": 10
+  },
+  {
+   "field": "title",
+   "found": 10,
+   "of": 10
+  },
+  {
+   "field": "seniority",
+   "found": 10,
+   "of": 10
+  }
+ ],
+ "missing": [],
+ "estimate": {
+  "rows": 10,
+  "domains": 10,
+  "contacts_by_name": 10,
+  "contacts_by_url": 0,
+  "credits": 0.9
+ },
+ "spent": 0.6,
+ "total": 10,
+ "fetched": 10,
+ "complete": true,
+ "stopped": null,
+ "ran": "2026-11-27",
+ "notes": {
+  "images": "Image URLs stripped; the PNG beside this file shows the logos and faces.",
+  "checked_on": "2026-11-27",
+  "image_shows": "Company, domain, industry, HQ city and the company's own employee range for Figma, Vercel, Ramp and Attio. Every one checked below.",
+  "employees": {
+   "rule": "The range is each company's self-reported size band. Shown only where independent headcount estimates fall inside it.",
+   "Figma 1,001-5,000": "1,646 employees (IPOScoop, from the 2025 IPO filings). https://www.iposcoop.com/ipo/figma/",
+   "Vercel 501-1,000": "About 861 at year-end 2025 (Revelio Labs); other trackers 772 to 875. https://www.reveliolabs.com/companies/vercel/employees/",
+   "Ramp 1,001-5,000": "About 1,900 in Oct 2026 (Sacra), 2,565 in Jul 2026 (TipRanks). https://sacra.com/c/ramp/ https://www.tipranks.com/private-companies/ramp",
+   "Attio 51-200": "About 170 in Mar 2026 (Revelio Labs), 175 in Jun 2026 (TipRanks). https://www.reveliolabs.com/companies/attio/employees",
+   "Left off the image": "Deel 5,001-10,000 (estimates run 5,000 to 12,000) and Stripe 5,001-10,000 (estimates 10,400 to 17,200) could not be confirmed."
+  },
+  "funding": "Not on the image. Data totals can include secondaries and IPO proceeds. Checked: Vercel $863M matches CB Insights and Sacra; Attio $116M matches tech.eu; PostHog $182M matches Multiples.vc (others $169M to $194M). Figma $1.4B, Deel $1.3B, Clay $392M, Mercury $657M, Linear $233M and Ramp $5.6B do not match a public total, so the README quotes only Vercel and Attio.",
+  "sources": [
+   "https://multiples.vc/private-comps/posthog",
+   "https://news.crunchbase.com/venture/fintech-funding-digital-banking-startup-mercury-lands-200m/",
+   "https://sacra.com/c/figma/",
+   "https://sacra.com/c/ramp/",
+   "https://sacra.com/c/vercel/",
+   "https://tech.eu/2025/08/26/attio-raises-52m-series-b-to-scale-crm-platform/",
+   "https://techcrunch.com/2025/06/10/atlassian-rival-linear-raises-82m-at-1-25b-valuation/",
+   "https://www.cbinsights.com/company/vercel/financials",
+   "https://www.clay.com/blog/series-d",
+   "https://www.iposcoop.com/ipo/figma/",
+   "https://www.reveliolabs.com/companies/attio/employees",
+   "https://www.reveliolabs.com/companies/deel/employees/",
+   "https://www.reveliolabs.com/companies/stripe/employees/",
+   "https://www.reveliolabs.com/companies/vercel/employees/",
+   "https://www.tipranks.com/private-companies/ramp"
+  ],
+  "hq": "Figma, Vercel: San Francisco; Ramp: New York; Attio: London (tech.eu, Attio Series B coverage)."
+ }
+}

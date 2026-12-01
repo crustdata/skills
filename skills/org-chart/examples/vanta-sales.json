@@ -1,0 +1,162 @@
+{
+ "company": "Vanta",
+ "domain": "vanta.com",
+ "cid": 631911,
+ "function": "Sales",
+ "people_in_function": 419,
+ "managers_and_up": 150,
+ "fetched": 150,
+ "complete": true,
+ "kept": 52,
+ "by_level": {
+  "C-level": 0,
+  "SVP": 1,
+  "VP": 4,
+  "Director / Head": 8,
+  "Manager": 39
+ },
+ "root": {
+  "name": "Kelly Bray",
+  "title": "SVP, Global Sales",
+  "since": "2026-08"
+ },
+ "level2": [
+  {
+   "name": "Eric Martin",
+   "title": "VP of Sales",
+   "since": "2025-05",
+   "scope": [],
+   "reports": [
+    {
+     "name": "Emlyn G.",
+     "title": "Head of Sales, Asia-Pacific & Japan",
+     "since": "2025-12"
+    },
+    {
+     "name": "Sam S.",
+     "title": "Director of Sales, Growth",
+     "since": "2026-02"
+    },
+    {
+     "name": "Adrian C.",
+     "title": "Senior Director, Specialty Sales",
+     "since": "2026-09"
+    }
+   ]
+  },
+  {
+   "name": "Julie Martin",
+   "title": "VP of Sales, Americas",
+   "since": "2026-03",
+   "scope": [
+    "americas"
+   ],
+   "reports": [
+    {
+     "name": "Nick F.",
+     "title": "Sales Director - LatAm",
+     "since": "2026-05"
+    },
+    {
+     "name": "Zach P.",
+     "title": "Director, Sales Development (NAMER + LatAm)",
+     "since": "2026-06"
+    }
+   ]
+  },
+  {
+   "name": "Chris Sander",
+   "title": "VP Sales EMEA",
+   "since": "2026-02",
+   "scope": [
+    "emea"
+   ],
+   "reports": [
+    {
+     "name": "Seona T.",
+     "title": "Sales Director, EMEA",
+     "since": "2025-10"
+    },
+    {
+     "name": "Jessica F.",
+     "title": "Director, Sales Development EMEA",
+     "since": "2025-10"
+    }
+   ]
+  },
+  {
+   "name": "Bill Fitzgerald",
+   "title": "Vice President, Global Channel Sales & Alliances",
+   "since": "2026-01",
+   "scope": [
+    "channel",
+    "alliance"
+   ],
+   "reports": [
+    {
+     "name": "Ronal K.",
+     "title": "Head of Strategic Channel Sales, EMEA",
+     "since": "2026-05"
+    }
+   ]
+  }
+ ],
+ "unplaced": [],
+ "managers": 39,
+ "spent": 4.62,
+ "ran": "2026-11-27",
+ "note": "Directors listed as first name and surname initial; photo and profile URLs removed. Reporting lines under each VP in level2.reports are inferred from region and segment words in titles, not confirmed.",
+ "notes": {
+  "checked_on": "2026-11-27",
+  "rule": "Every person and title on the image was checked on the open web. Reporting lines are not drawn: they are not public.",
+  "top_leader": {
+   "finding": "Vanta's CRO Stevie Case left to become President of Field Operations at EvenUp (announced Nov 2026). No successor was found, so the image shows Kelly Bray as the most senior current sales leader, not as CRO.",
+   "sources": [
+    "https://finance.yahoo.com/technology/ai/articles/evenup-names-vanta-stevie-case-153000943.html"
+   ]
+  },
+  "people": [
+   {
+    "name": "Kelly Bray",
+    "title": "SVP, Global Sales",
+    "sources": [
+     "https://www.vanta.com/vantacon/speakers"
+    ]
+   },
+   {
+    "name": "Eric Martin",
+    "title": "VP of Sales",
+    "sources": [
+     "(public LinkedIn profile, checked on the web)",
+     "https://www.comparably.com/companies/vanta/martin-eric",
+     "https://www.withcrew.blog/p/inside-the-gtm-playbooks-at-twilio-vanta-w-stevie-case-cro-vanta"
+    ],
+    "note": "Equilar lists him as former Head of Sales, consistent with the move to VP; his own profile shows VP of Sales at Vanta."
+   },
+   {
+    "name": "Julie Martin",
+    "title": "VP of Sales, Americas",
+    "sources": [
+     "https://www.vanta.com/vantacon/speakers"
+    ]
+   },
+   {
+    "name": "Chris Sander",
+    "title": "VP Sales EMEA",
+    "sources": [
+     "(public LinkedIn profile, checked on the web)",
+     "https://www.linkedin.com/posts/christophersander88_we-are-hiring-sales-leaders-in-dublin-activity-7417154380719865856-1B8O"
+    ]
+   },
+   {
+    "name": "Bill Fitzgerald",
+    "title": "VP, Global Channel Sales and Alliances",
+    "sources": [
+     "https://www.vanta.com/vantacon/speakers"
+    ]
+   }
+  ],
+  "two_martins": "Eric Martin (San Francisco Bay Area, UC Santa Barbara, linkedin.com/in/ericlongmartin) and Julie Martin (New York, VP of Sales Americas on vanta.com) are two different people.",
+  "counts": "The 8 directors and 39 managers in the grey line are current, verified Vanta Sales profiles from the same Crustdata pull (authenticity tier 1 or better, 100+ connections). They are counted, not shown, and not assigned to a VP on the image."
+ }
+}

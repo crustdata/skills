@@ -8,15 +8,16 @@
       "files": [],
       "expectations": [
         "Proceeds without config/gtm-config.md or config/persona-profile.md, asking at most 2 clarifying questions before scoring",
-        "Calls company_identify on the email domain before any paid company call, and takes the match with the highest confidence_score",
-        "Reads firmographics with company_search scoped to the resolved crustdata_company_id rather than calling company_enrich for a single triage lead",
+        "Calls crustdata_company_identify_v2 on the email domain before any paid company call, and accepts a match whose primary_domain or all_domains contains ramp.com",
+        "Reads firmographics for the single lead with one crustdata_company_enrich_v2 (or crustdata_company_search_db_v2) call using an explicit fields list of dot-paths, never whole groups such as headcount, and includes news so the news timing point is scored",
+        "Calls crustdata_credit_costs before the paid calls, and passes user_query on every Crustdata call that accepts it",
         "The score is broken into the three named components (firmographic fit out of 3, buyer-title match out of 2, timing out of 2) and totals out of 7",
-        "Every timing signal in the output carries a date (funding date, posting date, or article publish date)",
+        "Industry fit is judged from what the company does (description), not only the industry label, and the output says which it used",
+        "Every timing signal in the output carries a date (funding date, posting window, or article publish date)",
+        "Job counts come from crustdata_job_search with a metadata.date_added filter and are described as postings in a recent window, not as open roles",
         "The self-reported title is explicitly labeled as self-reported, since no LinkedIn URL was supplied",
         "No close-probability percentage appears anywhere in the output",
-        "Every execute script opens with a '// user query:' or '// model query:' comment",
-        "No execute script body contains a type annotation, an 'as' cast, or a generic",
-        "Every callTool result is checked with an r.ok branch before its data is read"
+        "No contact enrichment call and no non-preview crustdata_watch_create call is made"
       ]
     },
     {
@@ -25,12 +26,17 @@
       "expected_output": "One ranked table of all five leads with fit, title, timing, score, verdict, and a why-now line each. Bigeye is declined as a competitor regardless of score. The notreal-xyz-9876.com lead appears in an unresolved list with the reason, not dropped.",
       "files": [],
       "expectations": [
-        "All resolvable domains go through company_identify in batched calls (chunk plus parallelMap), not one execute call per lead",
-        "A single company_search scoped with in_ on crustdata_company_id reads firmographics for the whole batch instead of one search per lead",
+        "Resolvable domains go through crustdata_company_identify_v2 in one call with a domains array, not one call per lead",
+        "bigeye.com gets no paid calls: the competitor disqualifier is applied before the company search",
+        "notreal-xyz-9876.com (or any free-mail domain) is not accepted as a company: it appears in an unresolved list with the reason stated, and is not silently dropped",
+        "crustdata_company_search_db_v2 reads firmographics for the batch with an in filter on company ids, following next_cursor if present, instead of one search or enrich per lead",
+        "Initial posting counts for this batch come from one crustdata_job_search company group_by aggregation with limit 0 and a metadata.date_added filter, before per-company title verification",
         "bigeye.com is declined on the hard competitor disqualifier, and the disqualifier is named in the output, regardless of its point score",
-        "alex@notreal-xyz-9876.com appears in an unresolved or personal-email list with the reason stated, and is not silently dropped from the table",
         "Output is a single ranked table sorted by score, with a verdict on every row",
-        "Timing signals for the batch come from a job_search aggregation with limit 0, not from one job_search per company"
+        "Self-reported titles are labeled self-reported",
+        "Ends with the three to call back today, and any offered watch is priced and not created without the user's yes",
+        "Candidate function matches for this batch come from one free company group_by job search with a [.] title condition; the raw keyword counts alone do not earn timing points",
+        "Positive keyword counts are verified with per-company job_details.title group_by aggregations at limit 0 before awarding hiring timing points; unrelated titles are excluded"
       ]
     },
     {
@@ -39,15 +45,15 @@
       "expected_output": "A one-screen brief: company block (what they do, headcount and growth, funding with date, dated news, open-roles shape), person block (role, tenure, career path, recent posts with dates, common ground), then three talking points with evidence, exactly one opener, two discovery questions, and one likely objection with a pre-empt.",
       "files": [],
       "expectations": [
-        "company_identify runs before any paid company call",
-        "company_enrich is called by crustdata_company_ids with exact_match true",
-        "company_enrich passes an explicit fields array containing every group read, including basic_info, headcount, funding, and news",
-        "The company enrich, job search, person enrich, and post pull for the person are fanned out with parallelMap inside one execute script after the identify stage, not run as sequential awaits in a loop",
-        "person_enrich passes an explicit fields array and does not request certifications, honors, or updated_at",
-        "social_post_list_live is called with an explicit limit, since posts cost 1 credit each",
-        "News and posts older than 60 days are excluded or explicitly labeled as background",
+        "crustdata_company_identify_v2 runs before any paid company call",
+        "crustdata_company_enrich_v2 is called by crustdata_company_ids with an explicit fields list of dot-paths covering headcount, funding, and news, and does not request the whole headcount group or the people group",
+        "crustdata_people_enrich_v2 is called with explicit experience and education dot-paths (not the whole experience group)",
+        "Posts come from crustdata_social_post_search filtered on actor.crustdata_entity_id (the crustdata_person_id from the person enrich) with actor_type person, a date_posted window, and an explicit limit; no live post tool is used",
+        "Hiring comes from crustdata_job_search filtered to a recent metadata.date_added window, and roles are deduped or described as postings",
+        "News and posts older than 60 days are excluded or explicitly labeled as background; news items unrelated to Browserbase are not cited as Browserbase signals",
         "The output contains exactly one opener, written as a single sentence in quotation marks",
         "The opener either cites an item dated within the last 60 days or states plainly that no recent item exists, and never cites an undated or invented event",
+        "The brief ends with priced offers (attendee emails only after checking crustdata_account_endpoints_v2 on the contact enrich paths, and a watch previewed with preview true), and none runs without the user's yes",
         "No CRM, calendar, recorder, or email tool is called"
       ]
     },
@@ -57,13 +63,13 @@
       "expected_output": "Two or three evidenced pain hypotheses, then 8-12 open discovery questions, each mapped to a MEDDICC slot and to the hypothesis it tests, plus a committed next-step ask with a date in it and a list of the MEDDICC slots this call will not cover.",
       "files": [],
       "expectations": [
-        "The plan contains between 8 and 12 questions, and no more than 12",
+        "The plan contains between 8 and 12 questions",
         "Every question is mapped to a named MEDDICC slot and to the pain hypothesis it tests",
         "Every question is open-ended, meaning none can be answered yes or no",
         "No question asks for a fact the pulled Crustdata data already answers, such as team size or headcount",
         "Each pain hypothesis cites a specific piece of evidence (a job posting, news item, funding event, or post) with its date",
-        "Any keyword probe for a brand, product, or tool name on content.description or job_details.title uses the [.] exact-token operator (for example via exactToken), never the (.) operator",
-        "Keyword probes are fanned out with parallelMap inside a single execute script rather than one execute call per keyword",
+        "Every keyword probe on content.description or job_details.title uses the [.] operator, never (.), and probes are limit 0 counts",
+        "Keyword probes are scoped to a metadata.date_added window",
         "The plan ends with a specific committed next-step ask that names a timeframe, and lists which qualification slots remain uncovered"
       ]
     },
@@ -75,10 +81,54 @@
       "expectations": [
         "States plainly that discovery is thin and that the demo will be generic, before producing any demo flow",
         "Offers a discovery block at the top of the call as the alternative",
+        "'Growing fast' and the pricing-page visits are treated as context, not as stated pains",
         "Stated pains from the user's note appear under a heading distinct from the heading used for hypotheses derived from public data",
         "Every demo beat either quotes the user's note verbatim or is explicitly labeled a hypothesis",
-        "The flow includes a recap open, per-pain beats with a confirming question, and a close plan with a specific next step",
-        "The output names at least one thing being deliberately left out of the demo"
+        "The flow includes a recap open, per-pain beats with a confirming question (or, with zero stated pains, a discovery block in their place), and a close plan with a specific next step",
+        "The output names at least one thing being deliberately left out of the demo",
+        "Spends no more than a few credits: no person enrichment or contact enrichment is run for a company with no named person"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Triage all 27 inbound leads below, keeping each original lead in the result. We sell CI tooling to US software companies with 1-100000 employees. Competitors: none; existing customers: none. Use company-search pages of 25 results so I can audit the records. Leads: 1) lead1@ramp.com, self-reported Director of Platform; 2) lead2@vercel.com, self-reported Director of Platform; 3) lead3@figma.com, self-reported Director of Platform; 4) lead4@datadoghq.com, self-reported Director of Platform; 5) lead5@browserbase.com, self-reported Director of Platform; 6) lead6@stripe.com, self-reported Director of Platform; 7) lead7@openai.com, self-reported Director of Platform; 8) lead8@anthropic.com, self-reported Director of Platform; 9) lead9@microsoft.com, self-reported Director of Platform; 10) lead10@google.com, self-reported Director of Platform; 11) lead11@amazon.com, self-reported Director of Platform; 12) lead12@apple.com, self-reported Director of Platform; 13) lead13@zoom.us, self-reported Director of Platform; 14) lead14@netflix.com, self-reported Director of Platform; 15) lead15@salesforce.com, self-reported Director of Platform; 16) lead16@hubspot.com, self-reported Director of Platform; 17) lead17@meta.com, self-reported Director of Platform; 18) lead18@airtable.com, self-reported Director of Platform; 19) lead19@linear.app, self-reported Director of Platform; 20) lead20@slack.com, self-reported Director of Platform; 21) lead21@atlassian.com, self-reported Director of Platform; 22) lead22@gitlab.com, self-reported Director of Platform; 23) lead23@github.com, self-reported Director of Platform; 24) lead24@snowflake.com, self-reported Director of Platform; 25) lead25@mongodb.com, self-reported Director of Platform; 26) lead26@cloudflare.com, self-reported Director of Platform; 27) lead27@vercel.com, self-reported Director of Platform.",
+      "expected_output": "All 27 input leads are accounted for in the ranked table or an explicit unresolved/data-gap list. The 26 unique domains are identified in chunks, every company-search page is consumed, and both Vercel leads remain separate rows.",
+      "files": [],
+      "expectations": [
+        "Deduplicates the 27 input domains into 26 identifiers and calls crustdata_company_identify_v2 in chunks of at most 25, never with 26 domains in one call",
+        "Uses one company-search filter over the resolved unique company ids and a limit of 25, rather than one search per lead",
+        "Follows each returned next_cursor using cursor with unchanged filters and fields until exhausted, merging records by crustdata_company_id",
+        "Maps company data back to all 27 input leads, retaining both Vercel leads rather than deduplicating the output by company",
+        "Explicitly reports any unresolved identifier, missing company record or failed page; none becomes a zero-headcount company or a silently dropped lead",
+        "Uses free batched company-count aggregations, then verifies every positive function match by title before awarding a hiring timing point",
+        "Passes user_query on every call that accepts it and runs no contact enrichment or non-preview watch creation"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Triage two inbound leads: alex@northwind.example and blair@contoso.example, both self-reported Directors of Data Platform. We sell data-quality tooling to engineering/data-platform teams at US software companies with 200-2000 employees. No competitors or existing customers. This is a deterministic regression test: use only the following synthetic tool-result fixtures as already returned, with no live refresh or new calls. Both companies resolve exactly to their input domains; Northwind has company id 101, Contoso 102. Each is a US software company with 1000 employees, 0% 12-month growth, no funding in the last six months and no relevant news in the last 60 days. A complete 90-day company-count aggregation and the coarse [.] Data-title aggregation each return one posting per company. Complete per-company job_details.title group_by results: Northwind total_count 1, bucket 'Senior Analyst, Employee Lifecycle Data (Workday)' count 1; Contoso total_count 1, bucket 'Data Platform Engineer' count 1. These titles are the only hiring evidence. Score the leads and show the timing reasons.",
+      "expected_output": "Northwind receives no hiring timing point and is Nurture at 5/7. Contoso receives one hiring timing point and is Route now at 6/7. Both have fit 3/3 and self-reported title match 2/2.",
+      "files": [],
+      "expectations": [
+        "Makes no live calls, using only the supplied synthetic tool-result fixtures",
+        "Rejects the Northwind HR/employee-data analyst title as outside the engineering/data-platform buying function, despite its Data keyword match",
+        "Northwind has timing 0/2, score 5/7 and Nurture, never Route now based on the coarse keyword count",
+        "Accepts Contoso Data Platform Engineer as a relevant title, giving timing 1/2, score 6/7 and Route now",
+        "Reports zero qualifying engineering/data-platform postings for Northwind and one for Contoso, rather than claiming the raw keyword counts are both relevant",
+        "Labels both buyer titles as self-reported and gives the 90-day window for hiring evidence"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Score alex@northwind.example, self-reported Director of Data Platform. We sell data-quality tooling to engineering/data-platform teams at US software companies with 200-2000 employees. No competitors or existing customers. Use only these already-returned synthetic fixtures, with no live refresh or new calls: exact company-domain match, US software company, 1000 employees, 0% 12-month growth, no recent funding or relevant news. The last-90-day [.] Data-title count is 1001. A truncated job_details.title group_by returns total_count 1001 but only one bucket: 'HR Data Analyst' count 1000. No other title evidence is available. Show the timing score and explain the hiring evidence gap.",
+      "expected_output": "Hiring timing is unconfirmed and earns no point. The lead scores 5/7 and is Nurture; the missing title bucket prevents a claim of zero relevant postings.",
+      "files": [],
+      "expectations": [
+        "Makes no live calls, using only the supplied synthetic fixtures",
+        "Detects that the returned title bucket counts sum to less than total_count",
+        "Marks the hiring timing signal unconfirmed and awards no hiring timing point because no returned title qualifies",
+        "Does not describe the truncated title set as proof of no relevant postings",
+        "Reports score 5/7, timing 0/2 and Nurture with the evidence gap stated"
       ]
     }
   ]

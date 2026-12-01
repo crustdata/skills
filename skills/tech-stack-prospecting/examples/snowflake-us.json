@@ -1,0 +1,449 @@
+{
+ "tech": "Snowflake",
+ "asked": "Snowflake",
+ "icp": {
+  "country": "United States",
+  "minHeadcount": 200,
+  "maxHeadcount": 5000,
+  "industries": [],
+  "minGrowth12m": null
+ },
+ "total": 5983,
+ "segments": [
+  {
+   "label": "200-500",
+   "n": 2290
+  },
+  {
+   "label": "500-1k",
+   "n": 1457
+  },
+  {
+   "label": "1k-5k",
+   "n": 2236
+  }
+ ],
+ "growing": 721,
+ "fetched": 50,
+ "dropped": 1,
+ "setAside": [
+  {
+   "name": "GSquared Group",
+   "why": "651% growth at a company founded in 2010 with no recent round"
+  },
+  {
+   "name": "Cretex Companies, Inc.",
+   "why": "617% growth at a company founded in 1917 with no recent round"
+  },
+  {
+   "name": "SME Careers",
+   "why": "497% growth at a company of unknown age with no recent round"
+  },
+  {
+   "name": "Jobot",
+   "why": "443% growth at a company founded in 2018 with no recent round"
+  },
+  {
+   "name": "Lowe's",
+   "why": "no website"
+  },
+  {
+   "name": "Johnson & Johnson MedTech | Electrophysiology",
+   "why": "no real website"
+  },
+  {
+   "name": "MiniMed",
+   "why": "261% growth at a company founded in 1949 with no recent round"
+  },
+  {
+   "name": "Boutique Recruiting",
+   "why": "233% growth at a company founded in 2014 with no recent round"
+  },
+  {
+   "name": "East 57th Street Partners",
+   "why": "230% growth at a company founded in 2014 with no recent round"
+  },
+  {
+   "name": "Brivo",
+   "why": "171% growth at a company founded in 1999 with no recent round"
+  },
+  {
+   "name": "ExcelGens, Inc.",
+   "why": "154% growth at a company founded in 2011 with no recent round"
+  },
+  {
+   "name": "Banner Life family of companies | life insurance",
+   "why": "a sub-page of a bigger company"
+  },
+  {
+   "name": "Pacer Group",
+   "why": "118% growth at a company founded in 2004 with no recent round"
+  },
+  {
+   "name": "OwlSure",
+   "why": "116% growth at a company of unknown age with no recent round"
+  },
+  {
+   "name": "Sailor Health",
+   "why": "profile says +789%, verified people say +197%"
+  },
+  {
+   "name": "Polymarket",
+   "why": "profile says +225%, verified people say +83%"
+  },
+  {
+   "name": "v4c.ai",
+   "why": "profile says +221%, verified people say +87%"
+  }
+ ],
+ "complete": false,
+ "spent": 2.55,
+ "stopped": null,
+ "industries": [
+  {
+   "name": "Software Development",
+   "n": 17
+  },
+  {
+   "name": "Technology, Information and Internet",
+   "n": 7
+  },
+  {
+   "name": "Energy Technology",
+   "n": 3
+  },
+  {
+   "name": "Hospitals and Health Care",
+   "n": 2
+  },
+  {
+   "name": "IT Services and IT Consulting",
+   "n": 2
+  },
+  {
+   "name": "Computer and Network Security",
+   "n": 1
+  },
+  {
+   "name": "Defense and Space Manufacturing",
+   "n": 1
+  },
+  {
+   "name": "Law Practice",
+   "n": 1
+  },
+  {
+   "name": "Spectator Sports",
+   "n": 1
+  }
+ ],
+ "companies": [
+  {
+   "name": "Sailor Health",
+   "domain": "sailorhealth.com",
+   "industry": "Hospitals and Health Care",
+   "headcount": 231,
+   "growth12m": 788.5,
+   "founded": 2024
+  },
+  {
+   "name": "Fluidstack",
+   "domain": "fluidstack.io",
+   "industry": "Technology, Information and Internet",
+   "headcount": 608,
+   "growth12m": 473.6,
+   "founded": 2017
+  },
+  {
+   "name": "Blitzy",
+   "domain": "blitzy.com",
+   "industry": "Software Development",
+   "headcount": 242,
+   "growth12m": 393.9,
+   "founded": 2023
+  },
+  {
+   "name": "Serval",
+   "domain": "serval.com",
+   "industry": "Software Development",
+   "headcount": 215,
+   "growth12m": 313.5,
+   "founded": 2024
+  },
+  {
+   "name": "Reflection",
+   "domain": "reflection.ai",
+   "industry": "Software Development",
+   "headcount": 336,
+   "growth12m": 295.3,
+   "founded": 2024
+  },
+  {
+   "name": "TENEX.AI",
+   "domain": "tenex.ai",
+   "industry": "Technology, Information and Internet",
+   "headcount": 201,
+   "growth12m": 286.5,
+   "founded": 2024
+  },
+  {
+   "name": "Profound",
+   "domain": "tryprofound.com",
+   "industry": "Technology, Information and Internet",
+   "headcount": 451,
+   "growth12m": 252.3,
+   "founded": 2024
+  },
+  {
+   "name": "Polymarket",
+   "domain": "polymarket.com",
+   "industry": "Software Development",
+   "headcount": 594,
+   "growth12m": 224.6,
+   "founded": 2020
+  },
+  {
+   "name": "v4c.ai",
+   "domain": "v4c.ai",
+   "industry": "IT Services and IT Consulting",
+   "headcount": 548,
+   "growth12m": 220.5,
+   "founded": null
+  },
+  {
+   "name": "Baseten",
+   "domain": "baseten.co",
+   "industry": "Software Development",
+   "headcount": 487,
+   "growth12m": 214.2,
+   "founded": 2019
+  },
+  {
+   "name": "Higgsfield AI",
+   "domain": "higgsfield.ai",
+   "industry": "Technology, Information and Internet",
+   "headcount": 650,
+   "growth12m": 195.5,
+   "founded": 2023
+  },
+  {
+   "name": "XBOW",
+   "domain": "xbow.com",
+   "industry": "Computer and Network Security",
+   "headcount": 304,
+   "growth12m": 192.3,
+   "founded": 2024
+  },
+  {
+   "name": "HappyRobot",
+   "industry": "Software Development",
+   "headcount": 260,
+   "growth12m": 192.1
+  },
+  {
+   "name": "Anyscale",
+   "industry": "Software Development",
+   "headcount": 885,
+   "growth12m": 187.3
+  },
+  {
+   "name": "AfterQuery",
+   "industry": "Software Development",
+   "headcount": 286,
+   "growth12m": 186
+  },
+  {
+   "name": "CodeRabbit",
+   "industry": "Software Development",
+   "headcount": 329,
+   "growth12m": 183.6
+  },
+  {
+   "name": "The Swift Group, LLC",
+   "industry": "IT Services and IT Consulting",
+   "headcount": 283,
+   "growth12m": 167
+  },
+  {
+   "name": "Rogo",
+   "industry": "Software Development",
+   "headcount": 263,
+   "growth12m": 163
+  },
+  {
+   "name": "Decagon",
+   "industry": "Software Development",
+   "headcount": 646,
+   "growth12m": 160.5
+  },
+  {
+   "name": "Employ",
+   "industry": "Software Development",
+   "headcount": 3028,
+   "growth12m": 154.2
+  },
+  {
+   "name": "True Anomaly",
+   "industry": "Defense and Space Manufacturing",
+   "headcount": 554,
+   "growth12m": 147.3
+  },
+  {
+   "name": "Solace",
+   "industry": "Hospitals and Health Care",
+   "headcount": 1456,
+   "growth12m": 145.5
+  },
+  {
+   "name": "Eve",
+   "industry": "Technology, Information and Internet",
+   "headcount": 405,
+   "growth12m": 142.5
+  },
+  {
+   "name": "Modal",
+   "industry": "Software Development",
+   "headcount": 256,
+   "growth12m": 137
+  },
+  {
+   "name": "Blink - Employee Experience Platform",
+   "industry": "Software Development",
+   "headcount": 404,
+   "growth12m": 136.3
+  },
+  {
+   "name": "Lyzr AI",
+   "industry": "Technology, Information and Internet",
+   "headcount": 255,
+   "growth12m": 133.9
+  },
+  {
+   "name": "TopDog Law",
+   "industry": "Law Practice",
+   "headcount": 233,
+   "growth12m": 133
+  },
+  {
+   "name": "ON.energy",
+   "industry": "Energy Technology",
+   "headcount": 339,
+   "growth12m": 132.2
+  },
+  {
+   "name": "Playfly Sports",
+   "industry": "Spectator Sports",
+   "headcount": 1171,
+   "growth12m": 130.1
+  },
+  {
+   "name": "Replit",
+   "industry": "Software Development",
+   "headcount": 738,
+   "growth12m": 129.2
+  },
+  {
+   "name": "Harvey",
+   "industry": "Software Development",
+   "headcount": 2019,
+   "growth12m": 123.3
+  },
+  {
+   "name": "Nominal",
+   "industry": "Software Development",
+   "headcount": 272,
+   "growth12m": 123
+  },
+  {
+   "name": "fal",
+   "industry": "Technology, Information and Internet",
+   "headcount": 214,
+   "growth12m": 118.4
+  },
+  {
+   "name": "Nextpower",
+   "industry": "Energy Technology",
+   "headcount": 1198,
+   "growth12m": 118.2
+  },
+  {
+   "name": "Base Power Company",
+   "industry": "Energy Technology",
+   "headcount": 512,
+   "growth12m": 116.9
+  }
+ ],
+ "ranked": [
+  {
+   "name": "Blitzy",
+   "industry": "Software Development",
+   "team": 230,
+   "verified12m": 290,
+   "growth12m": 394,
+   "what": "AI coding"
+  },
+  {
+   "name": "Fluidstack",
+   "industry": "Technology, Information and Internet",
+   "team": 536,
+   "verified12m": 260,
+   "growth12m": 474
+  },
+  {
+   "name": "TENEX.AI",
+   "industry": "Technology, Information and Internet",
+   "team": 176,
+   "verified12m": 245,
+   "growth12m": 287,
+   "what": "AI security"
+  },
+  {
+   "name": "Serval",
+   "industry": "Software Development",
+   "team": 198,
+   "verified12m": 236,
+   "growth12m": 314,
+   "what": "IT automation"
+  },
+  {
+   "name": "Profound",
+   "industry": "Technology, Information and Internet",
+   "team": 432,
+   "verified12m": 222,
+   "growth12m": 252,
+   "what": "AI search marketing"
+  },
+  {
+   "name": "Reflection",
+   "industry": "Software Development",
+   "team": 314,
+   "verified12m": 211,
+   "growth12m": 295,
+   "what": "Open AI models"
+  },
+  {
+   "name": "Baseten",
+   "industry": "Software Development",
+   "team": 538,
+   "verified12m": 209,
+   "growth12m": 214
+  }
+ ],
+ "show": [
+  "Blitzy",
+  "TENEX.AI",
+  "Serval",
+  "Profound",
+  "Reflection"
+ ],
+ "notes": [
+  "Image: the top 5 of `ranked` that passed a web check. Fluidstack (+260% verified) is left off the image because public headcount sources conflict (one tracker shows flat headcount).",
+  "Snowflake use: each shown company has its own job posting that names Snowflake. Blitzy https://www.linkedin.com/jobs/view/4423000869 ; TENEX.AI https://jobs.ashbyhq.com/tenex/92439d53-0749-4486-b50b-dc908169676f ; Serval https://www.linkedin.com/jobs/view/4460078780 ; Profound https://www.linkedin.com/jobs/view/4485545150 ; Reflection https://jobs.ashbyhq.com/reflectionai/b8aa9e15-39c1-416d-bdca-9f06244ac5af",
+  "Growth: verified people, joined minus left over 12 months. It agrees with the profile figure within the sanity check for every shown company. Each raised a large round in 2026, which fits fast hiring:",
+  "Blitzy $200M at $1.4B, May 2026: https://www.businesswire.com/news/home/20260505342338/en/",
+  "TENEX.AI $250M Series B, Mar 2026, plans 250+ hires: https://tenex.ai/news/series-b/",
+  "Serval $150M Series C, Oct 2026, plans 500+ hires: https://pulse2.com/serval-raises-150-million-series-c-at-3-billion-valuation-led-by-sequoia",
+  "Profound $180M Series D, Sep 2026: https://www.tryprofound.com/newsroom/profound-raises-usd180m-series-d-at-usd1-8b-valuation-to-build-the-ai-platform-for-marketing-teams",
+  "Reflection, open frontier AI lab, $2B Oct 2025 and a 2026 round: https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek"
+ ]
+}

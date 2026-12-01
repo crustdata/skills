@@ -1,0 +1,186 @@
+{
+ "role": [
+  "Product Manager"
+ ],
+ "label": "Product Managers",
+ "city": "New York",
+ "days": 30,
+ "total_posts": 1370,
+ "companies_hiring": 410,
+ "read": {
+  "companies": 10,
+  "posts": 235,
+  "roles": 201,
+  "duplicates": 34
+ },
+ "cost": {
+  "count": 0,
+  "pull": 7.35,
+  "total": 7.35
+ },
+ "companies": [
+  {
+   "id": 680999,
+   "name": "JPMorganChase",
+   "posts": 47,
+   "open_roles": 41,
+   "median_days_open": 36,
+   "pay_low": null,
+   "pay_high": null,
+   "pay_median_low": null,
+   "pay_median_high": null,
+   "with_pay": 0
+  },
+  {
+   "id": 4926893,
+   "name": "Google",
+   "posts": 42,
+   "open_roles": 39,
+   "median_days_open": 17,
+   "pay_low": 138000,
+   "pay_high": 391000,
+   "pay_median_low": 192000,
+   "pay_median_high": 278000,
+   "with_pay": 39,
+   "sample_post": {
+    "url": "https://www.indeed.com/viewjob?jk=5790521972aa2710",
+    "says": "Senior Product Manager: 'US: $192000 - $278000 (USD) + 20% bonus target'"
+   }
+  },
+  {
+   "id": 1079525,
+   "name": "Amazon Lab126",
+   "posts": 35,
+   "open_roles": 34,
+   "median_days_open": 55,
+   "pay_low": 127900,
+   "pay_high": 279900,
+   "pay_median_low": 166300,
+   "pay_median_high": 225000,
+   "with_pay": 34,
+   "sample_post": {
+    "url": "https://www.indeed.com/viewjob?jk=65d71b3904200825",
+    "says": "Principal Product Manager - Technical: '206,900.00 - 279,900.00 USD'"
+   }
+  },
+  {
+   "id": 631394,
+   "name": "Stripe",
+   "posts": 19,
+   "open_roles": 19,
+   "median_days_open": 56,
+   "pay_low": 120000,
+   "pay_high": 321500,
+   "pay_median_low": 214300,
+   "pay_median_high": 321500,
+   "with_pay": 19,
+   "sample_post": {
+    "url": "https://www.linkedin.com/jobs/view/4491482853",
+    "says": "Product Manager, Business Network: '$214,300 - $321,500'"
+   }
+  },
+  {
+   "id": 1033829,
+   "name": "Amazon Web Services (AWS)",
+   "posts": 18,
+   "open_roles": 16,
+   "median_days_open": 55,
+   "pay_low": 136000,
+   "pay_high": 281800,
+   "pay_median_low": 174450,
+   "pay_median_high": 236000,
+   "with_pay": 16,
+   "sample_post": {
+    "url": "https://www.indeed.com/viewjob?jk=7d2eddc96e9f3cee",
+    "says": "Principal Product Manager, Technical, AWS FDE: '206,900.00 - 279,900.00 USD'"
+   }
+  },
+  {
+   "id": 6035622,
+   "name": "Bloomberg",
+   "posts": 16,
+   "open_roles": 15,
+   "median_days_open": 73,
+   "pay_low": 140000,
+   "pay_high": 330000,
+   "pay_median_low": 140000,
+   "pay_median_high": 295000,
+   "with_pay": 15,
+   "sample_post": {
+    "url": "https://www.indeed.com/viewjob?jk=07c59cb562f6cf93",
+    "says": "Technical Product Manager, GenAI Platforms: 'Salary Range = 140,000 - 295,000 USD Annual'"
+   }
+  },
+  {
+   "id": 5714,
+   "name": "Uber",
+   "posts": 14,
+   "open_roles": 14,
+   "median_days_open": 51,
+   "pay_low": 161000,
+   "pay_high": 240000,
+   "pay_median_low": 203000,
+   "pay_median_high": 225500,
+   "with_pay": 14,
+   "sample_post": {
+    "url": "https://www.indeed.com/viewjob?jk=1a9d1084d2680a1d",
+    "says": "Lead Product Manager, AV Labs: 'USD $216,000 per year - USD $240,000 per year'"
+   }
+  },
+  {
+   "id": 631384,
+   "name": "Datadog",
+   "posts": 16,
+   "open_roles": 10,
+   "median_days_open": 52,
+   "pay_low": 192000,
+   "pay_high": 305000,
+   "pay_median_low": 192000,
+   "pay_median_high": 240000,
+   "with_pay": 8
+  },
+  {
+   "id": 682031,
+   "name": "MSCI Inc.",
+   "posts": 14,
+   "open_roles": 8,
+   "median_days_open": 59,
+   "pay_low": 86000,
+   "pay_high": 235000,
+   "pay_median_low": 147500,
+   "pay_median_high": 192000,
+   "with_pay": 8
+  },
+  {
+   "id": 635454,
+   "name": "Oscar Health",
+   "posts": 14,
+   "open_roles": 5,
+   "median_days_open": 18,
+   "pay_low": 135792,
+   "pay_high": 236911,
+   "pay_median_low": 180504,
+   "pay_median_high": 236911,
+   "with_pay": 5
+  }
+ ],
+ "salary": {
+  "roles_with_pay": 158,
+  "roles_read": 201,
+  "currency": "USD",
+  "median_low": 180504,
+  "median_high": 240000,
+  "p10_low": 140000,
+  "p90_high": 321500
+ },
+ "days_open": {
+  "median": 38,
+  "over_30": 116,
+  "over_60": 66
+ },
+ "notes": [
+  "Live run on 2026-11-27, posts seen in the last 30 days. The image shows the six companies with the most open roles whose posts list pay (JPMorganChase has 41 open roles but lists no pay, so it is left off the image).",
+  "Open roles = posts of that company for the title in New York, with the same job listed on two sites counted once. Typical pay = the median low and median high of the ranges in that company's posts; one sample post per company is linked as the source.",
+  "Logos removed from this file (the PNG shows them)."
+ ]
+}

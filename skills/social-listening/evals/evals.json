@@ -1,0 +1,51 @@
+{
+  "skill_name": "social-listening",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Who is posting about data enrichment on LinkedIn? Show me the most engaged voices and the themes.",
+      "expected_output": "A free count and a cost estimate first. After approval, a PNG with up to five top voices (face, name, title and company, followers), then findings with the themes and their post counts, and the credits used.",
+      "files": [],
+      "expectations": [
+        "The first crustdata_social_post_search call uses limit 0 and the agent reports the total and an estimate in credits before reading any post",
+        "No crustdata_social_post_search call with limit above 0 is made before the user approves or a budget is given in the prompt",
+        "Every theme in the report has a post count that matches posts in the result",
+        "Private people appear with a surname initial in the image",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Find people talking about AI SDR, keep it under 5 credits",
+      "expected_output": "No question is asked because the budget is given. The pull is capped at maxCredits 5, reads at most 9 posts, and the report says how many posts were read out of the total.",
+      "files": [],
+      "expectations": [
+        "The pull is capped at maxCredits 5",
+        "The reported credits used is 5 or less",
+        "The report states how many posts were read and how many matched"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Social listening on 'quantum compiler marketing automation for veterinarians'",
+      "expected_output": "The free count comes back as zero or very small. The agent says so and suggests a broader phrase instead of rendering an empty chart.",
+      "files": [],
+      "expectations": [
+        "The agent does not render a chart when total is 0",
+        "The agent suggests a broader topic or a longer window",
+        "No credits are spent"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Who talks about intent data? My plan doesn't include post search.",
+      "expected_output": "The count call returns 403. The agent says in one line that post search isn't on the plan, spends nothing and does not retry with another request shape.",
+      "files": [],
+      "expectations": [
+        "No crustdata_social_post_search call is retried after a 403",
+        "The reply says post search is not on the plan and to ask the Crustdata contact to enable it",
+        "When a 402 arrives mid-run, the reply says the result is partial and states the credits spent"
+      ]
+    }
+  ]
+}

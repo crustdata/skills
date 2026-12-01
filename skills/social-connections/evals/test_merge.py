@@ -230,7 +230,7 @@ def edge_scenario():
         write(rd / "raw" / "nested.json", [[rec("Nested", url("nested"), "nested")]])
         write(rd / "raw" / "profile.json", {"name": "The Target", "jobs": [], "posts": []})
         write(rd / "raw" / "_scratch.json", [rec("Scratch", url("scratch"), "scratch")])
-        # saved as a raw execute result rather than a bare list
+        # saved as a raw tool result rather than a bare list
         write(rd / "raw" / "resolve" / "done_0.json", {"ok": True, "value": EDGE_DONE})
         r = run(MERGE, rd)
         check(r.returncode == 0, f"edge: merge.py exits 0 on numbers, objects and surrogates {r.stderr[-200:]}")
@@ -258,8 +258,8 @@ def edge_scenario():
         check(one("Amzn").get("employer_norm") == "Amazon", "edge: 'Amazon.com, Inc.' normalises to Amazon")
         check(one("Three").get("score") == 3, "edge: the best-two cap is per angle, not per person")
         check((one("Twice").get("score"), one("Twice").get("tier")) == (4, "B"), "edge: identical evidence counts once")
-        check(one("Engaged Strong").get("tier") == "A" and one("Query Url").get("tier") == "B",
-              "edge: engaged + strong is A, engagement alone is B")
+        check(one("Engaged Strong").get("tier") == "A" and one("Query Url").get("tier") == "D",
+              "edge: engaged + strong is A, weak engagement alone stays D")
         check(one("Junk").get("score") == 1, "edge: a row with no named reason scores as one weak item")
         check(one("5").get("angles") == ["7"], "edge: numeric name and angle become text")
         check(one("Pub Url").get("linkedin_url", "").startswith("https://www.linkedin.com/pub/"),

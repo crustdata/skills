@@ -1,0 +1,361 @@
+{
+ "you": "ramp.com",
+ "spent": 3.15,
+ "stopped": null,
+ "jobSince": "2026-08-29",
+ "hireSince": "2026-05-28",
+ "companies": [
+  {
+   "domain": "ramp.com",
+   "you": true,
+   "name": "Ramp",
+   "team": 2079,
+   "change12m": 25.9,
+   "byFunction": {
+    "Engineering": 427,
+    "Sales": 380,
+    "Marketing": 61,
+    "Product": 17,
+    "Customer success": 163,
+    "Operations": 90,
+    "Finance": 53
+   },
+   "openRoles": {
+    "posted": 332,
+    "byFunction": {
+     "Engineering": 78,
+     "Sales": 122,
+     "Customer success": 41,
+     "Operations": 51,
+     "Product": 11,
+     "Marketing": 15,
+     "Other": 14
+    }
+   },
+   "funding": {
+    "total": 5567000000,
+    "lastRound": "series_g",
+    "lastAmount": 1850000000,
+    "lastDate": "2026-10-09",
+    "verified": true,
+    "line": "$1.85B at $60B (reported)",
+    "when": "Oct 2026"
+   },
+   "seniorHires": {
+    "inSearch": 36,
+    "fromOutside": [
+     {
+      "name": "Rahul S.",
+      "title": "CTO",
+      "start": "2026-06",
+      "from": "Cohere.io"
+     },
+     {
+      "name": "Katrina H.",
+      "title": "Proposed Bank President and Chief Trust Officer",
+      "start": "2026-09",
+      "from": "Pitney Bowes Bank"
+     },
+     {
+      "name": "Marc A.",
+      "title": "Head of AI Partnerships",
+      "start": "2026-08",
+      "from": "Clarity Money"
+     },
+     {
+      "name": "Derek W.",
+      "title": "Director of Product Accounting",
+      "start": "2026-06",
+      "from": "Uber"
+     },
+     {
+      "name": "Max S.",
+      "title": "Head of Agentic AI",
+      "start": "2026-09",
+      "from": "Ecom Lab"
+     }
+    ]
+   }
+  },
+  {
+   "domain": "brex.com",
+   "you": false,
+   "name": "Brex",
+   "acquired": true,
+   "team": 1386,
+   "change12m": 8.0,
+   "byFunction": {
+    "Engineering": 268,
+    "Sales": 308,
+    "Marketing": 45,
+    "Product": 16,
+    "Customer success": 118,
+    "Operations": 85,
+    "Finance": 34
+   },
+   "openRoles": {
+    "posted": 181,
+    "byFunction": {
+     "Other": 20,
+     "Operations": 24,
+     "Sales": 32,
+     "Marketing": 35,
+     "Engineering": 53,
+     "Product": 15,
+     "Customer success": 2
+    }
+   },
+   "funding": {
+    "verified": true,
+    "line": "Acquired by Capital One",
+    "when": "Apr 2026"
+   },
+   "seniorHires": {
+    "inSearch": 24,
+    "fromOutside": [
+     {
+      "name": "Haley K.",
+      "title": "SVP of Sales",
+      "start": "2026-09",
+      "from": "Highspot"
+     },
+     {
+      "name": "Parul S.",
+      "title": "Head of Product Expansion",
+      "start": "2026-11",
+      "from": "HubSpot"
+     },
+     {
+      "name": "Danny G.",
+      "title": "Senior Director of Revenue Operations",
+      "start": "2026-09",
+      "from": "Envoy"
+     },
+     {
+      "name": "Leandro C.",
+      "title": "Creative Director, Brand Experience",
+      "start": "2026-08",
+      "from": "Figma"
+     },
+     {
+      "name": "Miguel M.",
+      "title": "Head of Account Management",
+      "start": "2026-06",
+      "from": "Webflow"
+     }
+    ]
+   }
+  },
+  {
+   "domain": "mercury.com",
+   "you": false,
+   "name": "Mercury",
+   "team": 1212,
+   "change12m": 22.9,
+   "byFunction": {
+    "Engineering": 281,
+    "Sales": 90,
+    "Marketing": 49,
+    "Product": 30,
+    "Customer success": 100,
+    "Operations": 59,
+    "Finance": 40
+   },
+   "openRoles": {
+    "posted": 195,
+    "byFunction": {
+     "Engineering": 73,
+     "Other": 38,
+     "Sales": 11,
+     "Operations": 28,
+     "Product": 19,
+     "Marketing": 14,
+     "Customer success": 12
+    }
+   },
+   "funding": {
+    "verified": true,
+    "line": "$200M Series D at $5.2B",
+    "when": "May 2026"
+   },
+   "seniorHires": {
+    "inSearch": 21,
+    "fromOutside": [
+     {
+      "name": "Alexander V.",
+      "title": "VP of Engineering, Banking",
+      "start": "2026-09",
+      "from": "Varo Bank"
+     },
+     {
+      "name": "Stephen C.",
+      "title": "Head of Brand",
+      "start": "2026-08",
+      "from": "Airbnb"
+     },
+     {
+      "name": "Taryn R.",
+      "title": "Head of Revenue Enablement",
+      "start": "2026-08",
+      "from": "Plaid"
+     },
+     {
+      "name": "Natalia B.",
+      "title": "Head of Comms",
+      "start": "2026-09",
+      "from": "Samsara"
+     },
+     {
+      "name": "Taylor M.",
+      "title": "Head of Data Engineering",
+      "start": "2026-09",
+      "from": "Astronomer"
+     }
+    ]
+   }
+  },
+  {
+   "domain": "airwallex.com",
+   "you": false,
+   "name": "Airwallex",
+   "team": 1991,
+   "change12m": 29.6,
+   "byFunction": {
+    "Engineering": 297,
+    "Sales": 481,
+    "Marketing": 115,
+    "Product": 50,
+    "Customer success": 41,
+    "Operations": 115,
+    "Finance": 91
+   },
+   "openRoles": {
+    "posted": 1112,
+    "byFunction": {
+     "Sales": 537,
+     "Operations": 131,
+     "Other": 143,
+     "Engineering": 174,
+     "Marketing": 73,
+     "Customer success": 39,
+     "Product": 15
+    }
+   },
+   "funding": {
+    "verified": true,
+    "line": "$320M Series H at $11B",
+    "when": "Jun 2026"
+   },
+   "seniorHires": {
+    "inSearch": 61,
+    "fromOutside": [
+     {
+      "name": "Dan K.",
+      "title": "Global VP Product, Agentic Banking",
+      "start": "2026-07",
+      "from": "Coinbase"
+     },
+     {
+      "name": "Neha G.",
+      "title": "Head of Partnerships Strategy",
+      "start": "2026-08",
+      "from": "Gusto"
+     },
+     {
+      "name": "Marcela G.",
+      "title": "Director of Credit Risk Operations",
+      "start": "2026-08",
+      "from": "Brex"
+     },
+     {
+      "name": "Sajid F.",
+      "title": "Director, Enterprise Content",
+      "start": "2026-07",
+      "from": "Snowflake"
+     },
+     {
+      "name": "Anirudh N.",
+      "title": "Director of Product, Payment Acceptance",
+      "start": "2026-09",
+      "from": "HTS"
+     }
+    ]
+   }
+  },
+  {
+   "domain": "navan.com",
+   "you": false,
+   "name": "Navan",
+   "team": 2354,
+   "change12m": 24.9,
+   "ticker": "NAVN",
+   "byFunction": {
+    "Engineering": 300,
+    "Sales": 729,
+    "Marketing": 58,
+    "Product": 27,
+    "Customer success": 80,
+    "Operations": 145,
+    "Finance": 54
+   },
+   "openRoles": {
+    "posted": 251,
+    "byFunction": {
+     "Marketing": 47,
+     "Other": 50,
+     "Engineering": 70,
+     "Sales": 44,
+     "Operations": 26,
+     "Customer success": 6,
+     "Product": 8
+    }
+   },
+   "funding": {
+    "verified": true,
+    "line": "Public (NAVN), $923M IPO",
+    "when": "Oct 2025"
+   },
+   "seniorHires": {
+    "inSearch": 82,
+    "fromOutside": [
+     {
+      "name": "Tsafrir E.",
+      "title": "Chief Information Officer",
+      "start": "2026-07",
+      "from": "monday.com"
+     },
+     {
+      "name": "Blake H.",
+      "title": "VP, Product",
+      "start": "2026-09",
+      "from": "California College of the Arts"
+     },
+     {
+      "name": "Simon T.",
+      "title": "VP of Sales",
+      "start": "2026-09",
+      "from": "BoomPop"
+     },
+     {
+      "name": "Liz M.",
+      "title": "Senior Director, Finance",
+      "start": "2026-09",
+      "from": "BoomPop"
+     },
+     {
+      "name": "Roni T.",
+      "title": "Head of Business Operations",
+      "start": "2026-07",
+      "from": "Natural Intelligence"
+     }
+    ]
+   }
+  }
+ ],
+ "notes": [
+  "Image: Ramp plus the first three competitors with every number present and funding checked on the web (Brex, Mercury, Airwallex). Navan stays in the data and the report.",
+  "Team sizes are verified people on LinkedIn data via Crustdata. Public third-party estimates agree: Ramp about 1,900 (Sacra, Oct 2026) https://sacra.com/c/ramp/ ; Brex about 1,418 (Revelio Labs, Jun 2026) https://www.reveliolabs.com/companies/brex/employees ; Mercury about 1,186 (6figr, Sep 2026) https://6figr.com/company/mercury ; Airwallex about 2,000 to 3,000 (Built In, Revelio Labs) https://www.reveliolabs.com/companies/airwallex/employees",
+  "Funding: Ramp $1.85B at $60B pre-money, Oct 2026, reported by Bloomberg, no company release found: https://www.fintechfutures.com/venture-capital-funding/ramp-reportedly-hits-60bn-valuation-in-1.85bn-funding-round ; Brex acquired by Capital One, closed Apr 7 2026: https://www.capitalone.com/about/newsroom/capital-one-completes-acquisition-of-brex/ ; Mercury $200M Series D at $5.2B, May 20 2026: https://mercury.com/blog/series-d-announcement ; Airwallex $320M Series H at $11B, Jun 2026: https://www.airwallex.com/newsroom/airwallex-secures-320-million-in-series-h-funding-valuation-hits-11-billion ; Navan public, $923M IPO, Oct 30 2025: https://www.bloomberg.com/news/articles/2025-10-30/travel-software-firm-navan-holders-raise-923-million-in-ipo",
+  "Senior hires are in the data for the report only. They are not on the image and their titles were not web-checked."
+ ]
+}

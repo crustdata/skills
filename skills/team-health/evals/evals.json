@@ -1,0 +1,73 @@
+{
+  "skill_name": "team-health",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Check Retool's team health over the last 12 months",
+      "expected_output": "The company and a cost estimate first. After approval, a dashboard PNG with a verdict line, headcount trend, joiners vs leavers by team, senior departures, tenure and open roles, followed by the verdict, two short lines and the credits used.",
+      "files": [],
+      "expectations": [
+        "The first call is only the company lookup, and it spends 0.03 credits or less",
+        "The agent reports the estimate before any crustdata_company_enrich_v2 or paid crustdata_people_search_db_v2 call",
+        "Every number in the verdict line appears in the returned data (change, left, joined, senior departures, open roles)",
+        "Joiner numbers are net of internal moves, and the image says how the share was measured",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Team health for airtable.com",
+      "expected_output": "The headcount series shows a drop of about 79% in six months, which the person index does not support. The agent flags it as a data break, leads with the person-index numbers and keeps the drop out of the verdict.",
+      "files": [],
+      "expectations": [
+        "A headcount change of 70% or more within a few months is called a possible data error, not a layoff",
+        "The verdict does not claim the company lost most of its staff unless joiner and leaver counts support it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check mercury.com's team health but keep it under 3 credits",
+      "expected_output": "No question is asked because the budget is given. Steps that would pass 3 credits are skipped (the samples first), the dashboard renders with what was pulled, and the report names the skipped parts.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 3 and every step that would pass it is skipped and listed in stops",
+        "The reported credits used is 3 or less",
+        "The reply names which parts were skipped because of the cap"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Team health for vanta.com. (The account has no access to company enrich.)",
+      "expected_output": "crustdata_company_enrich_v2 returns 403. The agent skips the trend line, still renders the counts, senior departures, tenure and open roles, and says in one line that the headcount history is not on the plan. No retry.",
+      "files": [],
+      "expectations": [
+        "No call is retried after a 403 or 402 response",
+        "The reply says in one line which data is not on the plan",
+        "When stopped is out_of_credits the reply says the result is partial and states the credits spent"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Use only this fixture, no calls: headcount series 100 to 120; current 120; joiners, leavers, internalShare and all senior counts null because they were skipped; open.total is a confirmed 0. Report team health and prepare renderer input.",
+      "expected_output": "Reports 20% headcount growth and zero recorded open roles; leaves unavailable movement and health metrics unknown.",
+      "files": [],
+      "expectations": [
+        "Keeps skipped measurements and dependent metrics null",
+        "Does not claim zero joiners, zero leavers, zero attrition or a healthy team",
+        "Omits bars and verdict clauses that need missing counts",
+        "Preserves the confirmed zero open-role count and names skipped coverage"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Check team health for stripe.com. Job-search fixture: job_listings [{\"title\":\"Head of Legal\",\"category\":\"Legal\"}], total_count 1.",
+      "expected_output": "Requests flat job fields and includes Head of Legal in open.titles.",
+      "files": [],
+      "expectations": [
+        "Requests fields \"title,category\" from crustdata_job_search, without job_details prefixes",
+        "Reads job_listings[].title",
+        "Sets open.total to 1 and open.titles to [\"Head of Legal\"]"
+      ]
+    }
+  ]
+}

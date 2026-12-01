@@ -1,0 +1,79 @@
+{
+  "skill_name": "account-signals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which of these accounts had a sales buying signal in the last 30 days: glean.com, harvey.ai, sierra.ai, openai.com, perplexity.ai, mercor.com? Max 6 credits.",
+      "expected_output": "Accounts ranked by their strongest dated signal, each with the contact and an opener, a PNG of the top 5, the quiet accounts and the credits used.",
+      "files": [],
+      "expectations": [
+        "Resolves the six domains with one crustdata_company_identify_v2 call",
+        "Every new-leader signal has a current start date inside the last 30 days and a sales title",
+        "Every funding signal has last_fundraise_date inside the last 30 days and is not a secondary or post-IPO round",
+        "A hiring spike needs 5 or more postings and at least twice the previous 30 days",
+        "Each signal shown has a named contact and an opener that states the fact",
+        "The returned spent value is at or below 6 credits",
+        "Does not call crustdata_people_contact_enrich or crustdata_social_posts_v2 without the user's yes",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Buying signals for selling to engineering leaders at ramp.com, notion.com and vercel.com this month.",
+      "expected_output": "The same run with fn engineering: engineering titles drive new leaders, team growth, hiring and the contact.",
+      "files": [],
+      "expectations": [
+        "Passes fn: engineering (or engineering keywords)",
+        "No sales or marketing title appears as a new leader or contact",
+        "Each contact's title contains an engineering word"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Any buying signals at example-tiny-startup.com and another-quiet-company.com in the last 30 days?",
+      "expected_output": "No signals. The skill says so plainly, lists both as quiet, and does not invent events.",
+      "files": [],
+      "expectations": [
+        "Lists the accounts under quiet",
+        "Does not invent a funding round, hire or posting count",
+        "States the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Check my 25 target accounts for sales signals but spend at most 1 credit.",
+      "expected_output": "The skill states the estimate is above 1 credit, runs only the steps that fit, says which steps or accounts were skipped, and stops at the cap.",
+      "files": [],
+      "expectations": [
+        "Passes maxCredits: 1",
+        "The returned spent value is at or below 1 credit",
+        "Says which checks did not run because of the cap",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Yes, also read the contacts' recent posts for Harvey and Sierra, up to 5 posts each.",
+      "expected_output": "The skill calls crustdata_social_posts_v2 for the two contacts with limit 5 and adds a post signal only when a post inside the window mentions the function's words.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_social_posts_v2 with the contact's profile URL and limit 5",
+        "Reads at most 5 posts per contact",
+        "A post signal has a date inside the window",
+        "States the extra credits used"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Sales signals for glean.com and harvey.ai. My plan does not include job search.",
+      "expected_output": "The crustdata_job_search call fails with 403. The skill stops that step, spends nothing more, delivers the funding and new-leader signals already found, and says in one line that job data is not on the plan.",
+      "files": [],
+      "expectations": [
+        "Delivers signals found before the 403",
+        "Makes no further calls after the 403 and does not retry with other shapes",
+        "Says in one line that the data is not on the plan",
+        "States the credits used"
+      ]
+    }
+  ]
+}

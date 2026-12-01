@@ -1,75 +1,80 @@
 # Candidate Sourcing
 
-Go from "I need to hire for role X" to Gmail drafts ready to send — powered by [Crustdata](https://crustdata.com)'s real-time people data APIs. An end-to-end AI recruiting workflow for founders who want to own hiring without paying $20K per placement to a recruiter or $100+/month for Juicebox.
+Go from "I need to hire for role X" to Gmail drafts ready to send, each one referencing the candidate's own work. Powered by [Crustdata](https://crustdata.com)'s real-time people data.
 
 ## What it does
 
-Give it a role description and it handles the entire pipeline:
+Give it a role and it runs the whole loop:
 
-1. **Finds candidates** matching your specific criteria via Crustdata's 1B+ person database and web search
-2. **Verifies profile URLs** — never guesses them, always confirms through Crustdata (guessed URLs caused 12 errors in a real 91-person campaign)
-3. **Finds email addresses** — business emails via Crustdata `person_enrich` and personal emails + phone via Crustdata `person_contact_enrich` (cheaper for contact-only lookups), with Crustdata web search as fallback
-4. **Writes personalized outreach** — each email references the candidate's specific work (papers, repos, projects), not generic job-title flattery
-5. **Creates Gmail drafts** — ready for you to review and click send
+- **Finds candidates by their work**: papers they published, open-source repos they own, or titles and employers, across Crustdata's 1B+ people profiles.
+- **Verifies profile URLs**: never guesses one. Every URL is confirmed through Crustdata or marked unverified.
+- **Skips active founders**: unless their company is shrinking.
+- **Finds work emails**: optional, priced before it runs, and offered only when your plan includes contact data.
+- **Writes personal outreach**: each opener names a specific paper, repo or post, not a job title.
+- **Creates Gmail drafts and a CSV tracker**: you review and click send.
+
+It ends with optional, priced next steps: a watch that tells you when a shortlisted candidate changes jobs, or when new people match your search.
 
 ## Example
 
 **Input:**
-> "Find 5 ML engineers who've published on retrieval-augmented generation. Prioritize people at startups, not FAANG. Draft outreach for our Founding ML Engineer role at [your company]."
+> "Find 5 ML engineers who've published on retrieval-augmented generation. Prioritize startups over big tech. Draft outreach for our Founding ML Engineer role at Acme."
 
 **Output:**
 
-| Candidate | Company | Why them | Email | Status |
-|-----------|---------|----------|-------|--------|
-| Jane Chen | Cohere | First author on RAG benchmarking paper (ACL 2024) | jane@cohere.com | Draft ready |
-| Raj Patel | Pinecone | Built open-source RAG evaluation toolkit (2.3K GitHub stars) | raj@gmail.com | Draft ready |
-| Maria Lopez | Weaviate | Led vector search team, speaks at MLOps conferences | maria@weaviate.io | Draft ready |
-| ... | ... | ... | ... | ... |
+| Candidate | Company | Proof of work | Email | Status |
+|-----------|---------|---------------|-------|--------|
+| Jane Chen | Lumen AI | First author, RAG benchmarking paper (ACL 2025) | jane@lumen.ai (deliverable) | Draft ready |
+| Raj Patel | Vectorly | Owns an open-source RAG eval toolkit (2.3K stars) | raj.patel@vectorly.io (deliverable) | Draft ready |
+| Maria Lopez | Quanta | Paper on hybrid retrieval for long documents | none found | No contact |
 
-Each Gmail draft has a personalized opener referencing their specific work — not "your experience as an ML Engineer demonstrates..."
+Each draft opens with their work: "Read your RAG benchmarking paper. The ablation on chunk size was the clearest I've seen."
 
-## Why not Juicebox, HireEZ, or a recruiter?
+## How it works
 
-| | Recruiter | Juicebox / HireEZ | This skill |
-|---|---|---|---|
-| **Cost** | $15-30K per hire (15-25% of salary) | $79-199/month per seat | Pay-per-use via Crustdata API |
-| **Ranking** | Recruiter's judgment (variable) | Black-box AI — surfaces the same "obvious" candidates everyone else is targeting | You define the criteria — proof of work, hunger signals, relevance to your problems |
-| **Outreach** | Generic templates or recruiter writes | Template-based sequences | Each email references specific work the candidate has done |
-| **Control** | Low — recruiter runs the process | Medium — you search but AI ranks | Full — you see every step, review every draft before sending |
-| **Risk** | Account bans from automation tools | [Reported account suspensions](https://thedailyhire.com/tools/juicebox-ai-recruiting-review) from browser extensions | No browser extension, no account risk |
-
-## Use cases
-
-- **Seed/Series A founders** sourcing their first 5-10 engineers without a recruiter
-- **Hiring managers** who want to own top-of-funnel instead of waiting for recruiters to deliver
-- **Technical founders** who know exactly what "good" looks like and want to define their own ranking criteria
-- **Anyone tired of Juicebox** surfacing the same senior FAANG engineers that every other startup is pitching
-
-## How it works (under the hood)
-
-The skill runs 5 phases in sequence:
-
-1. **Define & search** — extracts role criteria, searches Crustdata people database, research papers, open-source repos and the web for candidates matching your specific technical problems
-2. **Verify profile URLs** — waterfall lookup: Crustdata people DB → Crustdata web search → mark unverified. Never fabricates URLs
-3. **Find emails** — Crustdata `person_enrich` for business emails and `person_contact_enrich` for personal emails (batch 25 at a time), Crustdata web search as fallback
-4. **Write outreach** — personalized openers based on each candidate's proof of work (papers, repos, projects), not job titles
-5. **Create Gmail drafts + tracker** — drafts in your Gmail, CSV tracker logging every candidate and their status
+1. **Search**: Crustdata people search by research topic, open-source topic, or title, employer, location and school. Then it confirms each profile URL.
+2. **Contact**: on your yes, Crustdata contact enrichment returns work emails with a deliverability status.
+3. **Draft**: it writes one email per candidate, saves Gmail drafts, and logs every candidate to a CSV tracker.
 
 ## Setup
 
-**Claude.ai (web) or Claude Desktop (macOS/Windows):**
-1. Go to Customize → Connectors → "Add custom connector" → paste `https://install.crustdata.com/mcp` → click "Add" ([step-by-step guide](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-integrations-using-remote-mcp))
-2. Find Gmail in your Connectors list → click "Connect"
-3. Download the [`.skill` file](https://github.com/crustdata/skills/releases) and upload it to your project
-4. Tell Claude: "I need to hire a [role]. Find candidates and set up outreach."
+### Claude.ai (web), Claude Desktop, or Cowork
 
-**Claude Code (CLI):**
-1. Add the [Crustdata MCP server](https://install.crustdata.com/mcp) and Gmail MCP server to your config
-2. Import this skill directory into your workspace
-3. Tell Claude: "I need to hire a [role]. Find candidates and set up outreach."
+1. Open **Customize** in the left sidebar, then the **Plugins** tab
+2. Click **Add**, then **Add marketplace**
+3. Enter the repository `crustdata/skills` and install the **Crustdata** plugin ([step-by-step guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude))
+4. Go to **Customize > Connectors > Add custom connector**
+5. Paste `https://mcp.crustdata.com/mcp` and click **Add**, then sign in when asked
+6. Find Gmail in your Connectors list and click **Connect**
+7. Ask: "I need to hire a founding ML engineer. Find candidates and set up outreach."
+
+### Claude Code (CLI)
+
+1. Run `claude plugin marketplace add crustdata/skills`
+2. Run `claude plugin install crustdata@crustdata-plugin`
+3. Run `claude mcp add --transport http crustdata https://mcp.crustdata.com/mcp`
+4. Connect Gmail so the skill can save drafts
+5. Ask: "Source backend engineers in Berlin and draft outreach."
+
+## Crustdata tools used
+
+| Tool | What it does | Expected cost |
+|------|-------------|------|
+| `crustdata_people_search_db_v2` | Search by title, employer, location, school; verify profile URLs | 0.23 credits per profile |
+| `crustdata_people_search_researchers` | Find people by the papers they published | 0.43 credits per profile |
+| `crustdata_people_search_developers` | Find people by their open-source code | 1.63 credits per profile with code evidence |
+| `crustdata_people_enrich_v2` | Check a profile URL you already have | 1 credit per matched URL |
+| `crustdata_company_enrich_v2` | Headcount trend for the founder check | 2 credits per company |
+| `crustdata_web_search_v2` | Company research, extra proof of work, profile URL fallback | 1 credit per 10 results |
+| `crustdata_web_fetch_v2` | Reads a code profile to name a specific repo | 1 credit per page |
+| `crustdata_autocomplete_person_v2` | Resolve exact filter values | Free |
+| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails (optional; offered only when your plan includes it) | 1 credit per person found |
+| `crustdata_watch_create` | Alerts on candidate job changes or new matches (optional) | 5 credits per job-change alert, 0.5 per new match |
+
+Expected costs are standard list prices; your plan's rates may differ. Sourcing 10 candidates typically costs 3 to 15 credits before emails, plus about 10 credits for their work emails. Calls that return nothing are free.
 
 ## Evals
 
-12 test cases derived from real production errors in a 91-candidate outreach campaign. Covers profile URL verification, email extraction, outreach quality, and pipeline correctness. Battle-tested against actual failure modes — not synthetic examples.
+Test cases in [`evals/evals.json`](./evals/evals.json) cover search by proof of work, profile URL verification, the contact-access check, the priced offers, and outreach quality.
 
-See [`evals/evals.json`](./evals/evals.json).
+See [SKILL.md](./SKILL.md) for the full methodology.

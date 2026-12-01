@@ -1,0 +1,367 @@
+{
+ "sector": "AI coding tools",
+ "title": "The AI coding tools market",
+ "subtitle": "Logo size shows headcount · the number is total raised",
+ "asof": "Nov 26, 2026",
+ "show": 5,
+ "categories": [
+  {
+   "name": "Coding agents & editors",
+   "companies": [
+    {
+     "name": "Cognition",
+     "domain": "cognition.com",
+     "logo": "",
+     "headcount": 642,
+     "growth12m": 129,
+     "raisedData": 3896000000.0,
+     "raised": 3000000000.0,
+     "funding": "web",
+     "raisedLabel": "$3B+",
+     "sources": [
+      "https://siliconangle.com/2026/09/08/ai-coding-startup-cognition-raises-2b-at-48b-valuation-as-revenue-nears-900m/"
+     ],
+     "note": "$2B Series E (Sep 2026) after a $1B+ Series D (May 2026); data said $3.9B"
+    },
+    {
+     "name": "Poolside",
+     "domain": "poolside.ai",
+     "logo": "",
+     "headcount": 302,
+     "growth12m": 18,
+     "raisedData": 1626000000.0,
+     "raised": 626000000.0,
+     "funding": "web",
+     "raisedLabel": "$626M",
+     "sources": [
+      "https://techcrunch.com/2024/10/02/ai-coding-startup-poolside-raises-500m-from-ebay-nvidia-and-others"
+     ],
+     "note": "$26M seed + $100M A + $500M B; data said $1.6B"
+    },
+    {
+     "name": "Magic",
+     "domain": "magic.dev",
+     "logo": "",
+     "headcount": 110,
+     "growth12m": 20,
+     "raisedData": 465900000.0,
+     "raised": 465000000.0,
+     "funding": "web",
+     "raisedLabel": "$465M",
+     "sources": [
+      "https://techcrunch.com/2024/08/29/generative-ai-coding-startup-magic-lands-320m-investment-from-eric-schmidt-atlassian-and-others/"
+     ]
+    },
+    {
+     "name": "Warp",
+     "domain": "warp.dev",
+     "logo": "",
+     "headcount": 98,
+     "growth12m": 21,
+     "raisedData": 73000000.0,
+     "raised": 73000000.0,
+     "funding": "web",
+     "raisedLabel": "$73M",
+     "sources": [
+      "https://www.warp.dev/blog/warp-drive-series-b",
+      "https://sacra.com/c/warp"
+     ]
+    },
+    {
+     "name": "Factory",
+     "domain": "factory.ai",
+     "logo": "",
+     "headcount": 72,
+     "growth12m": 6,
+     "raisedData": 1100000.0,
+     "raised": 400000000.0,
+     "funding": "web",
+     "raisedLabel": "$400M+",
+     "sources": [
+      "https://devops.com/factory-raises-200m-as-it-builds-agents-across-the-software-lifecycle/",
+      "https://thenextweb.com/news/factory-200m-5bn-valuation-ai-coding-agents"
+     ],
+     "note": "$150M (Apr 2026) and $200M (Sep 2026), over $400M in all; data said $1.1M"
+    }
+   ]
+  },
+  {
+   "name": "App builders",
+   "companies": [
+    {
+     "name": "Lovable",
+     "domain": "lovable.dev",
+     "logo": "",
+     "headcount": 1189,
+     "growth12m": 107,
+     "raisedData": 952500000.0,
+     "raised": 930000000.0,
+     "funding": "web",
+     "raisedLabel": "$930M+",
+     "sources": [
+      "https://techcrunch.com/2025/12/18/vibe-coding-startup-lovable-raises-330m-at-a-6-6b-valuation/",
+      "https://lovable.dev/blog/series-c"
+     ],
+     "note": "$200M A + $330M B + $400M C"
+    },
+    {
+     "name": "Replit",
+     "domain": "replit.com",
+     "logo": "",
+     "headcount": 738,
+     "growth12m": 129,
+     "raisedData": 872900000.0,
+     "raised": 850000000.0,
+     "funding": "web",
+     "raisedLabel": "$850M+",
+     "sources": [
+      "https://siliconangle.com/2026/03/12/vibe-coding-startup-replit-closes-400m-round-9b-valuation/",
+      "https://www.clay.com/dossier/replit-funding"
+     ],
+     "note": "$400M Series D (Mar 2026); trackers put the total at $854M to $922M"
+    },
+    {
+     "name": "Bubble",
+     "domain": "bubble.io",
+     "logo": "",
+     "headcount": 503,
+     "growth12m": 2,
+     "raisedData": 106300000.0,
+     "raised": 106000000.0,
+     "funding": "web",
+     "raisedLabel": "$106M",
+     "sources": [
+      "https://bubble.io/blog/bubble-series-a-100m/",
+      "https://www.cbinsights.com/company/bubble-1/financials"
+     ]
+    },
+    {
+     "name": "Emergent",
+     "domain": "emergent.sh",
+     "logo": "",
+     "headcount": 410,
+     "growth12m": 193,
+     "raisedData": 230000000.0,
+     "raised": 230000000.0,
+     "funding": "web",
+     "raisedLabel": "$230M",
+     "sources": [
+      "https://techcrunch.com/2026/07/15/indian-ai-coding-startup-emergent-becomes-a-unicorn-just-over-a-year-after-launch/"
+     ]
+    },
+    {
+     "name": "FlutterFlow",
+     "domain": "flutterflow.io",
+     "logo": "",
+     "headcount": 151,
+     "growth12m": -15,
+     "raisedData": 28000000.0,
+     "raised": 30000000.0,
+     "funding": "web",
+     "raisedLabel": "$30M",
+     "sources": [
+      "https://techcrunch.com/?p=2645977"
+     ],
+     "note": "$25.5M Series A, $30M in all; data said $28M"
+    }
+   ]
+  },
+  {
+   "name": "Code review & testing",
+   "companies": [
+    {
+     "name": "CodeRabbit",
+     "domain": "coderabbit.ai",
+     "logo": "",
+     "headcount": 329,
+     "growth12m": 184,
+     "raisedData": 230600000.0,
+     "raised": 219000000.0,
+     "funding": "web",
+     "raisedLabel": "$219M",
+     "sources": [
+      "https://coderabbit.ai/blog/introducing-agentic-change-management",
+      "https://thenextweb.com/news/coderabbit-raised-143m-to-read-the-code-ai-wrote"
+     ],
+     "note": "$16M A + $60M B + $143M C; data said $231M"
+    },
+    {
+     "name": "Qodo",
+     "domain": "qodo.ai",
+     "logo": "",
+     "headcount": 144,
+     "growth12m": 32,
+     "raisedData": 120600000.0,
+     "raised": 120000000.0,
+     "funding": "web",
+     "raisedLabel": "$120M",
+     "sources": [
+      "https://www.qodo.ai/blog/qodo-70m-series-b-shift-to-artificial-wisdom/"
+     ]
+    },
+    {
+     "name": "Virtuoso QA",
+     "domain": "virtuosoqa.com",
+     "logo": "",
+     "headcount": 110,
+     "growth12m": -1,
+     "raisedData": 16600000.000000002,
+     "raised": 16500000.0,
+     "funding": "web",
+     "raisedLabel": "$16.5M",
+     "sources": [
+      "https://www.virtuosoqa.com/post/virtuoso-secures-13m-series-a-funding",
+      "https://www.cbinsights.com/company/virtuoso-3/financials"
+     ]
+    },
+    {
+     "name": "Codacy",
+     "domain": "codacy.com",
+     "logo": "",
+     "headcount": 60,
+     "growth12m": -13,
+     "raisedData": 29400000.0,
+     "raised": 29000000.0,
+     "funding": "web",
+     "raisedLabel": "$29M",
+     "sources": [
+      "https://techcrunch.com/2022/09/21/codacy-nabs-15m-to-improve-code-reviews-with-automation/",
+      "https://www.cbinsights.com/company/codacy/financials"
+     ]
+    },
+    {
+     "name": "Momentic",
+     "domain": "momentic.ai",
+     "logo": "",
+     "headcount": 55,
+     "growth12m": 17,
+     "raisedData": 19200000.0,
+     "raised": 19000000.0,
+     "funding": "web",
+     "raisedLabel": "$19M",
+     "sources": [
+      "https://techcrunch.com/2025/11/24/momentic-raises-15m-to-automate-software-testing"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Code context & search",
+   "companies": [
+    {
+     "name": "Sourcegraph",
+     "domain": "sourcegraph.com",
+     "headcount": 143,
+     "growth12m": -19,
+     "raisedData": 248000000.0,
+     "raised": 223000000.0,
+     "funding": "web",
+     "raisedLabel": "$223M",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Sourcegraph",
+      "https://sourcegraph.com/blog/announcing-sourcegraphs-series-d-round"
+     ],
+     "note": "Wikipedia and CB Insights say $223M; data said $248M"
+    },
+    {
+     "name": "Undo",
+     "domain": "undo.io",
+     "logo": "",
+     "headcount": 69,
+     "growth12m": 6,
+     "raisedData": 57600000.0,
+     "raised": 57000000.0,
+     "funding": "web",
+     "raisedLabel": "$57M",
+     "sources": [
+      "https://undo.io/resources/undo-closes-37-million-growth-investment/",
+      "https://zoominfo.com/financial/undo/346779730"
+     ],
+     "note": "$37M (Jun 2026) on about $20.6M before"
+    },
+    {
+     "name": "vFunction",
+     "domain": "vfunction.com",
+     "logo": "",
+     "headcount": 30,
+     "growth12m": 7,
+     "raisedData": 38200000.0,
+     "raised": 38000000.0,
+     "funding": "web",
+     "raisedLabel": "$38M",
+     "sources": [
+      "https://siliconangle.com/2021/10/19/vfunction-takes-26-million-extends-java-modernization-suite",
+      "https://www.calcalistech.com/ctech/articles/0,7340,L-3891076,00.html"
+     ]
+    },
+    {
+     "name": "Bito",
+     "domain": "bito.ai",
+     "logo": "",
+     "headcount": 56,
+     "growth12m": -2,
+     "raisedData": 12300000.0,
+     "raised": 8800000.0,
+     "funding": "web",
+     "raisedLabel": "$8.8M",
+     "sources": [
+      "https://siliconangle.com/2025/05/27/bito-bites-off-5-7m-funding-take-github-copilot-ai-coding"
+     ],
+     "note": "$5.7M seed extension, $8.8M in all; data said $12.3M"
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Cursor",
+   "why": "acquired by SpaceX (announced Jun 2026)",
+   "sources": [
+    "https://techcrunch.com/2026/06/16/spacex-to-acquire-cursor-for-60b-in-stock-days-after-blockbuster-ipo/"
+   ]
+  },
+  {
+   "name": "Windsurf, Tabnine, Augment Code, Graphite, Continue",
+   "why": "acquired"
+  },
+  {
+   "name": "Kilo",
+   "why": "reported acquired by Anaconda (Jul 2026), not confirmed by a second source, left out",
+   "sources": [
+    "https://www.ai.engineer/orgs/kilo-code"
+   ]
+  },
+  {
+   "name": "Amp",
+   "why": "spun out of Sourcegraph in Dec 2025, no round disclosed"
+  },
+  {
+   "name": "Tricentis, Sonar, Sauce Labs",
+   "why": "incumbents that predate AI coding"
+  },
+  {
+   "name": "Harness, Lightrun, Coder, Netlify, Retool, Abacus.AI, LinearB",
+   "why": "adjacent: DevOps, hosting, internal tools or general AI"
+  },
+  {
+   "name": "Bright, Opsera, Unstoppable AI, Rezolve AI, Kameleoon, Endor Labs, Cycode, Materialize",
+   "why": "off-sector by eye"
+  },
+  {
+   "name": "Driver, testRigor",
+   "why": "hundreds of people on a few million raised: implausible profiles"
+  }
+ ],
+ "notes": "Every funding figure on the image was checked on the open web (company announcements, TechCrunch, SiliconANGLE, CB Insights); each company carries its sources. 7 of 19 differed materially from the Crustdata figure and show the web figure. Headcount and 12-month growth come from Crustdata (Nov 2026). Smaller companies in the data (Zed, Tessl, Greptile, Bolt and others) are in the run but not drawn: each group shows its 5 biggest by headcount.",
+ "spent": {
+  "map": 4.26,
+  "fundingCheck": 19,
+  "total": 23.26
+ },
+ "run": {
+  "categories": 5,
+  "pool": 25,
+  "anchors": 17,
+  "candidates": 107
+ }
+}

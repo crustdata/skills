@@ -1,0 +1,52 @@
+{
+  "skill_name": "portfolio-monitoring",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What changed at sierra.ai, harvey.ai, elevenlabs.io, mistral.ai and clay.com in the last 90 days?",
+      "expected_output": "A resolve-and-estimate step first, then a dashboard with one row per company: headcount trend, new rounds, executive hires and departures, new job postings, and an offer to set up alerts.",
+      "files": [],
+      "expectations": [
+        "The agent first resolves the domains with one crustdata_company_search_db_v2 call and states the estimate before any people search",
+        "A secondary sale is not shown as a new round",
+        "Every round shown is checked on the web, and a label the press does not use is left off",
+        "No coach, assistant, chief of staff or office-of title is shown as an executive move",
+        "People below C-level appear with a surname initial on the image",
+        "The final message states the credits used and offers a watch"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Portfolio update for ramp.com and cursor.com",
+      "expected_output": "Where the headcount history falls more than 40% between two points, the row is flagged as a series break with the live profile count instead of drawn as layoffs.",
+      "files": [],
+      "expectations": [
+        "trendBreak is true for a company whose series falls more than 40% between two points",
+        "The reply does not describe the drop as layoffs",
+        "profilesNow is reported for a flagged company"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up alerts for new rounds and C-level changes at linear.app and attio.com",
+      "expected_output": "The watch is previewed for free, the price per notification is read from the preview and shown, and nothing is created until the user says yes.",
+      "files": [],
+      "expectations": [
+        "Every crustdata_watch_create call before the user's yes has preview true",
+        "The price quoted comes from the preview's credits.per_notification",
+        "crustdata_watch_create is called with preview false only after an explicit yes"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Portfolio update for 40 companies, keep it under 5 credits",
+      "expected_output": "The run stops before 5 credits, delivers the companies done, and says how many are left.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 5 and the agent checks the per-company cost before each company",
+        "The reported credits used is 5 or less",
+        "When the cap or a 402/403 stops the run, the reply says which companies are missing and why, and nothing is retried"
+      ]
+    }
+  ]
+}

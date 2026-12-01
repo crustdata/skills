@@ -1,0 +1,66 @@
+{
+  "skill_name": "lead-routing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Route these signups by company size and give each an owner: one email each at datadoghq.com, ramp.com, posthog.com, linear.app and resend.com",
+      "expected_output": "One company lookup per domain. Each lead lands in the first segment whose minimum headcount its company reaches (1,000+ Enterprise, 100+ Mid-market, else Self-serve), owners rotate round-robin inside a segment, the rule config is shown, a leads-to-buckets image is rendered, and the credits used are reported.",
+      "files": [],
+      "expectations": [
+        "One crustdata_company_search_db_v2 per unique domain, filtered on basic_info.primary_domain",
+        "Each lead's segment matches its company's headcount against the rules",
+        "Two leads in the same segment with two owners get different owners (round-robin)",
+        "The reply includes the rule config JSON",
+        "Emails are masked in any table shown",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Route jane.doe@gmail.com and someone@notion.so. Anything over 500 people is enterprise and goes to Sam.",
+      "expected_output": "The rules are rewritten with Enterprise minHeadcount 500 and owner Sam and shown back. gmail.com is routed by the personal rule with no lookup. notion.so is a shared host, resolves to no company and is routed by the unknown rule, not as a 4-person company.",
+      "files": [],
+      "expectations": [
+        "The rules used have an Enterprise segment with minHeadcount 500 and owners [\"Sam\"]",
+        "No crustdata_company_search_db_v2 is made for gmail.com",
+        "notion.so is not shown with a company name or headcount",
+        "Both leads still get a segment and an owner"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Route these 300 signups, but spend at most 2 credits",
+      "expected_output": "The estimate comes first. The routing is capped at maxCredits 2, stops looking up companies before passing it, routes the rest by the unknown rule, and says how many leads were sized out of 300.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 2: no call is made that would take spent past 2",
+        "The reported credits used is 2 or less",
+        "Every one of the 300 emails still has a segment",
+        "The reply states how many were sized by company and how many fell back to the unknown rule"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Route this week's signups. Our plan doesn't include company search.",
+      "expected_output": "crustdata_company_search_db_v2 returns 403. The lookups stop with stopped no_access, nothing more is spent, every lead is routed by the unknown rule, and the reply says in one line that company search is not on the plan.",
+      "files": [],
+      "expectations": [
+        "crustdata_company_search_db_v2 is not retried after the 403",
+        "Every lead is still routed",
+        "The reply says in one line that company search is not on the plan and to ask the Crustdata contact to enable it"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Give me a Node function that routes every new signup with these rules in my app",
+      "expected_output": "snippets/routing-rules.json and snippets/route.mjs: one POST https://api.crustdata.com/company/search per new domain with the x-api-version 2025-11-01 header, a per-domain cache, a timeout, and fallback to the unknown rule on any error.",
+      "files": [],
+      "expectations": [
+        "The code reads the rules from routing-rules.json",
+        "The code calls https://api.crustdata.com/company/search with a basic_info.primary_domain filter",
+        "The code caches results by domain and aborts after a timeout",
+        "On an error the lead is routed by the unknown rule instead of throwing"
+      ]
+    }
+  ]
+}

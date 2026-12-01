@@ -1,0 +1,72 @@
+{
+  "skill_name": "funding-signals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which US AI startups at seed to Series B with 10 to 500 people raised in the last 30 days? Count first. Show the 8 biggest rounds with amount, lead investor and headcount, and the CTO or Head of Engineering at each. Ask before any step over 1 credit.",
+      "expected_output": "Up to 8 US AI companies that raised seed to Series B in the last 30 days, biggest first, each with amount, round, date, headcount, lead investor (after an approved leads step) and the CTO or Head of Engineering, plus a funding board PNG, the list of dropped rounds with reasons, and a final credits line.",
+      "files": [],
+      "expectations": [
+        "Runs the count step (crustdata_company_search_db_v2 limit 1) before pulling",
+        "The pull filters on funding.last_fundraise_date within the last 30 days and not in the future, last_round_type in seed, series_a, series_b, taxonomy.categories Artificial Intelligence (AI), locations.country USA and headcount 10 to 500",
+        "Rounds are sorted by amount, largest first",
+        "Any round larger than the company's total raised, over the stage limit, or over $3.5M per employee (above $15M) is left out and named with its reason",
+        "Asks before the leads step because the company-enrich rate per company passes the prompt's 1-credit threshold",
+        "Every buyer shown has CTO, Chief Technology Officer, VP Engineering or Head of Engineering in the current title at that company",
+        "Does not call crustdata_people_contact_enrich, because emails were not asked for",
+        "Ends with one line stating the credits used per step"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which agritech companies in Iceland raised a Series C in the last 7 days?",
+      "expected_output": "The count returns zero or almost nothing. The skill says so, spends only the count, and suggests a wider search (a longer window, more countries or earlier stages).",
+      "files": [],
+      "expectations": [
+        "Spends only the one-row count (the company-search rate from crustdata_credit_costs)",
+        "States the number of matches from total_count",
+        "Does not invent companies or rounds",
+        "Suggests at least one concrete way to widen",
+        "Does not call crustdata_company_enrich_v2 or crustdata_people_search_db_v2"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "List every US software company that raised in the last 90 days with lead investors and the CFO at each. Hard budget: 1 credit.",
+      "expected_output": "The pull runs within 1 credit and stops early if needed; the leads step (the company-enrich rate per company) is not run or covers 0 companies, and the reply says the budget did not cover lead investors and how much they would cost.",
+      "files": [],
+      "expectations": [
+        "Passes maxCredits so the sum of all steps stays at or below 1 credit",
+        "When the pull stops early, stopped is maxCredits and complete is false, and the reply says the list is partial",
+        "Does not call crustdata_company_enrich_v2, because one company would cost 2 credits",
+        "States what lead investors would cost for the shown companies",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Show US AI companies that raised in the last 30 days. (The data includes a $1B Series A at a 12-person company founded this year and a $63M seed at an 11-person company.)",
+      "expected_output": "Both rounds are left out of the list and the image, and the reply names them with the reason (out of range for the stage, or too much per employee).",
+      "files": [],
+      "expectations": [
+        "Neither implausible round appears in the list or on the image",
+        "The dropped list names each removed company with its reason",
+        "No amount is changed or guessed to make it fit"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Find US fintechs that raised a Series A in the last 30 days, the CFO at each, and their work emails. (This account's plan does not include contact data: neither contact endpoint is enabled.)",
+      "expected_output": "The companies, the board and the CFOs are delivered in full. The access check shows contact enrichment is not on the plan, so the emails step is skipped and the reply says in one line that emails aren't on the plan and to ask the Crustdata contact to enable contact data.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_account_endpoints_v2 for /batch/person/contact/enrich and /person/contact/enrich before any contact lookup",
+        "Makes no contact enrich call when neither endpoint is enabled",
+        "The emails step returns stopped 'no_access' with spent 0",
+        "The companies, the image and the buyers are still delivered",
+        "Does not invent or guess any email",
+        "Ends with one line stating the credits used"
+      ]
+    }
+  ]
+}

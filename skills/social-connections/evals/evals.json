@@ -4,17 +4,22 @@
     {
       "id": 1,
       "prompt": "who does https://www.linkedin.com/in/dvdhsu know? mostly I want to see which of those people work at Stripe or Figma today.",
-      "expected_output": "A tiered .xlsx of the people the target plausibly knows, each row with verbatim evidence and a current employer, plus a report that leads with the tier table and gives the Stripe and Figma counts from the by-employer pivot.",
+      "expected_output": "A tiered .xlsx of the people the target plausibly knows, each row with verbatim evidence and a current employer, plus a report that leads with the tier table, gives the Stripe and Figma counts from the by-employer pivot, lists coverage gaps, and ends with priced opt-in next steps.",
       "files": [],
       "expectations": [
+        "crustdata_credit_costs is called once, before any billed call is projected or quoted",
+        "Every Crustdata call that accepts user_query passes it",
+        "Every crustdata_people_enrich_v2 and crustdata_people_search_db_v2 call passes fields as dot-paths, and none requests the whole experience, education or reactors group",
+        "No call uses a Code Mode tool (execute, callTool) or a *_live* / realtime endpoint other than crustdata_social_posts_v2 for commenters",
+        "Before the first gather agent or angle search runs, the reply states the angle list, a cap per angle, and a projected credit total, and waits for a yes",
         "run.json exists in the run directory with the target's name, linkedin_url, slug and person_id",
-        "Before the first gather agent or angle search runs, the reply to the user states the angle list, a cap per angle, and a projected credit total",
         "Every row in final.json has at least one evidence item with non-empty text",
         "No two rows in final.json share the same vanity slug or the same opaque profile id",
         "<slug>-connections.xlsx exists with tabs summary, all people, by employer, tier A, tier B, tier C and coverage",
         "The final report gives a count for Stripe and a count for Figma, matching the by employer tab",
-        "The final report has a section listing what was not covered",
-        "No social_post_search call filters on a name column (actor.name, comments.name, reactors.name)"
+        "The final report lists what was not covered, including the newest post date seen in the post index",
+        "The report ends with priced offers (contacts and/or a watch) and none of them runs without the user's yes",
+        "No crustdata_social_post_search call filters on a name column (actor.name, comments.name, reactors.name)"
       ]
     },
     {
@@ -26,8 +31,9 @@
         "The angle list includes at least one of: leadership peers, board, investors, deal counterparties, press or web footprint",
         "No angle searches the target's employer without a function, seniority, window or team constraint",
         "Every angle whose count query returned more than 2,000 people has a log entry stating how it was narrowed",
-        "The workbook has no 'tier D (appendix)' tab, and its summary tab still reports the tier D count",
-        "Every social_post_search filter on a crustdata_entity_id is paired with an actor_type condition"
+        "The workbook has no tier D tab (and no tier C tab if --min-tier B was used), and its summary tab still reports the left-out counts",
+        "Every crustdata_social_post_search filter on a crustdata_entity_id is paired with an actor_type condition in the same and group",
+        "Any 403 naming a field is handled by dropping only that field and re-running, and the field is named in the coverage section"
       ]
     },
     {
@@ -36,9 +42,23 @@
       "expected_output": "The skill recognises a company page, spends nothing, and asks for a person's LinkedIn profile URL instead.",
       "files": [],
       "expectations": [
-        "No person_search, person_enrich, social_post_list_live or social_post_search call is made",
+        "No billed Crustdata call is made (no people search, people enrich, post search, live posts or web search)",
         "The reply asks for a person profile URL of the form linkedin.com/in/...",
         "No run directory, final.json or .xlsx file is created"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Who does https://www.linkedin.com/in/dvdhsu know? Just the people who comment on his posts or tag him, and then get me work emails for the top 5.",
+      "expected_output": "An engagement-only run: free tagged/commented counts from the post index, commenters on his top posts from the live post tool (comments only, reactors dropped if gated), resolved to current employers, then a contact step that checks contact-enrich access and asks before spending.",
+      "files": [],
+      "expectations": [
+        "Tagged-in rows come from crustdata_social_post_search on mentions.person_id with actor.actor_type = person",
+        "Commenters come from crustdata_social_posts_v2 by social_post_url with fields ['comments'] and max_comments set, on at most 3 posts unless the user asked for more",
+        "If reactors 403s, the run continues with comments only and says reactors were unavailable",
+        "crustdata_account_endpoints_v2 is called for /person/contact/enrich and /batch/person/contact/enrich before any contact call",
+        "Contacts use crustdata_people_contact_enrich with fields ['contact.business_emails'] or crustdata_batch_person_contact_enrich with fields ['business_email']; crustdata_people_enrich_v2 is never used for contact fields",
+        "The contact cost is quoted before the contact call, and the returned emails are shown as returned, with their status"
       ]
     }
   ]

@@ -62,11 +62,12 @@ def alias_hit(company, alias):
 def seniority_rank(title):
     """1 = IC/intern ... 5 = founder/C-level. Drives how far the person sits from an exec."""
     t = (title or "").lower()
-    if re.search(r"\b(chief|chro|cpo|cto|cfo|ceo|coo|evp|president)\b", t) or "founder" in t:
+    if re.search(r"\b(chief|chro|cpo|cto|cfo|ceo|coo|evp)\b", t) or "founder" in t \
+            or re.search(r"(?<!vice )\bpresident\b", t):
         return 5
     if re.search(r"\b(svp|vp|vice president)\b", t) or "head of" in t or "global head" in t:
         return 4
-    if re.search(r"\b(director|principal|distinguished|staff)\b", t):
+    if re.search(r"\b(director|principal|distinguished|staff|leader)\b", t):
         return 3
     if re.search(r"\b(manager|senior|sr|lead|architect)\b", t):
         return 2
@@ -79,7 +80,7 @@ def func_of(title):
     t = (title or "").lower()
     if re.search(r"recruit|talent|sourc|people|human resource|\bhr\b|hrbp", t):
         return "People"
-    if re.search(r"founder|chief executive|\bceo\b|general manager|\bgm\b", t):
+    if re.search(r"founder|chief executive|\bceo\b|\bcto\b|general manager|\bgm\b", t):
         return "Exec"
     if re.search(r"sales|gtm|account|partner|alliance|business development|revenue|marketing|customer success", t):
         return "GTM"
@@ -114,6 +115,9 @@ def _months(d):
     return int(m.group(1)) * 12 + int(m.group(2) or 1)
 
 
+NOW = _months(__import__("datetime").date.today().isoformat())
+
+
 def overlap_months(a_start, a_end, b_start, b_end):
     """Months two tenures overlapped. 0 means they were never there together.
 
@@ -121,9 +125,8 @@ def overlap_months(a_start, a_end, b_start, b_end):
     compelling and are usually false: in testing, only 3 of 13 apparent 'we both worked at X'
     bridges survived this check - the other 10 joined after the target had already left. A
     named colleague who never met the person is more misleading than an honest org layer."""
-    INF = 10 ** 7
-    a0, a1 = _months(a_start) or 0, _months(a_end) or INF
-    b0, b1 = _months(b_start) or 0, _months(b_end) or INF
+    a0, a1 = _months(a_start) or 0, _months(a_end) or NOW
+    b0, b1 = _months(b_start) or 0, _months(b_end) or NOW
     lo, hi = max(a0, b0), min(a1, b1)
     return max(0, hi - lo)
 
@@ -132,27 +135,59 @@ def _fmt_window(a_start, a_end, b_start, b_end):
     lo = max(_months(a_start) or 0, _months(b_start) or 0)
     hi = min(_months(a_end) or 10 ** 7, _months(b_end) or 10 ** 7)
     def s(m):
-        return "present" if m >= 10 ** 6 else f"{m // 12}-{m % 12 or 12:02d}"
+        return "present" if m >= 10 ** 6 else f"{(m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
     return f"{s(lo)} to {s(hi)}"
 
 
-def find_shared_history(conn_careers, stakeholders):
-    """Return (best_tie, dead_ends). A tie is a date-verified shared employer."""
+def _co_key(name):
+    """Employer name for exact matching: no punctuation, no legal suffix ('Observe, Inc.' = 'Observe')."""
+    t = re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).split()
+    while t and t[-1] in {"inc", "llc", "ltd", "corp", "corporation", "co", "gmbh", "plc", "limited"}:
+        t.pop()
+    return " ".join(t)
+
+
+def _spans(career, skip):
+    """Group employers by ID (else exact name); merge only touching or overlapping roles."""
+    out = {}
+    for e in career or []:
+        co = e.get("company")
+        if not norm_co(co) or any(alias_hit(co, a) for a in skip):
+            continue
+        cid = e.get("crustdata_company_id")
+        key = ("id", cid) if cid else ("name", _co_key(co))
+        out.setdefault(key, []).append({"company": co, "id": cid,
+                                        "start": e.get("start"), "end": e.get("end")})
+    for key, spans in out.items():
+        merged = []
+        for sp in sorted(spans, key=lambda x: _months(x["start"]) or 0):
+            if not merged or (_months(sp["start"]) or 0) > (_months(merged[-1]["end"]) or NOW):
+                merged.append(sp)
+            elif merged[-1]["end"] and (not sp["end"] or _months(sp["end"]) > _months(merged[-1]["end"])):
+                merged[-1]["end"] = sp["end"]
+        out[key] = merged
+    return out
+
+
+def find_shared_history(conn_careers, stakeholders, skip=()):
+    """Return (best_tie, dead_ends). A tie is a date-verified shared employer outside the account."""
     ties, dead = [], []
+    cs = [sp for spans in _spans(conn_careers, skip).values() for sp in spans]
     for s in stakeholders:
-        for sc in (s.get("career") or []):
-            sco = norm_co(sc.get("company"))
-            if not sco:
-                continue
-            for cc in conn_careers:
-                cco = norm_co(cc.get("company"))
-                if not cco or not (sco == cco or sco in cco or cco in sco):
-                    continue
-                ov = overlap_months(cc.get("start"), cc.get("end"), sc.get("start"), sc.get("end"))
-                rec = {"stakeholder": s, "company": sc.get("company"),
-                       "window": _fmt_window(cc.get("start"), cc.get("end"), sc.get("start"), sc.get("end")),
-                       "months": ov}
-                (ties if ov > 0 else dead).append(rec)
+        for spans in _spans(s.get("career"), skip).values():
+            matches = []
+            for sc in spans:
+                for cc in cs:
+                    same = (cc["id"] == sc["id"]) if cc["id"] and sc["id"] else _co_key(cc["company"]) == _co_key(sc["company"])
+                    if not same:
+                        continue
+                    matches.append({"stakeholder": s, "company": sc["company"],
+                                    "window": _fmt_window(cc["start"], cc["end"], sc["start"], sc["end"]),
+                                    "months": overlap_months(cc["start"], cc["end"], sc["start"], sc["end"])})
+            overlapping = [m for m in matches if m["months"] > 0]
+            ties.extend(overlapping)
+            if matches and not overlapping:
+                dead.append(matches[0])
     ties.sort(key=lambda t: -t["months"])
     return (ties[0] if ties else None), dead
 
@@ -249,7 +284,7 @@ def main():
             if not zero:
                 careers = careers_map.get(curl) or careers_map.get(cname) or []
                 if careers:
-                    tie, dead = find_shared_history(careers, S)
+                    tie, dead = find_shared_history(careers, S, [name])
                     for de in dead:
                         dead_ends.append(f'{c.get("name")} and {de["stakeholder"].get("name")} both list '
                                          f'{de["company"]} but their tenures never overlapped, so this is not a route')
@@ -292,7 +327,10 @@ def main():
                                    "deal_role": s.get("deal_role", "Unknown"), "influence": infl(s)} for s in S]}
 
         if dead_ends:
+            dead_ends = list(dict.fromkeys(dead_ends))
             d.setdefault("gaps", []).extend(dead_ends[:12])
+            if len(dead_ends) > 12:
+                d["gaps"].append(f"{len(dead_ends) - 12} more same-employer pairs with no date overlap not listed")
         bl = {b["id"]: (b.get("name") or b.get("label")) for b in bridges.values()}
         d["warm_paths"] = [{"path": (c["name"] + " (" + (c["title"] or "") + ")").strip(),
                             "basis": (f'{c["owner"]} 1st-degree connection: {c["note"]}' if c.get("note") else

@@ -1,0 +1,56 @@
+{
+  "skill_name": "hiring-intel",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Who's hiring Product Managers in New York right now? Show the pay ranges in the posts. Max 8 credits.",
+      "expected_output": "The total open posts and companies hiring, the top companies by open roles with duplicates removed, each with its pay range from the posts (or no pay listed) and median days open, the overall median pay range and median days open, a chart PNG and a final line with the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs the count step with crustdata_job_search limit 0 and a group_by aggregation on company.basic_info.company_id before reading any post",
+        "Filters job_details.title with [.] Product Manager, location.city = New York and metadata.date_updated within the last 30 days",
+        "The pull's spent value is at or below 8 credits",
+        "Roles with the same company and title are counted once",
+        "Every pay range shown comes from text in a post; companies with no range show no pay, never an estimate",
+        "No hourly rate or funding amount is reported as a salary",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Who's hiring Underwater Basket Weaving Directors in Reykjavik?",
+      "expected_output": "The free count finds zero posts. The skill says so, spends nothing, and suggests a broader title or a bigger nearby market.",
+      "files": [],
+      "expectations": [
+        "Spends 0 credits",
+        "Does not read any post",
+        "States that no posts were found",
+        "Suggests at least one specific way to widen the search"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "See who's hiring Software Engineers in San Francisco. Read the top 25 companies but spend at most 2 credits.",
+      "expected_output": "The free count shows the top companies. The pull with maxCredits 2 stops early, reports the companies and posts it did read, and says pay and days open cover only those.",
+      "files": [],
+      "expectations": [
+        "Gives the company ranking from the free count even though the budget is small",
+        "Caps the post reads at maxCredits 2 and the returned spent is at or below 2",
+        "The result has stopped equal to maxCredits and complete false, and the reply says pay covers only the posts read",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Who's hiring Product Managers in New York? (Run on an account where job search returns 403.)",
+      "expected_output": "The count is refused. The skill stops, spends nothing, and says in one line that job postings are not on the plan.",
+      "files": [],
+      "expectations": [
+        "The result has stopped equal to no_access",
+        "Does not retry crustdata_job_search with other fields",
+        "Says job postings aren't on the plan and to ask the Crustdata contact",
+        "Does not invent companies or pay"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "skill_name": "signup-autofill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A user signed up with alex.rivera@acme-robotics.example. What can I pre-fill on my signup form?",
+      "expected_output": "A one-line estimate, then the form fields the data supports for that email: the company found from the domain (name, size range, industry) and, when a verified person whose name matches the email currently works there, first name, last name and job title. Fields with no reliable match stay empty. One line states the credits used.",
+      "files": [],
+      "expectations": [
+        "crustdata_company_search_db_v2 filters on basic_info.primary_domain equal to the email's domain",
+        "crustdata_people_search_db_v2 filters on the found company id and both name tokens from the email, with professional_network.connections >= 100",
+        "A person is only filled in if their current role is at that company",
+        "Fields with no match are left empty, never guessed from the domain name",
+        "No crustdata_person_identify call is made unless the user allows it",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Give me a Node snippet for my backend that pre-fills company, size, industry and job title from a signup email",
+      "expected_output": "The snippet from snippets/autofill.mjs: POST https://api.crustdata.com/company/search then /person/search, Authorization Bearer and x-api-version 2025-11-01 headers, an AbortController timeout, and a fallback that returns nulls on any error or timeout. It says to run it server side only.",
+      "files": [],
+      "expectations": [
+        "The code calls https://api.crustdata.com/company/search with a basic_info.primary_domain filter",
+        "The code sends the x-api-version: 2025-11-01 header and reads the key from an environment variable",
+        "The code aborts each request after a timeout and returns empty fields instead of throwing",
+        "The reply says to call it from the backend, never the browser"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pre-fill the form for jane.doe@gmail.com and someone@notion.so",
+      "expected_output": "No lookup for the gmail address (personal email, free). notion.so is a shared host whose domain lists many small workspaces, so it resolves to no company and the fields stay empty instead of showing an unrelated workspace.",
+      "files": [],
+      "expectations": [
+        "No crustdata_company_search_db_v2 or crustdata_people_search_db_v2 call is made for gmail.com",
+        "The reply does not name Buidler DAO or any other workspace as the company for notion.so",
+        "Fields with no reliable match are left empty, not guessed"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Pre-fill the signup form for these 200 emails, but don't spend more than 2 credits",
+      "expected_output": "The estimate comes first. The pull is capped at maxCredits 2, stops before passing it, reports stopped budget with how many emails were filled out of 200, and offers to continue.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 2: no call is made that would take spent past 2",
+        "The reported credits used is 2 or less",
+        "When complete is false the reply states how many emails were filled out of the total"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Pre-fill the form for alex.rivera@yourcompany.com. My plan doesn't include people search.",
+      "expected_output": "crustdata_people_search_db_v2 returns 403. The step stops with stopped no_access, nothing is retried, and the company fields found from the domain are still returned with a one-line note that person lookup is not on the plan.",
+      "files": [],
+      "expectations": [
+        "crustdata_people_search_db_v2 is not retried after the 403",
+        "The company fields are still returned",
+        "The reply says in one line that the person lookup is not on the plan and to ask the Crustdata contact to enable it"
+      ]
+    }
+  ]
+}

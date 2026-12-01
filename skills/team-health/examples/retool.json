@@ -1,0 +1,451 @@
+{
+ "verdict": "Profiles on record down 10.5% in 12 months (455 to 407), 176 left vs about 95 joined, 32 directors and above left in our data, 6 of them C-level. 16 roles posted in the last 60 days.",
+ "tone": "warning",
+ "company": {
+  "id": 633593,
+  "name": "Retool",
+  "domain": "retool.com",
+  "headcount": 407,
+  "founded": 2017,
+  "raised": 141000000,
+  "lastRound": "series_c",
+  "lastRoundDate": "2022-07-27"
+ },
+ "window": {
+  "from": "2025-11-27",
+  "to": "2026-11-27",
+  "months": 12
+ },
+ "series": [
+  {
+   "month": "2025-11",
+   "n": 455
+  },
+  {
+   "month": "2025-12",
+   "n": 452
+  },
+  {
+   "month": "2026-01",
+   "n": 448
+  },
+  {
+   "month": "2026-02",
+   "n": 441
+  },
+  {
+   "month": "2026-03",
+   "n": 431
+  },
+  {
+   "month": "2026-04",
+   "n": 421
+  },
+  {
+   "month": "2026-05",
+   "n": 414
+  },
+  {
+   "month": "2026-06",
+   "n": 409
+  },
+  {
+   "month": "2026-07",
+   "n": 415
+  },
+  {
+   "month": "2026-08",
+   "n": 415
+  },
+  {
+   "month": "2026-09",
+   "n": 416
+  },
+  {
+   "month": "2026-10",
+   "n": 413
+  },
+  {
+   "month": "2026-11",
+   "n": 407
+  }
+ ],
+ "change": -10.5,
+ "joined": 95,
+ "left": 176,
+ "joinedRaw": 173,
+ "internalShare": 0.45,
+ "joinerSample": 40,
+ "attrition": 41,
+ "byFunction": [
+  {
+   "fn": "Engineering",
+   "joined": 26,
+   "left": 47
+  },
+  {
+   "fn": "Sales",
+   "joined": 21,
+   "left": 52
+  },
+  {
+   "fn": "Marketing",
+   "joined": 6,
+   "left": 9
+  },
+  {
+   "fn": "Operations",
+   "joined": 6,
+   "left": 5
+  },
+  {
+   "fn": "Human Resources",
+   "joined": 2,
+   "left": 7
+  },
+  {
+   "fn": "Customer Success and Support",
+   "joined": 2,
+   "left": 6
+  },
+  {
+   "fn": "Product Management",
+   "joined": 3,
+   "left": 4
+  },
+  {
+   "fn": "Finance",
+   "joined": 1,
+   "left": 5
+  },
+  {
+   "fn": "Arts and Design",
+   "joined": 3,
+   "left": 1
+  },
+  {
+   "fn": "Consulting",
+   "joined": 1,
+   "left": 1
+  },
+  {
+   "fn": "Research",
+   "joined": 0,
+   "left": 1
+  },
+  {
+   "fn": "Legal",
+   "joined": 1,
+   "left": 0
+  }
+ ],
+ "verifiedNow": 328,
+ "seniorNow": 38,
+ "seniorLeft": 32,
+ "seniorShare": 46,
+ "senior": [
+  {
+   "name": "Todd G.",
+   "title": "Chief Revenue Officer (CRO)",
+   "seniority": "CXO",
+   "left": "2026-10-01",
+   "tenure": 0.9,
+   "next": {
+    "title": "Chief Revenue Officer (CRO)",
+    "company": "Valerie Health"
+   }
+  },
+  {
+   "name": "Luke F.",
+   "title": "VP, Controller",
+   "seniority": "Vice President",
+   "left": "2026-10-01",
+   "tenure": 4.7,
+   "next": {
+    "title": "VP, Controller",
+    "company": "Peregrine"
+   }
+  },
+  {
+   "name": "Andrew M.",
+   "title": "Partner Program and SI Partners Lead",
+   "seniority": "Owner / Partner",
+   "left": "2026-10-01",
+   "tenure": 0.8,
+   "next": {
+    "title": "SI Lead and Program Builder, Americas",
+    "company": "LangChain"
+   }
+  },
+  {
+   "name": "Chris P.",
+   "title": "Head of Strategic Finance",
+   "seniority": "Director",
+   "left": "2026-10-01",
+   "tenure": 1.7,
+   "next": {
+    "title": "Head of Strategic Finance",
+    "company": "Reducto"
+   }
+  },
+  {
+   "name": "Jordan E.",
+   "title": "CMO (Interim)",
+   "seniority": "CXO",
+   "left": "2026-09-01",
+   "tenure": 0.3,
+   "next": {
+    "title": "Marketing Consultant",
+    "company": "Runbook"
+   }
+  },
+  {
+   "name": "Steven R.",
+   "title": "Head of International",
+   "seniority": "Director",
+   "left": "2026-08-01",
+   "tenure": 2.6,
+   "next": {
+    "title": "GTM Leadership",
+    "company": "Replit"
+   }
+  },
+  {
+   "name": "Arielle C.",
+   "title": "Head of Talent",
+   "seniority": "Director",
+   "left": "2026-08-01",
+   "tenure": 6.3,
+   "next": {
+    "title": "Talent",
+    "company": "Cursor"
+   }
+  },
+  {
+   "name": "Sean A.",
+   "title": "Vice President, Product Marketing",
+   "seniority": "Vice President",
+   "left": "2026-07-01",
+   "tenure": 1.8,
+   "next": null
+  },
+  {
+   "name": "Ivy L.",
+   "title": "Head of Product Design",
+   "seniority": "Director",
+   "left": "2026-05-01",
+   "tenure": 0.9,
+   "next": {
+    "title": "Head of Design",
+    "company": "Motif"
+   }
+  },
+  {
+   "name": "Sahil P.",
+   "title": "Global Head of Solutions Engineering",
+   "seniority": "Director",
+   "left": "2026-04-01",
+   "tenure": 2.2,
+   "next": {
+    "title": "RVP, Strategic Field Engineering",
+    "company": "Cursor"
+   }
+  },
+  {
+   "name": "Elizabeth R.",
+   "title": "VP, Global Technical Account Management and Support",
+   "seniority": "Vice President",
+   "left": "2026-04-01",
+   "tenure": 1.2,
+   "next": {
+    "title": "RVP AI Deployment",
+    "company": "Cursor"
+   }
+  },
+  {
+   "name": "Adrian K.",
+   "title": "Chief Financial Officer",
+   "seniority": "CXO",
+   "left": "2026-03-01",
+   "tenure": 5.2,
+   "next": null
+  },
+  {
+   "name": "Mo H.",
+   "title": "Head of Support",
+   "seniority": "Director",
+   "left": "2026-03-01",
+   "tenure": 3.5,
+   "next": null
+  },
+  {
+   "name": "Ian B.",
+   "title": "VP, Enterprise and Commercial Sales",
+   "seniority": "Vice President",
+   "left": "2026-03-01",
+   "tenure": 3.5,
+   "next": {
+    "title": "Head of Industries, Mid-Market",
+    "company": "Anthropic"
+   }
+  },
+  {
+   "name": "Jennifer C.",
+   "title": "Head of Engineering",
+   "seniority": "Director",
+   "left": "2026-02-01",
+   "tenure": 1.7,
+   "next": null
+  },
+  {
+   "name": "Sasha A.",
+   "title": "Head of Core Products",
+   "seniority": "Director",
+   "left": "2026-02-01",
+   "tenure": 0.6,
+   "next": null
+  },
+  {
+   "name": "Christopher H.",
+   "title": "Head of Technical Customer Experience",
+   "seniority": "Director",
+   "left": "2026-02-01",
+   "tenure": 2.3,
+   "next": {
+    "title": "Principal",
+    "company": "Headwater Advisory"
+   }
+  },
+  {
+   "name": "Albert H.",
+   "title": "Head of Sales Compensation",
+   "seniority": "Director",
+   "left": "2026-02-01",
+   "tenure": 3.8,
+   "next": {
+    "title": "Head of GTM Compensation",
+    "company": "Navan"
+   }
+  },
+  {
+   "name": "Jake A.",
+   "title": "Chief Marketing Officer",
+   "seniority": "CXO",
+   "left": "2026-02-01",
+   "tenure": 0.9,
+   "next": null
+  },
+  {
+   "name": "Ben M.",
+   "title": "Head of Solutions Engineering, EMEA",
+   "seniority": "Director",
+   "left": "2026-01-01",
+   "tenure": 3.4,
+   "next": {
+    "title": "Applied AI",
+    "company": "Factory"
+   }
+  },
+  {
+   "name": "Nate R.",
+   "title": "Global VP Sales Development",
+   "seniority": "Vice President",
+   "left": "2026-01-01",
+   "tenure": 2.2,
+   "next": {
+    "title": "VP, GTM xDR",
+    "company": "Replit"
+   }
+  },
+  {
+   "name": "Amanda B.",
+   "title": "VP, Talent",
+   "seniority": "Vice President",
+   "left": "2026-01-01",
+   "tenure": 6.0,
+   "next": {
+    "title": "Talent",
+    "company": "SpaceX Super Intelligence"
+   }
+  },
+  {
+   "name": "Abhishek G.",
+   "title": "Chief Product Officer",
+   "seniority": "CXO",
+   "left": "2026-01-01",
+   "tenure": 1.0,
+   "next": {
+    "title": "Head of Uber AI Solutions & Agentic Work",
+    "company": "Uber"
+   }
+  },
+  {
+   "name": "Stephen P.",
+   "title": "Head of Strategic Accounts",
+   "seniority": "Director",
+   "left": "2026-01-01",
+   "tenure": 1.0,
+   "next": {
+    "title": "VP, Americas",
+    "company": "n8n"
+   }
+  },
+  {
+   "name": "Sean H.",
+   "title": "Director of GTM Systems, Projects & Operations (RevOps)",
+   "seniority": "Director",
+   "left": "2025-12-01",
+   "tenure": 2.5,
+   "next": {
+    "title": "Director, Revenue Operations",
+    "company": "OpenRouter"
+   }
+  }
+ ],
+ "tenure": {
+  "sample": 100,
+  "avg": 2.5,
+  "median": 2.3,
+  "over2": 56
+ },
+ "open": {
+  "total": 16,
+  "since": "2026-09-28",
+  "titles": [
+   "Escalation Engineer, EMEA",
+   "Senior Strategic Sales Engineer - West",
+   "Director of Engineering, Core AI Experience",
+   "Commercial Counsel",
+   "Head of Legal",
+   "Engineering Manager, Automations"
+  ]
+ },
+ "check": {
+  "seriesNet": -48,
+  "indexNet": -81,
+  "mismatch": false
+ },
+ "spent": 8.12,
+ "estimate": 8.03,
+ "maxCredits": 10,
+ "stopped": null,
+ "complete": true,
+ "stops": [],
+ "asof": "Nov 27, 2026",
+ "seniorByLevel": {
+  "CXO": 6,
+  "Vice President": 6,
+  "Director": 19,
+  "Owner / Partner": 2
+ },
+ "highlight": {
+  "text": "Among them the CFO, Adrian Kaplan, after 5 years, now CFO at Peregrine",
+  "sources": [
+   "https://peregrine.io/resources/peregrine-technologies-names-adrian-kaplan-as-cfo",
+   "https://internationalsecurityjournal.com/kaplan-cfo-peregrine-technologies/"
+  ]
+ },
+ "notes": "Checked on the open web (Nov 27, 2026): Revelio Labs independently estimates Retool at 366 people in 2026, down about 12% from 2025, consistent with the Crustdata series (455 to 407, down 10.5%) [https://www.reveliolabs.com/companies/retool/employees]. Adrian Kaplan, CFO for 5 years, became CFO of Peregrine in Jul 2026 [https://peregrine.io/resources/peregrine-technologies-names-adrian-kaplan-as-cfo]. Abhishek G. is confirmed as Retool's former CPO [https://www.databricks.com/dataaisummit/speaker/abhishek-gupta]; his next role is not confirmed on the web. The other senior moves in `senior` come from profile data only and are not drawn by name on the image: it shows counts by level. Sacra estimates Retool at $120M ARR in Oct 2025 [https://sacra.com/research/retool-vs-replit/].",
+ "headline": "Nov 2025 to Nov 2026",
+ "verdictNote": "In a user's own run the verdict also starts with a one-word trend label; the shared example keeps only the numbers."
+}

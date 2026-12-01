@@ -1,0 +1,154 @@
+{
+ "company": {
+  "id": 1128961,
+  "name": "Sierra",
+  "domain": "sierra.ai",
+  "founded": 2023,
+  "headcount": 1232,
+  "raised": 3335000000,
+  "round": "series_f",
+  "roundAmount": 1750000000,
+  "roundDate": "2026-11-23",
+  "investors": [
+   "Benchmark",
+   "Comcast Ventures",
+   "Conviction",
+   "Google Ventures",
+   "Greenoaks",
+   "ICONIQ Capital",
+   "Lightspeed Venture Partners",
+   "SV Angel",
+   "Sequoia Capital",
+   "SoftBank Vision Fund",
+   "Thrive Capital",
+   "Tiger Global Management"
+  ]
+ },
+ "team": [
+  {
+   "id": 202499,
+   "name": "Bret Taylor",
+   "title": "Co-Founder",
+   "since": "2023-03",
+   "years": 23,
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "prior": [
+    {
+     "company": "Salesforce",
+     "cid": 681759,
+     "title": "Co-CEO",
+     "start": "2016-08-01",
+     "end": "2023-01-01",
+     "founder": false,
+     "founded": 1999
+    },
+    {
+     "company": "Quip",
+     "cid": 635490,
+     "title": "CEO",
+     "start": "2012-09-01",
+     "end": "2017-11-01",
+     "founder": true,
+     "inferred": true,
+     "exit": "acquired",
+     "founded": 2012,
+     "acquirer": "Salesforce",
+     "acquiredYear": "2016"
+    },
+    {
+     "company": "Facebook",
+     "cid": 764486,
+     "title": "Chief Technology Officer",
+     "start": "2009-08-01",
+     "end": "2012-07-01",
+     "founder": false,
+     "founded": 2004
+    },
+    {
+     "company": "FriendFeed",
+     "cid": 651515,
+     "title": "CEO",
+     "start": "2007-10-01",
+     "end": "2009-08-01",
+     "founder": true,
+     "inferred": true,
+     "exit": "acquired",
+     "founded": 2007,
+     "acquirer": "Facebook",
+     "acquiredYear": "2009"
+    },
+    {
+     "company": "Google",
+     "cid": 4926893,
+     "title": "Group Product Manager",
+     "start": "2003-03-01",
+     "end": "2007-06-01",
+     "founder": false
+    }
+   ],
+   "schools": [
+    {
+     "school": "Stanford",
+     "degrees": [
+      "MS, Computer Science",
+      "BS, Computer Science"
+     ],
+     "end": 2003
+    }
+   ],
+   "priorFounder": 2,
+   "exits": 2
+  },
+  {
+   "id": 202500,
+   "name": "Clay Bavor",
+   "title": "Co-Founder",
+   "since": "2023-03",
+   "years": 21,
+   "url": "(public LinkedIn profile, checked 27 Nov 2026)",
+   "prior": [
+    {
+     "company": "Google",
+     "cid": 4926893,
+     "title": "VP, Labs",
+     "start": "2005-01-01",
+     "end": "2023-03-01",
+     "founder": false
+    }
+   ],
+   "schools": [
+    {
+     "school": "Princeton University",
+     "degrees": [
+      "BSE, Computer Science"
+     ],
+     "end": 2005
+    }
+   ],
+   "priorFounder": 0,
+   "exits": 0
+  }
+ ],
+ "moreFounders": 0,
+ "dropped": [
+  {
+   "name": "Ali Aills",
+   "why": "not a founder title at this company"
+  }
+ ],
+ "founderProfiles": 3,
+ "spent": 4.27,
+ "estimate": 8.45,
+ "maxCredits": 6,
+ "complete": true,
+ "stops": [],
+ "notes": [
+  "Founders, careers, schools and years of experience are Crustdata's person records (live run 27 Nov 2026); exits from Crustdata's company records and company_enrich acquired_by.",
+  "Bret Taylor and Clay Bavor co-founded Sierra in 2023: https://www.cnbc.com/2023/02/08/google-s-clay-bavor-for-ai-startup-with-ex-salesforce-ceo-bret-taylor.html , https://fortune.com/2024/02/13/bret-taylor-clay-bavor-ai-startup-sierra-110-million-funding-sequoia-benchmark/",
+  "Bret Taylor co-founded FriendFeed, acquired by Facebook in 2009 (Crustdata names the buyer by its current name, Meta; the card says Facebook); co-founded Quip, acquired by Salesforce in 2016: https://en.wikipedia.org/wiki/Bret_Taylor",
+  "Bret Taylor was at Salesforce from 2016 (Quip deal) to January 2023, co-CEO from 30 Nov 2021, so the card says 'last as co-CEO': https://www.cnbc.com/2021/11/30/salesforce-promotes-bret-taylor-to-co-ceo.html",
+  "Clay Bavor spent 18 years at Google, leaving in 2023 as VP of Labs: https://9to5google.com/2023/02/08/google-ar-head-clay-bavor-leaving-the-company-after-18-years/",
+  "Sierra's $1.75B Series F (Nov 2026) and total raised: https://www.cmswire.com/contact-center/sierra-hits-30b-valuation-on-175b-series-f/",
+  "Dropped from founders: one profile titled 'Executive Assistant to Co-Founder' (not a founder)."
+ ]
+}

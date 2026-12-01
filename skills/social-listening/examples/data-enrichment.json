@@ -1,0 +1,82 @@
+{
+ "topic": "data enrichment",
+ "since": "2026-05-31",
+ "until": "2026-08-08",
+ "total": 1899,
+ "fetched": 40,
+ "onTopic": 15,
+ "offTopic": 25,
+ "complete": false,
+ "spent": 20.24,
+ "stopped": null,
+ "reactions": 2651,
+ "comments": 2164,
+ "authorsCount": 15,
+ "themes": [
+  {
+   "name": "Which tools to stack",
+   "posts": 5,
+   "quote": "5 tools now takes 50"
+  },
+  {
+   "name": "AI doing the enrichment",
+   "posts": 3,
+   "quote": "Uploaded a messy CRM"
+  },
+  {
+   "name": "Accuracy and stale records",
+   "posts": 3,
+   "quote": "Bigger, not better"
+  },
+  {
+   "name": "Price and contracts",
+   "posts": 2,
+   "quote": "Don't pay for a miss"
+  },
+  {
+   "name": "Privacy and data rules",
+   "posts": 2,
+   "quote": "HubSpot backlash"
+  }
+ ],
+ "from": "2026-06-01",
+ "authors": [
+  {
+   "name": "Maja Voje",
+   "title": "Author",
+   "company": "GTM Strategist",
+   "followers": 90146,
+   "post": "Most people still think Clay is an outbound enrichment tool (Jun 2026)"
+  },
+  {
+   "name": "Brigitta Ruha",
+   "title": "Founder",
+   "company": "Growth Today",
+   "followers": 21940,
+   "post": "$1M+ in pipeline from LinkedIn: the GTM stack behind it (Jun 2026)"
+  },
+  {
+   "name": "Katya Rozenoer",
+   "title": "Co-founder",
+   "company": "Blastra",
+   "followers": 12226,
+   "post": "HubSpot walks back its data enrichment policy (Jul 2026)"
+  },
+  {
+   "name": "Liz Fulham",
+   "title": "Founder and CEO",
+   "company": "TAMI",
+   "followers": 8114,
+   "post": "Most data enrichment APIs charge you whether they find anything or not (Jul 2026)"
+  }
+ ],
+ "notes": [
+  "The image shows the on-topic authors whose role and company were confirmed on the open web, ranked by followers. Two other high-follower authors (a founder of a small agency and a sales-agency founder) could not be confirmed and are left off the image.",
+  "Maja Voje: best-selling author of Go-To-Market Strategist. https://miro.com/miroverse/profile/maja-voje , https://substack.com/@majavoje . Her own headline says 85K LinkedIn; Crustdata profile data shows 90,146 followers.",
+  "Brigitta Ruha: Founder at Growth Today. https://warmly.ai/p/video-for-shows/scaling-intent-based-outreach-programs-with-brigitta-ruha-founder-at-growth-today , https://brigittaruha.substack.com/podcast",
+  "Katya Rozenoer: co-founder of Blastra (founded July 2025 with Max Rozenoer). https://finder.startupnationcentral.org/company_page/blastra",
+  "Liz Fulham: founder and CEO of TAMI (formerly SalesOptimize). https://www.businesspost.ie/making-it-work/if-you-give-good-sales-people-the-right-data-theyll-make-millions-for-you/ , https://www.openprisetech.com/?p=18193",
+  "Follower counts are from LinkedIn profile data via Crustdata, November 2026."
+ ],
+ "themes_note": "Themes go in the chat report, not on the image. Counts are posts among the 15 on-topic ones."
+}

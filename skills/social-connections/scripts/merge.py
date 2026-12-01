@@ -34,7 +34,7 @@ EMPLOYER_ALIASES = {
     "meta platforms": "Meta", "facebook": "Meta",
     "amazon web services": "Amazon", "aws": "Amazon", "amazon.com": "Amazon",
 }
-UNKNOWN = {"", "none", "null", "n/a", "unknown", "-", "not listed on linkedin", "not listed",
+UNKNOWN = {"", "none", "null", "n/a", "unknown", "-", "pending", "pending.", "not listed on linkedin", "not listed",
            "unresolved company (see title)", "n/a (see headline)", "unemployed", "self-employed",
            "self employed", "retired"}
 TEXT_FIELDS = ("name", "linkedin_url", "urn", "headline", "current_company", "current_title",
@@ -110,7 +110,7 @@ def identity(url, urn, aliases):
 
 
 def url_of(key):
-    """The canonical profile url for an identity key. person_enrich rejects a whole
+    """The canonical profile url for an identity key. crustdata_people_enrich_v2 rejects a whole
     25-url call when one url carries a query string, so only this form goes out."""
     if key.startswith(("slug:", "urn:")):
         return "https://www.linkedin.com/in/" + quote(key.split(":", 1)[1], safe="-_.~")
@@ -119,7 +119,7 @@ def url_of(key):
 
 def load_list(path):
     """A json file as a list of dicts. Accepts the wrappers agents tend to save
-    (an execute result's value, a records/results envelope, a single record)."""
+    (a saved tool result, a records/results envelope, a single record)."""
     try:
         data = json.loads(path.read_text())
     except Exception as e:
@@ -232,7 +232,7 @@ def merge(recs, aliases):
         p["evidence"].extend(evidence_items(r))
     for key, p in people.items():
         # a url with no canonical form (/pub/, a lowercased urn) stays visible to the user;
-        # shard_resolve only ever sends canonical ones to person_enrich
+        # shard_resolve only ever sends canonical ones to crustdata_people_enrich_v2
         p["linkedin_url"] = url_of(key) or p["linkedin_url"]
     return people, dropped
 
@@ -256,11 +256,12 @@ def score(p):
     p["score"] = pts
     p["engaged"] = engaged
     p["n_strong"] = n_strong
+    p["n_angles"] = len(by_angle)
     if engaged and n_strong:
         p["tier"] = "A"
     elif pts >= 8 or n_strong >= 2:
         p["tier"] = "A"
-    elif engaged or n_strong == 1 or pts >= 5:
+    elif n_strong == 1 or pts >= 5:
         p["tier"] = "B"
     elif pts >= 3 or any(e["strength"] == MEDIUM for e in ev):
         p["tier"] = "C"
@@ -326,7 +327,7 @@ def main():
     for r in rows:
         counts = spellings[r["employer_norm"].lower()]
         r["employer_norm"] = min(counts, key=lambda s: (-counts[s], s))
-    rows.sort(key=lambda r: (r["tier"], -r["score"], r["name"].lower(), r["key"]))
+    rows.sort(key=lambda r: (r["tier"], -r["score"], -r["n_angles"], -len(r["evidence"]), r["name"].lower(), r["key"]))
     (RUN / "final.json").write_text(json.dumps(rows, indent=1))
 
     meta = json.loads((RUN / "run.json").read_text()) if (RUN / "run.json").exists() else {}

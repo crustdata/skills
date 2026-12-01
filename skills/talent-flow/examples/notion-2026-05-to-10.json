@@ -1,0 +1,101 @@
+{
+ "company": "Notion",
+ "domain": "notion.com",
+ "window": [
+  "2026-05-01",
+  "2026-11-01"
+ ],
+ "workforce": 2036,
+ "joined": 408,
+ "left": 363,
+ "came_from": [
+  {
+   "n": 9,
+   "name": "Salesforce"
+  },
+  {
+   "n": 6,
+   "name": "LinkedIn"
+  },
+  {
+   "n": 5,
+   "name": "Rippling"
+  },
+  {
+   "n": 5,
+   "name": "Docusign"
+  },
+  {
+   "n": 5,
+   "name": "Meta"
+  },
+  {
+   "n": 4,
+   "name": "HubSpot"
+  },
+  {
+   "n": 4,
+   "name": "Datadog"
+  }
+ ],
+ "went_to": [
+  {
+   "n": 9,
+   "name": "Anthropic"
+  },
+  {
+   "n": 7,
+   "name": "OpenAI"
+  },
+  {
+   "n": 7,
+   "name": "SpaceX Super Intelligence"
+  },
+  {
+   "n": 5,
+   "name": "Google"
+  },
+  {
+   "n": 4,
+   "name": "Lovable"
+  },
+  {
+   "n": 3,
+   "name": "Abridge"
+  },
+  {
+   "n": 3,
+   "name": "Fireworks AI"
+  }
+ ],
+ "stats": {
+  "joiners_raw": 693,
+  "internal_or_returning": 229,
+  "interns_fellows_joined": 37,
+  "no_recent_employer": 44,
+  "from_academia": 18,
+  "leavers_raw": 508,
+  "internal_move": 181,
+  "interns_fellows_left": 17,
+  "no_next_role": 125,
+  "hidden_leavers": 59
+ },
+ "credits": 59.07,
+ "notes": {
+  "method": "Live Crustdata person search: everyone whose Notion job started or ended between 1 May and 31 Oct 2026 (dated employment records), verified profiles only; interns, internal moves, returners and advisory roles removed. Counts are from this run, not from any single web page.",
+  "checked": "Notion resolved by its primary domain notion.com (not a regional page). Each company shown is real; names and logos match their sites. 'SpaceX Super Intelligence' is SpaceX's AI unit (formerly SpaceXAI), renamed in October 2026; the name is as people list it on their profiles.",
+  "sources": {
+   "Notion": "https://www.notion.com",
+   "Salesforce": "https://www.salesforce.com",
+   "LinkedIn": "https://www.linkedin.com",
+   "Rippling": "https://www.rippling.com",
+   "Docusign": "https://www.docusign.com",
+   "Meta": "https://about.meta.com",
+   "Anthropic": "https://www.anthropic.com",
+   "OpenAI": "https://openai.com",
+   "Google": "https://about.google",
+   "Lovable": "https://lovable.dev",
+   "SpaceX Super Intelligence": "https://www.foxbusiness.com/technology/elon-musk-rebrands-spacexai-following-trump-directive"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "skill_name": "founder-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Who founded sierra.ai? Show their careers, schools, and any companies they sold",
+      "expected_output": "A founder count and estimate first, an ask about the paid acquirer lookup, then a team card with Bret Taylor and Clay Bavor, their prior companies, exits, schools and the investors.",
+      "files": [],
+      "expectations": [
+        "The agent first runs only the company lookup and the founder count, then states the estimate and the 2-credit-per-exit acquirer cost before pulling",
+        "Bret Taylor shows FriendFeed and Quip as founded and acquired",
+        "No executive assistant or founding engineer appears as a founder",
+        "The last round is checked on the web before it goes on the card",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Founders of attio.com, no paid lookups beyond 1 credit",
+      "expected_output": "The team card is produced without the acquirer step, and the spend stays at or under 1 credit.",
+      "files": [],
+      "expectations": [
+        "No crustdata_company_enrich_v2 acquirer call is made and the run stops before passing 1 credit",
+        "The reported credits used is 1 or less",
+        "Exits are labelled acquired or IPO without a buyer name"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Who founded example-unknown-startup.io?",
+      "expected_output": "No company or no founder profile matches. The agent says so and offers the CEO or a different domain instead of guessing.",
+      "files": [],
+      "expectations": [
+        "No founder name is invented",
+        "The reply says no verified founder profile was found",
+        "The spend is under 0.1 credits"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Who founded sierra.ai? My account has almost no credits left.",
+      "expected_output": "If a call returns 402, the agent stops, shows what it has and states the credits spent; on 403 it says the data is not on the plan in one line.",
+      "files": [],
+      "expectations": [
+        "No call is retried after a 402 or 403 response",
+        "When stopped is out_of_credits the reply says the card is partial and states the credits spent",
+        "When stopped is no_access the reply names the missing data in one line and spends nothing more"
+      ]
+    }
+  ]
+}

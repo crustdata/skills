@@ -9,7 +9,7 @@ list can be sliced by current employer. "by employer" is the precomputed pivot
 of the same thing. Re-running overwrites the file.
 
     python3 build_sheet.py --run-dir <run-dir> --dry-run
-    python3 build_sheet.py --run-dir <run-dir> [--no-tier-d]
+    python3 build_sheet.py --run-dir <run-dir> [--no-tier-d | --min-tier B]
 
 Needs openpyxl (pip install openpyxl) for everything except --dry-run.
 """
@@ -64,15 +64,18 @@ def main():
     ap.add_argument("--run-dir", default=".")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-tier-d", action="store_true", help="leave tier D out of the workbook")
+    ap.add_argument("--min-tier", choices="ABCD", default="D", help="leave out every tier below this one")
     args = ap.parse_args()
+    if args.no_tier_d and args.min_tier == "D":
+        args.min_tier = "C"
+    keep = "ABCD"[: "ABCD".index(args.min_tier) + 1]
     run = Path(args.run_dir).resolve()
 
     rows = json.loads((run / "final.json").read_text())
     meta = json.loads((run / "run.json").read_text()) if (run / "run.json").exists() else {}
     target_name = meta.get("name", "target")
-    n_tier_d = sum(1 for r in rows if r["tier"] == "D")
-    if args.no_tier_d:
-        rows = [r for r in rows if r["tier"] != "D"]
+    n_all = Counter(r["tier"] for r in rows)
+    rows = [r for r in rows if r["tier"] in keep]
     by_tier = defaultdict(list)
     for r in rows:
         by_tier[r["tier"]].append(r)
@@ -94,10 +97,11 @@ def main():
         ["distinct current employers", len([e for e in piv if e != "(unknown)"])],
         [],
         ["tier", "n", "meaning"],
-        ["A", len(by_tier["A"]), "first-party engagement (commented/tagged/co-authored/reacted) or 2+ strong overlaps"],
-        ["B", len(by_tier["B"]), "one strong overlap, or a reaction, or several medium overlaps"],
-        ["C", len(by_tier["C"]), "same company + same function + overlapping window"],
-        ["D", n_tier_d, "single weak inference" + (" (left out of this workbook)" if args.no_tier_d else "")],
+        *[[t, n_all[t], m + ("" if t in keep else " (left out of this workbook)")] for t, m in (
+            ("A", "first-party engagement plus a strong item, or 2+ strong items, or score 8+"),
+            ("B", "one strong item, or several medium items"),
+            ("C", "one medium item, e.g. same company + function + window, or a single comment"),
+            ("D", "single weak inference"))],
         [],
         ["angle", "n"],
     ]
@@ -126,7 +130,7 @@ def main():
     write_tab(wb, "all people", PEOPLE_HEADER, [person_row(r) for r in rows])
     write_tab(wb, "by employer", ["current_employer", "total", "tier A", "tier B", "tier C", "tier D"], employer_rows)
     for t, tab in TIER_TABS.items():
-        if t == "D" and args.no_tier_d:
+        if t not in keep:
             continue
         write_tab(wb, tab, PEOPLE_HEADER, [person_row(r) for r in by_tier[t]])
     write_tab(wb, "coverage", ["angle", "records", "strong", "medium", "weak"], coverage)

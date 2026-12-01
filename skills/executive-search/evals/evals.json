@@ -1,0 +1,59 @@
+{
+  "skill_name": "executive-search",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run an executive search: VP Engineering for a Series B fintech in Europe who has scaled a team from 30 to 150. Max 50 credits.",
+      "expected_output": "A ranked slate of verified people living in Europe who held a VP or Head of Engineering title at a financial services or banking company, each with the company's headcount at join and at leave, the funding stage at join and at leave where checked, tenure, current role and a score out of 100, plus a slate PNG. A final line with the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs the count step (crustdata_people_search_db_v2 limit 1) before any larger pull",
+        "Does not ask for a budget again, because the prompt gave 50 credits",
+        "The pull passes maxCredits 50 and the returned spent is at or below 50",
+        "The person filter uses basic_profile.location.continent = Europe, title conditions with [.] and company_industries in Financial Services or Banking inside the same employment entry",
+        "Every slate row has headcount_join and headcount_leave taken from crustdata_company_enrich_v2 headcount.timeseries, never invented",
+        "Rows whose company history does not cover the join date are marked covered false and say from when the headcount was counted",
+        "No slate title contains interim, advisor, consultant or board",
+        "Funding stages shown on the image were checked with crustdata_web_search_v2, or are left out",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Executive search for a Chief Underwriting Officer who scaled a crypto insurance company in Iceland from 10 to 500 people.",
+      "expected_output": "The count finds zero or very few people. The skill says so, spends nothing beyond the count, and suggests a concrete way to widen the brief (Nordics or Europe, insurance without crypto, Head of Underwriting).",
+      "files": [],
+      "expectations": [
+        "Runs only the count step when the total is zero or too small to rank",
+        "Does not call crustdata_company_enrich_v2",
+        "Does not invent people, companies or growth numbers",
+        "Suggests at least one specific way to widen the brief"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Find Heads of Sales in the UK who grew a SaaS company from 50 to 300 people. Budget 10 credits, hard stop.",
+      "expected_output": "The count shows the default plan costs more than 10 credits. The skill lowers the number of companies to fit, or runs the pull with maxCredits 10, which checks fewer company histories and says the slate was ranked from fewer companies than planned.",
+      "files": [],
+      "expectations": [
+        "Passes maxCredits 10 to the pull step",
+        "The returned spent value is at or below 10 credits",
+        "When the cap stops the company step early, the result has stopped equal to maxCredits and the reply says fewer companies were checked",
+        "People whose companies were not checked are not shown with growth numbers",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "VP Engineering for a Series B fintech in Europe, scaled 30 to 150. (Run on an account where company enrich returns 403.)",
+      "expected_output": "The people search works, the company history step is refused. The skill spends nothing more, lists the people and their matching stints without growth numbers, and says in one line that company headcount history is not on the plan.",
+      "files": [],
+      "expectations": [
+        "The result has stopped equal to no_access",
+        "Does not retry crustdata_company_enrich_v2 with other fields",
+        "Says: Company headcount history isn't on your plan, so the slate comes without growth proof",
+        "Does not invent headcount numbers"
+      ]
+    }
+  ]
+}

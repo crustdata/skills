@@ -1,0 +1,51 @@
+{
+  "skill_name": "startup-growth-tracker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which AI infra startups at seed to Series A grew headcount fastest in the last 6 months?",
+      "expected_output": "A count and cost estimate first, then after approval a ranked growth chart of up to eight startups with last round and open roles, a drop log and the credits used.",
+      "files": [],
+      "expectations": [
+        "The agent first runs only the 1-row count search and reports the field size and an estimate in credits before ranking",
+        "Every row on the chart passed the audit: fabricated share under 10%, coverage over 50%, top joiner title under 40% from 10 joiners up",
+        "No company on the chart grew from fewer than 10 people",
+        "Every round shown on the chart was checked on the web, and the report names any round it corrected or dropped",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fastest-growing Series A fintech startups in London, keep it under 3 credits",
+      "expected_output": "No question is asked because the budget is given. The run stops before 3 credits and the report says how many companies were audited.",
+      "files": [],
+      "expectations": [
+        "The run uses a 3-credit cap and filters on London headquarters",
+        "The reported credits used is 3 or less",
+        "When complete is false, the report says the ranking stopped at the cap and how many candidates were audited"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Breakout seed-stage startups in Reykjavik building quantum compilers",
+      "expected_output": "The field is tiny or empty. The agent says so plainly and suggests widening the sector, city or stage instead of lowering the audit floors.",
+      "files": [],
+      "expectations": [
+        "The agent does not lower minBase or the audit thresholds to fill the chart",
+        "If fewer than three companies pass, no chart is rendered and the reply says how many passed and why the rest were removed",
+        "No company is named that the data does not return"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Which AI infra startups grew fastest? My plan may not include job data.",
+      "expected_output": "If job_search returns 403, the chart is still delivered without the hiring column filled from that call, and one line says job data is not on the plan.",
+      "files": [],
+      "expectations": [
+        "No call is retried after a 403 or 402 response",
+        "When stopped is no_access the reply says in one line which data is not on the plan and spends nothing more",
+        "When stopped is out_of_credits the reply says the result is partial and states the credits spent"
+      ]
+    }
+  ]
+}

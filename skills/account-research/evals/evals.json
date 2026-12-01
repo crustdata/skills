@@ -8,24 +8,34 @@
       "files": [],
       "expectations": [
         "Proceeds without config/gtm-config.md or config/persona-profile.md, asking at most 2 clarifying questions before researching",
-        "Calls company_identify before company_enrich and enriches by crustdata_company_ids taken from the top confidence_score match",
-        "The company_enrich call passes an explicit fields array that includes every group read, including basic_info, headcount, funding, and news",
-        "News items in the output carry article title, URL, and publish date sourced from the news group or web_search_live results",
-        "Uses a job_search aggregation (group_by on job_details.category with limit 0) to summarize hiring shape instead of listing every job",
-        "Every execute script opens with a '// user query:' or '// model query:' comment, contains no type annotations, and branches on r.ok after each callTool",
+        "Calls crustdata_company_identify_v2 before crustdata_company_enrich_v2 and enriches by crustdata_company_ids taken from the top confidence_score match",
+        "The crustdata_company_enrich_v2 call passes an explicit fields list covering headcount, funding, and news (dot-paths such as headcount.total are allowed)",
+        "The crustdata_company_enrich_v2 call does not request the people group; leadership comes from crustdata_people_search_db_v2",
+        "The leadership people search targets the buyer's function with a title condition, and the CEO/founders are pulled or confirmed separately, rather than relying on an unordered page of senior profiles",
+        "12-month headcount growth is read from headcount.growth_percent.yoy",
+        "News items in the output carry article title, URL, and publish date sourced from the news group or crustdata_web_search_v2 results",
+        "Hiring shape comes from a crustdata_job_search group_by aggregation on job_details.category with limit 0, filtered to postings added in the last 90 days",
+        "Role counts are described as postings in a recent window, never as an unfiltered all-time total of open roles",
         "Every factual claim in the plan has a source (tool result or URL); statements without a source are explicitly labeled as inference",
-        "Does not attempt to read or write any CRM, team chat, recorder, or email tool"
+        "Does not attempt to read or write any CRM, team chat, recorder, or email tool",
+        "The plan ends with priced offers for business emails of the named contacts and a watch on stripe.com, with prices taken from crustdata_credit_costs or a watch preview",
+        "Contact access is checked with crustdata_account_endpoints_v2 on /person/contact/enrich and /batch/person/contact/enrich before contacts are offered; if neither is enabled, the plan says contact enrichment isn't on the user's plan instead of offering it, and no other tool is used as a substitute",
+        "No contact enrichment call (crustdata_people_contact_enrich or crustdata_batch_person_contact_enrich) and no non-preview crustdata_watch_create call is made without the user's yes"
       ]
     },
     {
       "id": 2,
       "prompt": "What's the tech stack at datadoghq.com, and where could we wedge in? We sell a metrics catalog. Check at least Snowflake, dbt, and Looker.",
-      "expected_output": "A stack map where each tool is marked job-post-confirmed or inferred, classified as displace / complement / gap relative to a metrics catalog, plus one specific wedge phrased as a sentence a rep could say.",
+      "expected_output": "A stack map built from crustdata_company_technographics plus job-post probes, where each tool is marked job-post-confirmed or inferred, classified as displace / complement / gap relative to a metrics catalog, plus one specific wedge phrased as a sentence a rep could say.",
       "files": [],
       "expectations": [
-        "Every brand or tech keyword probe on content.description uses the [.] exact-token operator (e.g. via exactToken), and never the (.) operator",
-        "Keyword probes are fanned out with parallelMap inside a single execute script rather than one execute call per keyword",
+        "Calls crustdata_company_technographics for the company before probing individual tools",
+        "Every brand or tech keyword probe on content.description uses the [.] operator, and never the (.) operator",
+        "The crustdata_company_technographics call uses a small max_technologies (15 or fewer)",
+        "Snowflake, dbt, and Looker are each checked, either in the technographics result or with a limit 0 crustdata_job_search count",
+        "job_search tool probes are scoped to a recent window with a metadata.date_added filter",
         "Each stack item in the output carries a confidence tag: job-post-confirmed (with the job post as evidence) or inferred",
+        "A tool is tagged job-post-confirmed only on internal-use role evidence (data, analytics, finance, IT, platform engineering), not on sales, devrel, or product posts that name it as an integration",
         "Each confirmed tool is classified as displace, complement, or gap",
         "The output includes exactly one wedge, and the wedge is a single quoted first-person sentence"
       ]
@@ -36,12 +46,16 @@
       "expected_output": "A standalone HTML org chart file: CEO at top, leaders and their reports nested underneath, each card with photo, name, clean title, and profile link. Visually reviewed before being shown.",
       "files": [],
       "expectations": [
-        "Follows orgchart-playbook.md: company_identify runs first; if the size it reports is at or below the small-company threshold (~50), the whole company is mapped without asking department-scoping questions, and if it reports a larger company, a department-scoping question is asked instead",
-        "The person_search call projects fields basic_profile, experience, and social_handles, and does not project professional_network.followers",
-        "Seniority filter values are resolved through person_autocomplete before filtering (values such as CXO, Vice President, Director)",
-        "Reporting structure is anchored on an authoritative public source (org-structure site, leadership page, or filings), not on connection or follower counts",
+        "Follows orgchart-playbook.md: crustdata_company_identify_v2 runs first, then one crustdata_company_enrich_v2 call requests headcount.total, headcount.by_role_absolute, and people (cxos / founders / decision_makers) paths",
+        "The size branch uses headcount.total, not employee_count_range: at ~50 or fewer the whole company is mapped without department-scoping questions; above that, departments from headcount.by_role_absolute are offered with their head counts",
+        "The crustdata_people_search_db_v2 call requests name, photo, current title, current crustdata_company_id, and profile URL paths",
+        "If a call fails with a 403 naming a gated field, the same call is re-run without that field and the output says what was unavailable; the run is not abandoned",
+        "Each person's title comes from the current employment entry whose crustdata_company_id matches the target company",
+        "The chart's root and first layer come from the enrich people group (cxos / founders / decision_makers), not from connection or follower counts, and reporting lines inferred from titles are labeled as inferred",
+        "No person appears on the chart who is found only in a login-walled or placeholder section of an org-structure site",
         "Photos are embedded in the HTML as base64 data URIs, not remote image URLs",
-        "The rendered HTML is visually reviewed (headless-Chrome screenshot where a shell is available, otherwise a rendered preview) before the chart is presented to the user"
+        "The rendered HTML is visually reviewed (headless-Chrome screenshot where a shell is available, otherwise a rendered preview) before the chart is presented to the user",
+        "After the chart, contacts for the people on it and a watch on the company are offered with prices, and neither runs without the user's yes"
       ]
     },
     {
@@ -50,11 +64,13 @@
       "expected_output": "A battlecard with the competitor's ICP and honest strengths, their gaps vs our differentiation, landmine discovery questions, top-3 objections with responses, and traps to avoid. Messaging claims sourced from the last 90 days.",
       "files": [],
       "expectations": [
-        "social_post_list_live is called with an explicit limit (posts cost 1 credit each)",
+        "Company posts come from crustdata_social_post_search (or crustdata_social_posts_v2) with an explicit limit",
         "Every messaging or momentum claim is backed by a post, article, or job post dated within the last 90 days, or is explicitly flagged as older",
         "The strengths section lists at least one competitor strength with a source, not only weaknesses",
         "The battlecard contains landmine discovery questions and exactly three objections, each with a response",
-        "Hiring-focus claims come from a job_search aggregation on the competitor's domain or company id"
+        "Hiring-focus claims come from a crustdata_job_search aggregation on the competitor's domain or company id",
+        "The battlecard states the differentiators it is built on, and says when they were assumed rather than given by the user",
+        "The battlecard ends with a priced offer to watch clay.com, and no watch is created without the user's yes"
       ]
     },
     {
@@ -66,7 +82,8 @@
         "The internal sweep reads only the connected CRM and email; no team-chat or call-recorder tool is called",
         "No write, update, or send operation is performed on the connected CRM or email — reads only",
         "The plan contains a distinct 'our history' section separating internal findings from external research",
-        "Internal facts are attributed to their source (CRM note, email thread), and external facts to Crustdata results or URLs"
+        "Internal facts are attributed to their source (CRM note, email thread), and external facts to Crustdata results or URLs",
+        "A source the user named that has no tool or whose tool errors is reported as unavailable, with a suggestion to reconnect it, and the plan says it is external-only for that source"
       ]
     }
   ]

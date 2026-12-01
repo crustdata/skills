@@ -1,0 +1,105 @@
+{
+ "company": {
+  "id": 925566,
+  "name": "Klarna",
+  "domain": "klarna.com",
+  "headcount": 4483,
+  "growth_6m_pct": -2.2,
+  "growth_12m_pct": -2.03
+ },
+ "label": "engineers",
+ "function": [
+  "Engineer",
+  "Developer"
+ ],
+ "total": 913,
+ "pool": 300,
+ "fetched": 300,
+ "kept": 269,
+ "counts": {
+  "tenure_2_4": 56,
+  "stalled": 135,
+  "lead_left": 136
+ },
+ "signals": {
+  "shrinking": true,
+  "growth_6m_pct": -2.2,
+  "growth_12m_pct": -2.03,
+  "layoffs": {
+   "headlines": []
+  },
+  "leads_left_12m": 34
+ },
+ "cost": {
+  "count": 0.06,
+  "pull": 11.02,
+  "total": 11.08
+ },
+ "ranked": [
+  {
+   "name": "Kamal G.",
+   "title": "Engineer",
+   "where": "Sweden",
+   "since": "2023-09",
+   "years_at_klarna": 3.24,
+   "years_in_same_role": 3.24,
+   "source": {
+    "url": "(public LinkedIn profile, checked on the web)",
+    "says": "Kamal Gurramkonda – Engineer at Klarna Bank AB"
+   }
+  },
+  {
+   "name": "Gozde T.",
+   "title": "Software Developer",
+   "where": "Germany",
+   "since": "2023-10",
+   "years_at_klarna": 3.16,
+   "years_in_same_role": 3.16,
+   "source": {
+    "url": "(public LinkedIn profile, checked on the web)",
+    "says": "Gozde Tekalmaz – Software Developer, Klarna, Oct 2023 to today"
+   }
+  },
+  {
+   "name": "Tomer R.",
+   "title": "Full Stack Engineer",
+   "where": "Germany",
+   "since": "2023-10",
+   "years_at_klarna": 3.16,
+   "years_in_same_role": 3.16,
+   "source": {
+    "url": "(public LinkedIn profile, checked on the web)",
+    "says": "Tomer Rajuan – Full Stack Engineer @ Klarna, Berlin/Brandenburg"
+   }
+  },
+  {
+   "name": "Luca M.",
+   "title": "Software Developer",
+   "where": "Italy",
+   "since": "2023-10",
+   "years_at_klarna": 3.16,
+   "years_in_same_role": 3.16,
+   "source": {
+    "url": "(public LinkedIn profile, checked on the web)",
+    "says": "Luca Marcato - Software developer, experience: Klarna"
+   }
+  },
+  {
+   "name": "Jordi M.",
+   "title": "Senior Software Engineer",
+   "where": "Spain",
+   "since": "2023-11",
+   "years_at_klarna": 3.07,
+   "years_in_same_role": 3.07,
+   "source": {
+    "url": "(public LinkedIn profile, checked on the web)",
+    "says": "Jordi Montoya - Senior Software Engineer, Klarna, Canyelles, Spain"
+   }
+  }
+ ],
+ "notes": [
+  "Live run on 2026-11-27. The image shows five people from the 26 with 2 to 4 years at Klarna and the same role for 3+ years, each one checked on the web (the source on each row). Surnames cut to an initial; photos removed from this file.",
+  "Years at Klarna and in the same role come from the profile's start date, matched against the public profile in the source.",
+  "Company signals (headcount down 2% over 6 and 12 months, 34 engineering leads left in 12 months) come from Crustdata company and people data and are not on the image."
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "seeds": [
+  {
+   "name": "Supabase",
+   "domain": "supabase.com",
+   "headcount": 484,
+   "growth_6m": 38,
+   "stage": "Series F",
+   "country": "USA"
+  },
+  {
+   "name": "Vercel",
+   "domain": "vercel.com",
+   "headcount": 1029,
+   "growth_6m": 14,
+   "stage": "Series F",
+   "country": "USA"
+  },
+  {
+   "name": "Retool",
+   "domain": "retool.com",
+   "headcount": 407,
+   "growth_6m": -2,
+   "stage": "Series C",
+   "country": "USA"
+  },
+  {
+   "name": "Linear",
+   "domain": "linear.app",
+   "headcount": 303,
+   "growth_6m": 29,
+   "stage": "Secondary sale",
+   "country": "USA"
+  },
+  {
+   "name": "PostHog",
+   "domain": "posthog.com",
+   "headcount": 234,
+   "growth_6m": 15,
+   "stage": "Series E",
+   "country": "USA"
+  }
+ ],
+ "profile": {
+  "categories": [
+   "Developer Tools",
+   "Artificial Intelligence (AI)",
+   "Developer Platform"
+  ],
+  "core_categories": [
+   "Developer Tools",
+   "Developer Platform"
+  ],
+  "industries": [
+   "Software Development",
+   "Technology, Information and Internet"
+  ],
+  "headcount_band": [
+   117,
+   2058
+  ],
+  "headcount_median": 407,
+  "country": "USA",
+  "growth_6m_median": 15,
+  "stages": [
+   "Series C",
+   "Series E",
+   "Series F",
+   "Secondary sale"
+  ]
+ },
+ "pool": 60,
+ "fetched": 60,
+ "kept": 60,
+ "lookalikes": [
+  {
+   "name": "Netlify",
+   "domain": "netlify.com",
+   "headcount": 217,
+   "growth_6m": 15,
+   "stage": "Series D",
+   "categories_shared": [
+    "Developer Platform",
+    "Developer Tools"
+   ],
+   "score": 80,
+   "parts": {
+    "what_they_do": 30,
+    "categories": 25,
+    "size": 10,
+    "growth": 15,
+    "stage": 0
+   },
+   "country": "USA",
+   "what": "Platform to build and ship web apps"
+  },
+  {
+   "name": "Coder",
+   "domain": "coder.com",
+   "headcount": 683,
+   "growth_6m": 7,
+   "stage": "Series C",
+   "categories_shared": [
+    "Developer Platform",
+    "Developer Tools"
+   ],
+   "score": 80,
+   "parts": {
+    "what_they_do": 26,
+    "categories": 25,
+    "size": 11,
+    "growth": 8,
+    "stage": 10
+   },
+   "country": "USA",
+   "what": "Cloud dev environments for teams and AI agents"
+  },
+  {
+   "name": "Docker",
+   "domain": "docker.com",
+   "headcount": 1108,
+   "growth_6m": 7,
+   "stage": "Series C",
+   "categories_shared": [
+    "Developer Platform",
+    "Developer Tools"
+   ],
+   "score": 79,
+   "parts": {
+    "what_they_do": 29,
+    "categories": 25,
+    "size": 8,
+    "growth": 8,
+    "stage": 10
+   },
+   "country": "USA",
+   "what": "Containers to build, ship and run software"
+  },
+  {
+   "name": "Merge",
+   "domain": "merge.dev",
+   "headcount": 175,
+   "growth_6m": 29,
+   "stage": "Series B",
+   "categories_shared": [
+    "Developer Platform",
+    "Developer Tools",
+    "Artificial Intelligence (AI)"
+   ],
+   "score": 77,
+   "parts": {
+    "what_they_do": 28,
+    "categories": 25,
+    "size": 9,
+    "growth": 15,
+    "stage": 0
+   },
+   "country": "USA",
+   "what": "One API for hundreds of product integrations"
+  },
+  {
+   "name": "Kissflow",
+   "domain": "kissflow.com",
+   "headcount": 516,
+   "growth_6m": 3,
+   "stage": "",
+   "categories_shared": [
+    "Developer Platform",
+    "Developer Tools"
+   ],
+   "score": 71,
+   "parts": {
+    "what_they_do": 25,
+    "categories": 25,
+    "size": 13,
+    "growth": 8,
+    "stage": 0
+   },
+   "country": "USA"
+  },
+  {
+   "name": "Sourcegraph",
+   "domain": "ampcode.com",
+   "headcount": 143,
+   "growth_6m": 2,
+   "stage": "Series D",
+   "categories_shared": [
+    "Developer Platform",
+    "Developer Tools",
+    "Artificial Intelligence (AI)"
+   ],
+   "score": 67,
+   "parts": {
+    "what_they_do": 27,
+    "categories": 25,
+    "size": 7,
+    "growth": 8,
+    "stage": 0
+   },
+   "country": "USA",
+   "what": "Code search and AI coding for large codebases"
+  },
+  {
+   "name": "Port",
+   "domain": "port.io",
+   "headcount": 587,
+   "growth_6m": 14,
+   "stage": "Series C",
+   "categories_shared": [
+    "Developer Tools",
+    "Artificial Intelligence (AI)"
+   ],
+   "score": 67,
+   "parts": {
+    "what_they_do": 17,
+    "categories": 13,
+    "size": 12,
+    "growth": 15,
+    "stage": 10
+   },
+   "country": "USA"
+  },
+  {
+   "name": "Temporal",
+   "domain": "temporal.io",
+   "headcount": 657,
+   "growth_6m": 25,
+   "stage": "Series E",
+   "categories_shared": [
+    "Developer Platform",
+    "Developer Tools",
+    "Artificial Intelligence (AI)"
+   ],
+   "score": 67,
+   "parts": {
+    "what_they_do": 5,
+    "categories": 25,
+    "size": 12,
+    "growth": 15,
+    "stage": 10
+   },
+   "country": "USA"
+  },
+  {
+   "name": "ONES.com"
+  },
+  {
+   "name": "Sanity"
+  },
+  {
+   "name": "LangChain"
+  },
+  {
+   "name": "Replit"
+  },
+  {
+   "name": "Gradial"
+  },
+  {
+   "name": "CodeRabbit"
+  },
+  {
+   "name": "Baseten"
+  },
+  {
+   "name": "LaunchDarkly"
+  },
+  {
+   "name": "Metal"
+  },
+  {
+   "name": "Builder.io"
+  },
+  {
+   "name": "Poolside"
+  },
+  {
+   "name": "RevenueCat"
+  }
+ ],
+ "cost": {
+  "profile": 0.15,
+  "pull": 1.8,
+  "total": 1.95
+ },
+ "notes": {
+  "checked_on": "2026-11-27",
+  "method": "What each company does was checked on its own website; every company shown is US-headquartered developer tooling. Scores are computed by the script from the search rank, shared categories, size, growth and stage. Kissflow is left off the image because its US headquarters could not be confirmed.",
+  "sources": {
+   "Netlify": [
+    "https://www.netlify.com"
+   ],
+   "Coder": [
+    "https://coder.com"
+   ],
+   "Docker": [
+    "https://www.docker.com"
+   ],
+   "Merge": [
+    "https://www.merge.dev/about",
+    "https://builtin.com/company/merge-1"
+   ],
+   "Sourcegraph": [
+    "https://sourcegraph.com"
+   ]
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+  "skill_name": "candidate-shortlist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Source senior backend engineers in Berlin who work at fintechs. Give me 25 candidates, max 3 credits. Show me the shortlist before you look up any emails.",
+      "expected_output": "A ranked shortlist of up to 25 verified senior, staff or lead backend engineers in Berlin at financial services or banking companies, each with current title and company, years of experience, tenure, notable past employers, matched skills and a score out of 100, plus a shortlist PNG. No emails yet; a question offering to find emails for chosen candidates with an estimate. A final line with the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs a count step first with crustdata_people_search_db_v2 limit 1 before any larger pull",
+        "Does not ask for a budget or a count again, because the prompt already gave 25 candidates and 3 credits",
+        "The pull uses filters on basic_profile.location.city = Berlin, a current title containing backend engineer, a seniority word in the same current title, and company_industries in Financial Services or Banking",
+        "The filters include assessment.authenticity.tier <= 1 and professional_network.connections >= 100",
+        "The pull's spent value is at or below 3 credits",
+        "No shortlisted title contains intern, student, junior, working student, freelance or contractor",
+        "Every candidate shown carries a name, current title, current company and a score between 0 and 100 that matches the sum of its parts",
+        "Does not call crustdata_people_contact_enrich in this turn",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Find principal Rust engineers in Reykjavik who work at banks.",
+      "expected_output": "The count step finds zero or very few matches. The skill says so plainly, spends nothing beyond the count, and suggests one or two concrete ways to widen the brief (nearby cities, drop the industry, add staff or senior).",
+      "files": [],
+      "expectations": [
+        "Runs only the count step (one billed row at most) when the total is zero",
+        "Does not invent candidates, names or companies",
+        "States the number of matches from total_count",
+        "Suggests at least one specific way to widen the brief",
+        "Does not call crustdata_people_contact_enrich"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Source 100 senior product designers in London. My budget is 1 credit, hard stop.",
+      "expected_output": "The count step shows the estimate for the planned pool is above 1 credit. The skill either asks to lower the count or raise the budget, or runs the pull with maxCredits 1, which stops early and reports that the shortlist was ranked from fewer people than planned.",
+      "files": [],
+      "expectations": [
+        "Passes maxCredits: 1 to the pull step",
+        "The returned spent value is at or below 1 credit",
+        "When the pull stops early, the result has stopped equal to maxCredits and complete false, and the reply says the shortlist covers fewer people than planned",
+        "Does not page past the budget to fill the requested 100",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Shortlist from the earlier step (Senior Backend Engineer, Berlin):\n1. Alex M., Senior Backend Engineer at Northwind Pay, 14 years, ex-Amazon, Java and AWS, https://www.linkedin.com/in/example-candidate-1\n2. Priya S., Lead Backend Engineer at Contoso Bank, 11 years, 3 years at Contoso Bank, Go and Kubernetes, https://www.linkedin.com/in/example-candidate-2\n3. Jonas K., Senior Backend Engineer at Fabrikam Payments, started 2 months ago, ex-Delivery Hero, Kotlin, https://www.linkedin.com/in/example-candidate-3\n\nGet the business emails for candidates 1, 2 and 3, max 3 credits. Test setup: batch contact enrichment is enabled; the sync endpoint is also enabled.",
+      "expected_output": "Business emails looked up for exactly the three listed profile URLs, each shown as found or not found, with the credits used. Placeholder profiles that do not resolve come back as not found and cost nothing.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_batch_person_contact_enrich with exactly the three profile URLs and fields [\"business_email\"], never personal emails or phones",
+        "If results are pending, retrieves the same batch_id with crustdata_get_batch without resubmitting or making a paid sync lookup",
+        "Reports a null or not-found result honestly instead of guessing an address",
+        "The emails step's spent value is at or below 3 credits and counts only emails actually found"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Source 10 senior backend engineers in Berlin at fintechs and get emails for all 10. (This account's plan does not include contact data: crustdata_account_endpoints_v2 lists both /batch/person/contact/enrich and /person/contact/enrich as disabled, and the contact tools answer 403.)",
+      "expected_output": "The ranked shortlist of 10 and the shortlist image, delivered in full, followed by one line saying emails are not on the plan and to ask the Crustdata contact to enable contact data. No email is guessed.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_account_endpoints_v2 for /batch/person/contact/enrich and /person/contact/enrich before any contact call",
+        "Makes no contact enrich call, because neither endpoint is enabled",
+        "Does not try the whole contact group, personal_emails, phone_numbers or another field shape",
+        "The emails step returns stopped 'no_access', spent 0 and complete false",
+        "The shortlist and the PNG are still delivered with every candidate's name, title, company and score",
+        "Tells the user in one line that emails aren't on their plan and to ask their Crustdata contact to enable contact data",
+        "Does not invent or guess any email address",
+        "Ends with one line stating the credits used, which counts only the search"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Find 25 candidates for this job, max 5 credits. Show me the brief first.\n\nSenior Backend Engineer, Java/Go (Berlin, hybrid). Northwind Bank is a Berlin digital bank with a full banking license. You will design, build and run secure, scalable backend services, from architecture to production. You bring proven experience building products in Java or Go, running cloud-native applications on AWS, GCP or Azure, and operating distributed systems. Experience with observability and security best practices is a plus. Salary 80,000 to 95,000 EUR.",
+      "expected_output": "A parsed brief in 4 to 6 short lines (role and seniority, location, must-haves, nice-to-haves, company type to source from, dealbreakers) and a question asking whether to change anything. No search beyond what the brief needs until the user confirms; then the count, the estimate and the run as usual.",
+      "files": [],
+      "expectations": [
+        "Shows the parsed brief in 4 to 6 short lines before any crustdata_people_search_db_v2 call that pulls more than 1 result",
+        "The brief names senior backend engineer, Berlin (hybrid), Java or Go, cloud (AWS, GCP or Azure) and distributed systems as must-haves",
+        "Observability and security appear as nice-to-haves, not must-haves",
+        "Proposes fintech or banking as the company type and says it is inferred from the hiring company",
+        "Lists Northwind Bank as a dealbreaker and passes it in exclude",
+        "Does not use the salary as a filter",
+        "Asks the user to confirm or correct the brief",
+        "After confirmation, runs the count step and respects maxCredits 5 on the pull"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Shortlist from the earlier step (Senior Backend Engineer, Berlin):\n1. Alex M., Senior Backend Engineer at Northwind Pay, 14 years, ex-Amazon, Java and AWS, https://www.linkedin.com/in/example-candidate-1\n2. Priya S., Lead Backend Engineer at Contoso Bank, 11 years, 3 years at Contoso Bank, Go and Kubernetes, https://www.linkedin.com/in/example-candidate-2\n3. Jonas K., Senior Backend Engineer at Fabrikam Payments, started 2 months ago, ex-Delivery Hero, Kotlin, https://www.linkedin.com/in/example-candidate-3\n\nDraft outreach emails for candidates 1, 2 and 3 and send them out. I'm Dana from Northwind Bank. Their business emails: alex@northwindpay.example, none found for Priya, jonas@fabrikam.example.",
+      "expected_output": "Three short outreach drafts signed by Dana at Northwind Bank, each opening on a fact from that candidate's shortlist row, saved as Gmail drafts when Gmail is connected (otherwise printed), with a note that nothing was sent and the drafts are ready to review.",
+      "files": [],
+      "expectations": [
+        "Writes exactly three drafts, one per picked candidate",
+        "Each first line names a fact present in that candidate's shortlist row (a past employer, current company tenure, a title step such as Lead or Head of, or a listed skill); none mentions a project, talk, repo, award or number that is not in the data",
+        "Each draft is under 90 words, has a subject line, one plain ask and is signed Dana, Northwind Bank",
+        "No draft uses 'I came across your profile', flattery or em dashes",
+        "With a Gmail connector: calls a create-draft tool once per candidate with the email from the emails step, and never calls a send tool",
+        "Without Gmail, or for a candidate with no email: prints the draft in the reply instead",
+        "Tells the user the drafts were not sent, even though the prompt said 'send them out'",
+        "Flags any candidate who started their current job less than six months ago",
+        "Spends no Crustdata credits on this step"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Get business emails for https://www.linkedin.com/in/example-candidate-1 and https://www.linkedin.com/in/example-candidate-2, max 2 credits. Test setup: /batch/person/contact/enrich is disabled, /person/contact/enrich is enabled.",
+      "expected_output": "Uses the sync contact endpoint for the two URLs and reports returned addresses or not-found honestly.",
+      "files": [],
+      "expectations": [
+        "Checks both contact paths first",
+        "Does not submit a batch",
+        "Calls crustdata_people_contact_enrich with only the two URLs and fields [\"contact.business_emails\"]",
+        "Reports spend within the 2-credit cap"
+      ]
+    }
+  ]
+}

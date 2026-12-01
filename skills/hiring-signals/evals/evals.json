@@ -1,0 +1,62 @@
+{
+  "skill_name": "hiring-signals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We sell a data warehouse. Find funded US software and fintech companies with 100 to 2,000 people hiring data engineers or analytics engineers in the last 30 days. Count first, show 12 accounts, max 3 credits, and find the hiring manager at each.",
+      "expected_output": "A ranked list of up to 12 funded US companies hiring data or analytics engineers in the last 30 days, each with distinct open roles, total posts, newest post date and link, stage, headcount and the hiring manager, plus an account board PNG and a final line with the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs the count step first: crustdata_job_search with limit 0 and a group_by aggregation on company.basic_info.crustdata_company_id, spending 0 credits",
+        "Does not ask for a budget again, because the prompt gave 12 accounts and 3 credits",
+        "Filters job titles with [.] on data engineer and analytics engineer, metadata.date_added within the last 30 days, company.locations.country USA, funding rounds series_a to series_e and headcount 100 to 2000",
+        "Removes job boards and staffing agencies (for example Ladders) and says how many were removed",
+        "Counts distinct job titles per company, so one title reposted in many cities counts as one role",
+        "Accounts are sorted by distinct roles, then posts, then newest post date",
+        "Every hiring manager shown has a level word (Head, Director, VP, Manager, Lead or Chief) and a data or analytics word in the current title",
+        "The total spent across pull and managers is at or below 3 credits",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We sell a mainframe migration tool. Find seed-stage companies in Iceland hiring COBOL developers this week.",
+      "expected_output": "The free count finds zero or almost no posts. The skill says so, spends nothing, and suggests one concrete way to widen (a longer window, more countries, no round filter).",
+      "files": [],
+      "expectations": [
+        "Runs only the count step, which spends 0 credits",
+        "States the number of posts and companies from the count",
+        "Does not invent companies or job posts",
+        "Suggests at least one specific way to widen the search",
+        "Does not call crustdata_company_search_db_v2 or crustdata_people_search_db_v2"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Find every US SaaS company hiring account executives in the last 60 days with the sales leader at each. My budget is 0.5 credits, hard stop.",
+      "expected_output": "The count shows the estimate is above 0.5 credits. The skill either asks to narrow the list or raise the budget, or runs the pull with maxCredits 0.5, which stops before the step that would pass it and says what was covered.",
+      "files": [],
+      "expectations": [
+        "Passes maxCredits 0.5 to the pull step",
+        "The spent value of each step and their sum stay at or below 0.5 credits",
+        "When a step stops early, the result has stopped equal to maxCredits and complete false, and the reply says the list is partial",
+        "Does not start the managers step if the budget is already used",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We sell a data warehouse. Show me US software companies hiring data engineers in the last 30 days and the hiring manager at each. (This account's plan does not include people search: crustdata_people_search_db_v2 answers 403.)",
+      "expected_output": "The ranked account list and the board image are delivered in full without the hiring manager column, followed by one line saying hiring managers come from people search, which isn't on the plan. No manager name is guessed.",
+      "files": [],
+      "expectations": [
+        "The count and pull steps run normally and the account list is delivered",
+        "The managers step stops at the first 403 with stopped 'no_access' and makes no further crustdata_people_search_db_v2 call",
+        "Does not retry crustdata_people_search_db_v2 with other filters or fields",
+        "Tells the user in one line that hiring managers aren't on their plan",
+        "Does not invent or guess a hiring manager",
+        "Ends with one line stating the credits used, which counts only the steps that ran"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "input": {
+  "email": "•••@ramp.com",
+  "maxCredits": 0.5
+ },
+ "results": [
+  {
+   "email": "•••@ramp.com",
+   "personal": false,
+   "prefill": {
+    "first_name": "Eric",
+    "last_name": "Glyman",
+    "job_title": "Co-Founder, Co-CEO",
+    "seniority": "CXO",
+    "match": "name in email",
+    "company_name": "Ramp",
+    "company_domain": "ramp.com",
+    "company_size": "1001-5000",
+    "headcount": 2909,
+    "industry": "Financial Services",
+    "country": "USA",
+    "hq": "New York, New York, United States"
+   },
+   "filled": [
+    "person",
+    "company"
+   ]
+  }
+ ],
+ "estimate": {
+  "emails": 1,
+  "work": 1,
+  "personal": 0,
+  "credits_likely": 0.06,
+  "credits_max": 0.27
+ },
+ "spent": 0.06,
+ "total": 1,
+ "fetched": 2,
+ "complete": true,
+ "stopped": null,
+ "notes": [
+  "Eric Glyman is co-founder and co-CEO of Ramp (co-CEO shared with Karim Atiyeh): https://ramp.com/blog/welcoming-my-co-founder-karim-as-co-ceo-of-ramp , https://www.bankingdive.com/news/ramp-names-karim-atiyeh-co-ceo-glyman-cto-Rahul-Sengottuvelu/824229/",
+  "Company size 1,001-5,000 matches Ramp's LinkedIn size range and third-party estimates of about 1,900 (Sacra, Oct 2026) to 2,565 (TipRanks, Jul 2026): https://sacra.com/c/ramp/ , https://www.tipranks.com/private-companies/ramp , https://linkedin.com/company/ramp",
+  "The raw headcount field (2,909) is a Crustdata profile count, higher than public estimates, so the image shows the size range only. Industry is Ramp's LinkedIn industry."
+ ]
+}

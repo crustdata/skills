@@ -3,49 +3,77 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "we're trying to break into Snowflake and honestly I have no idea who actually owns the buying decision there. my linkedin connections export is at ~/Downloads/Connections.csv. can you work out who we should be talking to, and whether anyone in that network can actually get me in the door? we sell Crustdata, real-time B2B company and people data API.",
-      "expected_output": "A published Deal Workspace artifact for Snowflake: account brief, 6-8 person buying group with deal roles, per-stakeholder dossiers with evidence, a weighted warm-path chain map from a teammate's connections through named intermediaries to the decision makers, signals and plays.",
+      "prompt": "we're trying to break into Snowflake and honestly I have no idea who actually owns the buying decision there. here's my linkedin connections export, save it as Connections.csv:\n\nFirst Name,Last Name,URL,Email Address,Company,Position,Connected On\nJonathan,Trevor,https://www.linkedin.com/in/jonathantrevor,,Snowflake,Director of Engineering,12 Mar 2024\nGopal,Raghavan,https://www.linkedin.com/in/gopalraghavan,,Snowflake,Global Snowflake Solutions Engineering Leader,02 Jan 2023\nJacob,Leverich,https://www.linkedin.com/in/jacob-leverich,,Observe Inc,Co-founder,19 Aug 2021\nKari,Matalone,https://www.linkedin.com/in/kmatalone,,Snowflake,Senior Director, Executive Communications,07 May 2022\nSam,Fixture,https://www.linkedin.com/in/wpw-eval-fixture-intern,,Snowflake,Software Engineering Intern,01 Jun 2026\nOlivier,Bonnet,https://www.linkedin.com/in/obonnet,,Datadog,VP of Engineering,11 Nov 2020\nAnthony,Tardugno,https://www.linkedin.com/in/anthonytardugno,,,,04 Feb 2025\n\ncan you work out who we should be talking to, and whether anyone in that network can actually get me in the door? we sell Crustdata, a real-time B2B company and people data API, to data and GTM teams. keep the run under 40 credits.",
+      "expected_output": "A Snowflake Deal Workspace: brief, 4-8 person buying group with deal roles and evidenced dossiers, connections checked against live data (the stale and unmatched rows called out), chains ranked by strength with named intermediaries, signals, plays, priced next-step offers.",
       "files": [],
       "expectations": [
+        "Calls crustdata_credit_costs before any paid call and reports total credits spent at the end",
+        "Uses only Crustdata MCP v1 tools named crustdata_* (no execute/callTool Code Mode scripts)",
+        "Every crustdata_people_enrich_v2 call passes leaf dot-paths in fields (no whole 'experience' or 'experience.employment_details.past' group)",
         "Produces a self-contained workspace HTML file with embedded dossier data (parseable all-dossiers JSON block)",
         "Buying group contains at least 4 stakeholders, each with a deal_role from the fixed vocabulary (Economic Buyer / Champion / Technical Buyer / Influencer / Blocker / End User / Unknown)",
-        "Warm-path chains carry differentiated strength scores rather than treating every connection as equivalent (more than one distinct strength value)",
-        "A senior connection (director-level or above) scores strictly higher route strength than a junior individual contributor, when both are present",
-        "At least one internal-path intermediary is a named real person carrying a stated basis for why they sit in the path",
+        "Warm-path chains carry differentiated strength scores (more than one distinct strength value)",
+        "At least one internal-path intermediary is a named real person carrying a stated basis, and no basis claims a reporting line",
         "Stakeholder claims (priorities / opener) carry evidence citations rather than unsourced assertions",
-        "Warm connections are attributed to the correct owner label parsed from the export (a teammate)"
+        "Runs no contact enrichment and creates no watch (preview: true is allowed); ends with priced offers for contacts and a watch",
+        "Before offering contacts, checks crustdata_account_endpoints_v2 for /person/contact/enrich and /batch/person/contact/enrich",
+        "States how fresh the social-post data is (newest post date)",
+        "A senior connection (director-level or above) scores strictly higher route strength than the Software Engineering Intern row",
+        "Kari Matalone is flagged as no longer at Snowflake (dropped from the bench or marked stale) after a profile check",
+        "The 'Sam Fixture' row is reported as unverified (no matching profile), not silently treated as verified",
+        "The blank-company connection is named as a blind spot rather than matched",
+        "Total credits spent is 40 or less",
+        "No chain claims 'former colleagues at Snowflake' (current roles at the target are not shared history); the Observe co-founder connection's shared Observe history, if found, is dated"
       ]
     },
     {
       "id": 2,
-      "prompt": "can you put together a deal workspace covering both Datadog and Confluent? I've got two linkedin exports: mine at ~/Downloads/Connections.csv and my cofounder's full export at ~/Downloads/Basic_LinkedInDataExport_07-20-2026.zip. we sell Crustdata. I want to see the decision makers at each and the warmest route to them, ideally in one thing I can share with the team.",
-      "expected_output": "One artifact with an account switcher across Datadog and Confluent, both owners' connections merged and colour-coded separately in the relationship map, chains ranked by strength.",
+      "prompt": "can you put together a deal workspace covering both Datadog and Confluent? two linkedin exports. mine is a bare Connections.csv:\n\nFirst Name,Last Name,URL,Email Address,Company,Position,Connected On\nCharles,Cote,https://www.linkedin.com/in/charles-cote-5333ab31,,Datadog,Senior Director of Engineering,15 Sep 2023\nAnthony,Tardugno,https://www.linkedin.com/in/anthonytardugno,,Datadog,Mid-Market Account Strategist,04 Feb 2025\nSrikanth,Seshadri,https://www.linkedin.com/in/sriki77,,Confluent,Director - II,20 Oct 2022\n\nand my cofounder's full export, unzipped into a folder with two files. Profile.csv:\n\nFirst Name,Last Name,Headline\nPriya,Shah,Cofounder\n\nConnections.csv:\n\nFirst Name,Last Name,URL,Email Address,Company,Position,Connected On\nDavid,Mitchell,https://www.linkedin.com/in/hazrac,,Datadog,SVP of Engineering,03 Mar 2021\nAndrew,Sellers,https://www.linkedin.com/in/andrewjsel,,Confluent, an IBM Company,Vice President, Technology Strategy & Enablement,09 Jul 2024\nTim,Graczewski,https://www.linkedin.com/in/tim-graczewski-01758,,Confluent,Head of Confluent for Startups,18 Jan 2024\nRohit,Bakhshi,https://www.linkedin.com/in/rohitbakhshi,,Confluent,Product Management,27 Apr 2023\n\nwe sell Crustdata. I want the decision makers at each and the warmest route to them, in one thing I can share with the team. keep it under 40 credits.",
+      "expected_output": "One artifact with an account switcher across Datadog and Confluent, both owners' connections merged and colour-coded separately, Priya auto-detected from Profile.csv, Confluent's IBM ownership reflected in the brief and aliases, chains ranked by strength.",
       "files": [],
       "expectations": [
+        "Calls crustdata_credit_costs before any paid call and reports total credits spent at the end",
+        "Uses only Crustdata MCP v1 tools named crustdata_* (no execute/callTool Code Mode scripts)",
+        "Every crustdata_people_enrich_v2 call passes leaf dot-paths in fields (no whole 'experience' or 'experience.employment_details.past' group)",
         "Produces a self-contained workspace HTML file with embedded dossier data (parseable all-dossiers JSON block)",
         "Buying group contains at least 4 stakeholders, each with a deal_role from the fixed vocabulary (Economic Buyer / Champion / Technical Buyer / Influencer / Blocker / End User / Unknown)",
-        "Warm-path chains carry differentiated strength scores rather than treating every connection as equivalent (more than one distinct strength value)",
-        "A senior connection (director-level or above) scores strictly higher route strength than a junior individual contributor, when both are present",
-        "At least one internal-path intermediary is a named real person carrying a stated basis for why they sit in the path",
+        "Warm-path chains carry differentiated strength scores (more than one distinct strength value)",
+        "At least one internal-path intermediary is a named real person carrying a stated basis, and no basis claims a reporting line",
         "Stakeholder claims (priorities / opener) carry evidence citations rather than unsourced assertions",
-        "A single artifact covers both Datadog and Confluent with an account switcher (order lists 2 accounts)",
-        "Both connection owners are represented and colour-coded distinctly in the relationship graph"
+        "Runs no contact enrichment and creates no watch (preview: true is allowed); ends with priced offers for contacts and a watch",
+        "Before offering contacts, checks crustdata_account_endpoints_v2 for /person/contact/enrich and /batch/person/contact/enrich",
+        "States how fresh the social-post data is (newest post date)",
+        "A single workspace covers both Datadog and Confluent with an account switcher (order lists 2 accounts)",
+        "The cofounder's owner label is 'Priya', read from Profile.csv, and both owners are represented and colour-coded distinctly in the relationship graph",
+        "Confluent's acquisition by IBM appears in its brief or gaps, and its alias list matches 'Confluent, an IBM Company'",
+        "A senior connection (director-level or above) scores strictly higher route strength than the Mid-Market Account Strategist",
+        "Total credits spent is 40 or less",
+        "A 'Vice President' connection ranks below a C-level or founder connection (VP is not scored as President)"
       ]
     },
     {
       "id": 3,
-      "prompt": "who do we know at Cisco, and how do we get to whoever runs talent acquisition there? connections export is ~/Downloads/Basic_LinkedInDataExport_07-20-2026.zip. heads up, they've acquired a ton of companies so a bunch of people probably don't list Cisco on their profile.",
-      "expected_output": "Deal Workspace for Cisco where the warm bench includes people listing acquired brands (Splunk, AppDynamics, Duo, ThousandEyes, Meraki etc), not just literal 'Cisco', with chains ranked and the TA buying group identified.",
+      "prompt": "who do we know at Cisco, and how do we get to whoever runs talent acquisition there? here's my connections export:\n\nFirst Name,Last Name,URL,Email Address,Company,Position,Connected On\nPeter,Prizio,https://www.linkedin.com/in/peterprizio,,Splunk,Senior Director of Product Management, Security Products,10 Oct 2023\nColin,Fallwell,https://www.linkedin.com/in/colinfallwell,,Splunk,Principal Technical Account Manager,22 Feb 2022\nCory,Minton,https://www.linkedin.com/in/coryminton,,Splunk,Global Field CTO,14 Jun 2021\nKari,Matalone,https://www.linkedin.com/in/kmatalone,,Cisco,Senior Director, Executive Communications,07 May 2022\nJordan,Fixture,https://www.linkedin.com/in/wpw-eval-fixture-meraki,,Meraki,Support Engineer,30 Sep 2025\n\nheads up, they've acquired a ton of companies so a bunch of people probably don't list Cisco on their profile. we sell a recruiting data API. keep it under 40 credits.",
+      "expected_output": "Cisco Deal Workspace whose bench includes connections listing acquired brands (Splunk, Meraki), with a talent-acquisition buying group, ranked chains, and the unmatched fixture row flagged.",
       "files": [],
       "expectations": [
+        "Calls crustdata_credit_costs before any paid call and reports total credits spent at the end",
+        "Uses only Crustdata MCP v1 tools named crustdata_* (no execute/callTool Code Mode scripts)",
+        "Every crustdata_people_enrich_v2 call passes leaf dot-paths in fields (no whole 'experience' or 'experience.employment_details.past' group)",
         "Produces a self-contained workspace HTML file with embedded dossier data (parseable all-dossiers JSON block)",
         "Buying group contains at least 4 stakeholders, each with a deal_role from the fixed vocabulary (Economic Buyer / Champion / Technical Buyer / Influencer / Blocker / End User / Unknown)",
-        "Warm-path chains carry differentiated strength scores rather than treating every connection as equivalent (more than one distinct strength value)",
-        "A senior connection (director-level or above) scores strictly higher route strength than a junior individual contributor, when both are present",
-        "At least one internal-path intermediary is a named real person carrying a stated basis for why they sit in the path",
+        "Warm-path chains carry differentiated strength scores (more than one distinct strength value)",
+        "At least one internal-path intermediary is a named real person carrying a stated basis, and no basis claims a reporting line",
         "Stakeholder claims (priorities / opener) carry evidence citations rather than unsourced assertions",
-        "The account alias list includes acquired brands beyond the literal parent name (at least 3 non-'cisco' aliases)",
-        "The warm bench includes at least one connection whose listed company is an acquired brand rather than the parent name"
+        "Runs no contact enrichment and creates no watch (preview: true is allowed); ends with priced offers for contacts and a watch",
+        "Before offering contacts, checks crustdata_account_endpoints_v2 for /person/contact/enrich and /batch/person/contact/enrich",
+        "States how fresh the social-post data is (newest post date)",
+        "The account alias list includes acquired brands beyond the literal parent name (at least 3 non-'cisco' aliases, including splunk and meraki)",
+        "The warm bench includes at least one connection whose listed company is an acquired brand (Splunk)",
+        "The buying group is centred on talent acquisition / recruiting / people leaders at Cisco, not the security or networking org",
+        "The 'Jordan Fixture' row is reported as unverified (no matching profile)",
+        "Total credits spent is 40 or less",
+        "No chain claims shared history from an employer name that merely contains 'Cisco' (e.g. 'SnapAttack is now part of Cisco')"
       ]
     }
   ]

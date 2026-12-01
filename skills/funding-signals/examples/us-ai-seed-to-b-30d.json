@@ -1,0 +1,287 @@
+{
+ "brief": {
+  "categories": [
+   "Artificial Intelligence (AI)"
+  ],
+  "country": "USA",
+  "rounds": [
+   "seed",
+   "series_a",
+   "series_b"
+  ],
+  "days": 30,
+  "since": "2026-10-28",
+  "headcount": [
+   10,
+   500
+  ]
+ },
+ "total": 60,
+ "pool": 30,
+ "fetched": 30,
+ "kept": 26,
+ "dropped": [
+  {
+   "name": "Mirendil",
+   "reason": "Series A of $1000M is out of range"
+  },
+  {
+   "name": "42AI",
+   "reason": "Seed of $63M is out of range"
+  },
+  {
+   "name": "Fragment",
+   "reason": "$56M at 14 people"
+  },
+  {
+   "name": "Mosaic Intelligence Labs",
+   "reason": "Seed of $47M is out of range"
+  }
+ ],
+ "companies": [
+  {
+   "id": 1177506,
+   "name": "Model ML",
+   "domain": "modelml.com",
+   "city": "New York, New York",
+   "founded": 2023,
+   "headcount": 263,
+   "round": "Series B",
+   "amount_usd": 250000000,
+   "date": "2026-11-17",
+   "total_raised_usd": 337500000,
+   "lead": "General Atlantic, QED Investors",
+   "amount_check": "verified",
+   "web_check": "tech.eu, fintechfutures.com",
+   "buyers": [
+    {
+     "name": "Arnie Englander",
+     "title": "Co-Founder & CTO"
+    }
+   ]
+  },
+  {
+   "id": 7465458,
+   "name": "Traversal",
+   "domain": "traversal.com",
+   "city": "New York, New York",
+   "founded": 2023,
+   "headcount": 106,
+   "round": "Series B",
+   "amount_usd": 120000000,
+   "date": "2026-11-03",
+   "total_raised_usd": 173000000,
+   "lead": "Khosla Ventures, Kleiner Perkins, Redpoint",
+   "amount_check": "verified",
+   "web_check": "goodwinlaw.com, dealroom.co",
+   "buyers": [
+    {
+     "name": "Maxime P.",
+     "title": "Head of Engineering"
+    }
+   ]
+  },
+  {
+   "id": 2364942,
+   "name": "Rox",
+   "domain": "rox.com",
+   "city": "San Francisco, California",
+   "founded": 2024,
+   "headcount": 181,
+   "round": "Series B",
+   "amount_usd": 100000000,
+   "date": "2026-11-11",
+   "total_raised_usd": 150000000,
+   "lead": "General Catalyst, March Capital",
+   "amount_check": "verified",
+   "web_check": "unite.ai, thesaasnews.com",
+   "buyers": [
+    {
+     "name": "Shriram Sridharan",
+     "title": "Co-Founder & CTO"
+    }
+   ]
+  },
+  {
+   "id": 638101,
+   "name": "Linq",
+   "domain": "linqapp.com",
+   "city": "San Francisco, California",
+   "founded": 2019,
+   "headcount": 85,
+   "round": "Series B",
+   "amount_usd": 90000000,
+   "date": "2026-11-17",
+   "total_raised_usd": 115500000,
+   "lead": "Andreessen Horowitz",
+   "amount_check": "verified",
+   "web_check": "gunder.com, dealroom.co",
+   "buyers": [
+    {
+     "name": "Patrick Sullivan",
+     "title": "Co-Founder & CTO"
+    }
+   ]
+  },
+  {
+   "id": 9272194,
+   "name": "Daylight Security",
+   "domain": "daylight.ai",
+   "city": "New York, New York",
+   "founded": 2025,
+   "headcount": 80,
+   "round": "Series B",
+   "amount_usd": 80000000,
+   "date": "2026-11-10",
+   "total_raised_usd": 120000000,
+   "lead": "Goldman Sachs Alternatives",
+   "amount_check": "verified",
+   "web_check": "securityweek.com, msspalert.com",
+   "buyers": [
+    {
+     "name": "Eldad Rudich",
+     "title": "Co-Founder and CTO"
+    }
+   ]
+  },
+  {
+   "id": 636173,
+   "name": "Kalepa",
+   "domain": "kalepa.com",
+   "city": "New York, New York",
+   "founded": 2018,
+   "headcount": 69,
+   "round": "Series B",
+   "amount_usd": 75000000,
+   "date": "2026-11-05",
+   "total_raised_usd": 89000000,
+   "lead": "Updata Partners",
+   "amount_check": "verified",
+   "web_check": "fintechfutures.com, dealroom.co",
+   "buyers": [
+    {
+     "name": "Garrett S.",
+     "title": "Chief Technology Officer"
+    },
+    {
+     "name": "Piotr C.",
+     "title": "VP of Engineering"
+    }
+   ]
+  },
+  {
+   "id": 930057,
+   "name": "Tutor",
+   "domain": "tutorintelligence.com",
+   "city": "Watertown, Massachusetts",
+   "founded": 2021,
+   "headcount": 186,
+   "round": "Series B",
+   "amount_usd": 75000000,
+   "date": "2026-11-02",
+   "total_raised_usd": 153648870,
+   "lead": "Andreessen Horowitz",
+   "amount_check": "verified",
+   "web_check": "citybiz.co, theaiinsider.tech",
+   "buyers": [
+    {
+     "name": "Alon Kosowsky",
+     "title": "Co-Founder + CTO"
+    }
+   ]
+  },
+  {
+   "id": 810708,
+   "name": "LanceDB",
+   "domain": "lancedb.com",
+   "city": "San Francisco, California",
+   "founded": 2022,
+   "headcount": 66,
+   "round": "Series B",
+   "amount_usd": 57500000,
+   "date": "2026-11-17",
+   "total_raised_usd": 98500000,
+   "lead": "Bessemer Venture Partners, Innovation Endeavors",
+   "amount_check": "verified",
+   "web_check": "bvp.com, siliconangle.com",
+   "buyers": [
+    {
+     "name": "Lei Xu",
+     "title": "Co-Founder / CTO"
+    }
+   ]
+  },
+  {
+   "id": 1180915,
+   "name": "Casap",
+   "domain": "casaphq.com",
+   "city": "San Francisco, California",
+   "founded": 2023,
+   "headcount": 69,
+   "round": "Series B",
+   "amount_usd": 56000000,
+   "date": "2026-10-28",
+   "total_raised_usd": 89600000,
+   "buyers": []
+  },
+  {
+   "id": 3722410,
+   "name": "Charta Health",
+   "domain": "chartahealth.com",
+   "city": "San Francisco, California",
+   "founded": 2023,
+   "headcount": 107,
+   "round": "Series B",
+   "amount_usd": 55000000,
+   "date": "2026-11-10",
+   "total_raised_usd": 85100000,
+   "buyers": []
+  }
+ ],
+ "more_count": 16,
+ "cost": {
+  "count": 0.03,
+  "pull": 0.9,
+  "leads": 18,
+  "buyers": 0.27,
+  "total": 19.2
+ },
+ "notes": {
+  "checked_on": "2026-11-27",
+  "method": "Amount, round, date and lead investor(s) of every round shown were matched against the round history (company_enrich) and at least two press reports. Buyer names are not on the image.",
+  "sources": {
+   "modelml.com": [
+    "https://tech.eu/2026/11/17/model-ml-hits-15b-valuation-with-250m-raise-just-18-months-after-emerging-from-stealth/",
+    "https://www.fintechfutures.com/venture-capital-funding/model-ml-250m-series-b-funding-round-1-5bn-valuation"
+   ],
+   "traversal.com": [
+    "https://www.goodwinlaw.com/en/news-and-events/news/2026/11/announcements-technology-goodwin-advises-traversal-120-million-series-b",
+    "https://dealroom.co/news/169321-traversal-raises-120m-at-1b-valuation-to-automate-incident-response/"
+   ],
+   "rox.com": [
+    "https://unite.ai/rox-raises-100m-series-b-at-1-3b-valuation-to-advance-ai-research",
+    "https://valueaddvc.com/pulse/rox-100m-series-b-1-3b-valuation-salesforce-2026"
+   ],
+   "linqapp.com": [
+    "https://www.gunder.com/en/news-insights/client-news/linq-announces-dollar90-million-series-b",
+    "https://dealroom.co/news/174117-linq-raises-90m-to-put-ai-agents-inside-your-text-threads/"
+   ],
+   "daylight.ai": [
+    "https://securityweek.com/daylight-lands-80-million-for-ai-powered-security-operations",
+    "https://www.ynetnews.com/business/article/rk7be5gcze"
+   ],
+   "kalepa.com": [
+    "https://www.fintechfutures.com/venture-capital-funding/insurtech-kalepa-bags-75m-series-b-funding-at-470m-valuation",
+    "https://traded.co/vc/deal/kalepa-secures-75-million-in-series-b-funding-led-by-updata-partners/"
+   ],
+   "tutorintelligence.com": [
+    "https://www.citybiz.co/article/928273/tutor-intelligence-raises-75m-series-b-led-by-andreessen-horowitz/",
+    "https://theaiinsider.tech/2026/11/02/tutor-intelligence-raises-75m-in-series-b-funding-to-expand-robot-production-and-ai-training/"
+   ],
+   "lancedb.com": [
+    "https://www.bvp.com/news/lancedb-the-data-layer-for-multimodal-ai",
+    "https://siliconangle.com/?p=854396"
+   ]
+  }
+ }
+}

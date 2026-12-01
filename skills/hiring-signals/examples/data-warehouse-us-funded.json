@@ -1,0 +1,339 @@
+{
+ "brief": {
+  "roles": [
+   "data engineer",
+   "analytics engineer"
+  ],
+  "days": 30,
+  "since": "2026-10-28",
+  "country": "USA",
+  "rounds": [
+   "series_a",
+   "series_b",
+   "series_c",
+   "series_d",
+   "series_e"
+  ],
+  "industries": [
+   "Software Development",
+   "Technology, Information and Internet",
+   "Financial Services"
+  ],
+  "headcount": [
+   100,
+   2000
+  ]
+ },
+ "posts": 75,
+ "companies_seen": 36,
+ "kept": 33,
+ "dropped": {
+  "staffing_or_job_board": [
+   "Ladders",
+   "BioSpace"
+  ],
+  "contract_heavy": [],
+  "no_profile": 0,
+  "posted_for_another_company": [
+   "Eightfold AI"
+  ]
+ },
+ "accounts": [
+  {
+   "id": 812017,
+   "name": "EvenUp",
+   "domain": "evenuplaw.com",
+   "headcount": 850,
+   "hq": "San Francisco, USA",
+   "stage": "Series E",
+   "raised_usd": 370500000,
+   "posts": 2,
+   "roles": 2,
+   "role_titles": [
+    "Analytics Engineer, Finance",
+    "Senior Analytics Engineer"
+   ],
+   "newest": {
+    "title": "Senior Analytics Engineer",
+    "date": "2026-11-13",
+    "where": "Hybrid - Toronto"
+   },
+   "manager": {
+    "name": "Ronglian Y.",
+    "title": "Head of Analytics"
+   },
+   "role_shown": "Analytics Engineer, Finance"
+  },
+  {
+   "id": 633309,
+   "name": "ACV Auctions",
+   "domain": "acvauctions.com",
+   "headcount": 1945,
+   "hq": "Buffalo, USA",
+   "stage": "Series E",
+   "raised_usd": 351000000,
+   "posts": 4,
+   "roles": 1,
+   "role_titles": [
+    "Analytics Engineer III, Transportation"
+   ],
+   "newest": {
+    "title": "Analytics Engineer III, Transportation",
+    "date": "2026-11-24",
+    "where": "Remote"
+   },
+   "manager": {
+    "name": "Darren P.",
+    "title": "Director of Analytics"
+   },
+   "role_shown": "Analytics Engineer III"
+  },
+  {
+   "id": 631358,
+   "name": "Mux",
+   "domain": "mux.com",
+   "headcount": 165,
+   "hq": "San Francisco, USA",
+   "stage": "Series D",
+   "raised_usd": 173920000,
+   "posts": 4,
+   "roles": 1,
+   "role_titles": [
+    "Senior Data Engineer"
+   ],
+   "newest": {
+    "title": "Senior Data Engineer",
+    "date": "2026-11-03",
+    "where": "San Francisco, California, United States"
+   },
+   "manager": {
+    "name": "Derek K.",
+    "title": "Director of Data & Analytics Engineering"
+   },
+   "role_shown": "Senior Data Engineer"
+  },
+  {
+   "id": 780224,
+   "name": "DoiT",
+   "domain": "doit.com",
+   "headcount": 777,
+   "hq": "Santa Clara, USA",
+   "stage": "Series A",
+   "raised_usd": 100000000,
+   "posts": 3,
+   "roles": 1,
+   "role_titles": [
+    "Analytics Engineer"
+   ],
+   "newest": {
+    "title": "Analytics Engineer",
+    "date": "2026-11-10",
+    "where": "Desde casa"
+   },
+   "manager": {
+    "name": "Adam N.",
+    "title": "AWS Data Practice Lead"
+   },
+   "role_shown": "Analytics Engineer"
+  },
+  {
+   "id": 631620,
+   "name": "Hugging Face",
+   "domain": "huggingface.co",
+   "headcount": 1171,
+   "hq": "USA",
+   "stage": "Series D",
+   "raised_usd": 395200000,
+   "posts": 2,
+   "roles": 1,
+   "role_titles": [
+    "Senior Software/Data Engineer, Bot Detection - US Remote"
+   ],
+   "newest": {
+    "title": "Senior Software/Data Engineer, Bot Detection - EMEA Remote",
+    "date": "2026-11-20",
+    "where": "France"
+   },
+   "manager": {
+    "name": "Joel N.",
+    "title": "Data Lead"
+   }
+  },
+  {
+   "id": 673398,
+   "name": "Sonar",
+   "domain": "sonarsource.com",
+   "headcount": 1043,
+   "hq": "Austin, USA",
+   "stage": "Series B",
+   "raised_usd": 457000000,
+   "posts": 2,
+   "roles": 1,
+   "role_titles": [
+    "Staff Data Engineer"
+   ],
+   "newest": {
+    "title": "Staff Data Engineer",
+    "date": "2026-11-18",
+    "where": "Austin, TX"
+   },
+   "manager": {
+    "name": "Artem I.",
+    "title": "Corporate VP of Data & AI"
+   },
+   "role_shown": "Staff Data Engineer"
+  },
+  {
+   "id": 698045,
+   "name": "Triumph",
+   "domain": "triumpharcade.com",
+   "headcount": 123,
+   "hq": "San Francisco, USA",
+   "stage": "Series A",
+   "raised_usd": 14100000,
+   "posts": 2,
+   "roles": 1,
+   "role_titles": [
+    "Data Engineer"
+   ],
+   "newest": {
+    "title": "Data Engineer",
+    "date": "2026-11-14",
+    "where": "San Francisco, California, United States"
+   },
+   "manager": {
+    "name": "Michael B.",
+    "title": "Head of Data Science"
+   }
+  },
+  {
+   "id": 632414,
+   "name": "Gatik",
+   "domain": "gatik.ai",
+   "headcount": 207,
+   "hq": "Santa Clara, USA",
+   "stage": "Series D",
+   "raised_usd": 511857843,
+   "posts": 2,
+   "roles": 1,
+   "role_titles": [
+    "Senior Data Engineer"
+   ],
+   "newest": {
+    "title": "Senior Data Engineer",
+    "date": "2026-11-13",
+    "where": "Santa Clara, CA"
+   },
+   "manager": {
+    "name": "Elliott W.",
+    "title": "Director, Business Analytics"
+   }
+  },
+  {
+   "id": 633613,
+   "name": "Constructor",
+   "domain": "constructor.com",
+   "headcount": 1427,
+   "hq": "San Francisco, USA",
+   "stage": "Series B",
+   "raised_usd": 86100000,
+   "posts": 2,
+   "roles": 1,
+   "role_titles": [
+    "Data Engineer: Merchant Intelligence Agent"
+   ],
+   "newest": {
+    "title": "Data Engineer: Merchant Intelligence Agent",
+    "date": "2026-11-13",
+    "where": "United States"
+   },
+   "manager": {
+    "name": "Mikhail K.",
+    "title": "Data Platform Engineering Manager"
+   }
+  },
+  {
+   "id": 654178,
+   "name": "Ashby",
+   "domain": "ashbyhq.com",
+   "headcount": 580,
+   "hq": "San Francisco, USA",
+   "stage": "Series D",
+   "raised_usd": 120010755,
+   "posts": 2,
+   "roles": 1,
+   "role_titles": [
+    "Senior Analytics Engineer"
+   ],
+   "newest": {
+    "title": "Senior Analytics Engineer",
+    "date": "2026-11-12",
+    "where": "Paris (75)"
+   },
+   "manager": null
+  },
+  {
+   "id": 634160,
+   "name": "Scribe",
+   "domain": "scribehow.com",
+   "headcount": 415,
+   "hq": "San Francisco, USA",
+   "stage": "Series C",
+   "raised_usd": 130000000,
+   "posts": 2,
+   "roles": 1,
+   "role_titles": [
+    "Staff Analytics Engineer, GTM"
+   ],
+   "newest": {
+    "title": "Staff Analytics Engineer, GTM",
+    "date": "2026-11-03",
+    "where": "San Francisco, California, United States"
+   },
+   "manager": {
+    "name": "Melanie H.",
+    "title": "Head of Data"
+   }
+  }
+ ],
+ "spent": 1.44,
+ "maxCredits": 3,
+ "stopped": null,
+ "say": null,
+ "complete": true,
+ "spent_pull": 1.44,
+ "spent_managers": 0.69,
+ "cost": {
+  "count": 0,
+  "pull": 1.44,
+  "managers": 0.69,
+  "total": 2.13
+ },
+ "managers_found": 11,
+ "notes": {
+  "checked_on": "2026-11-27",
+  "method": "Each account on the image was checked for a live posting of the role on the web. Eightfold AI was removed: its posts are jobs it hosts for customers (the newest one is on micron.wd1.myworkdayjobs.com). Hugging Face's bot-detection role could not be confirmed on the web, so it is left off the image.",
+  "sources": {
+   "ACV Auctions": [
+    "https://builtin.com/job/analytics-engineer-iii/2693270",
+    "https://us242.dayforcehcm.com/CandidatePortal/en-US/acv/Posting/View/17552"
+   ],
+   "Mux": [
+    "https://www.builtinchicago.org/job/senior-data-engineer/12051968",
+    "https://www.talentify.io/senior-data-engineer-san-francisco-california-us-mux"
+   ],
+   "DoiT": [
+    "https://job-boards.greenhouse.io/doitintl/jobs/7676980003",
+    "https://wellfound.com/jobs/4897986-analytics-engineer"
+   ],
+   "EvenUp": [
+    "https://remote100k.com/remote-job/evenup-analytics-engineer-finance",
+    "https://jobs.ashbyhq.com/evenup"
+   ],
+   "Sonar": [
+    "https://jobs.generalcatalyst.com/companies/sonarsource/jobs/91356083-staff-data-engineer",
+    "https://www.jobup.ch/en/jobs/detail/588aaacf-77bd-41ea-8034-f168fb162d76/"
+   ]
+  }
+ }
+}

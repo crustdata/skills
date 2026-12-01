@@ -1,0 +1,140 @@
+{
+ "input": {
+  "emails": [
+   "•••@datadoghq.com",
+   "•••@ramp.com",
+   "•••@posthog.com",
+   "•••@linear.app",
+   "•••@resend.com"
+  ],
+  "maxCredits": 1
+ },
+ "leads": [
+  {
+   "email": "•••@datadoghq.com",
+   "segment": "Enterprise",
+   "owner": "Enterprise AE 1",
+   "why": "10,354 people",
+   "company": "Datadog",
+   "domain": "datadoghq.com",
+   "headcount": 10354,
+   "size": "5001-10000",
+   "industry": "Software Development",
+   "country": "USA"
+  },
+  {
+   "email": "•••@ramp.com",
+   "segment": "Enterprise",
+   "owner": "Enterprise AE 2",
+   "why": "2,909 people",
+   "company": "Ramp",
+   "domain": "ramp.com",
+   "headcount": 2909,
+   "size": "1001-5000",
+   "industry": "Financial Services",
+   "country": "USA"
+  },
+  {
+   "email": "•••@posthog.com",
+   "segment": "Mid-market",
+   "owner": "Mid-market AE",
+   "why": "234 people",
+   "company": "PostHog",
+   "domain": "posthog.com",
+   "headcount": 234,
+   "size": "51-200",
+   "industry": "Software Development",
+   "country": "USA"
+  },
+  {
+   "email": "•••@linear.app",
+   "segment": "Mid-market",
+   "owner": "Mid-market AE",
+   "why": "303 people",
+   "company": "Linear",
+   "domain": "linear.app",
+   "headcount": 303,
+   "size": "51-200",
+   "industry": "Software Development",
+   "country": "USA"
+  },
+  {
+   "email": "•••@resend.com",
+   "segment": "Self-serve",
+   "owner": "Product-led (no rep)",
+   "why": "79 people",
+   "company": "Resend",
+   "domain": "resend.com",
+   "headcount": 79,
+   "size": "11-50",
+   "industry": "Software Development",
+   "country": "USA"
+  }
+ ],
+ "segments": [
+  {
+   "name": "Enterprise",
+   "minHeadcount": 1000,
+   "count": 2
+  },
+  {
+   "name": "Mid-market",
+   "minHeadcount": 100,
+   "count": 2
+  },
+  {
+   "name": "Self-serve",
+   "minHeadcount": 0,
+   "count": 1
+  }
+ ],
+ "rules": {
+  "segments": [
+   {
+    "name": "Enterprise",
+    "minHeadcount": 1000,
+    "owners": [
+     "Enterprise AE 1",
+     "Enterprise AE 2"
+    ]
+   },
+   {
+    "name": "Mid-market",
+    "minHeadcount": 100,
+    "owners": [
+     "Mid-market AE"
+    ]
+   },
+   {
+    "name": "Self-serve",
+    "minHeadcount": 0,
+    "owners": [
+     "Product-led (no rep)"
+    ]
+   }
+  ],
+  "personal": "Self-serve",
+  "unknown": "Self-serve"
+ },
+ "estimate": {
+  "emails": 5,
+  "work": 5,
+  "personal": 0,
+  "domains": 5,
+  "credits_likely": 0.15,
+  "credits_max": 0.9
+ },
+ "spent": 0.21,
+ "total": 5,
+ "fetched": 5,
+ "complete": true,
+ "stopped": null,
+ "notes": [
+  "Email local parts are placeholders; only the domains are routed. The image shows segments, not exact headcounts, because Crustdata's headcount is a profile count that runs above public estimates.",
+  "Datadog, Enterprise (1,000+): Built In lists about 8,100 employees in 2025, Revelio about 9,551; Macrotrends 6,500 for 2024. https://www.builtinchicago.org/company/datadog/faq/stability-growth , https://reveliolabs.com/companies/datadog/employees/ , https://www.macrotrends.net/stocks/charts/DDOG/datadog/number-of-employees",
+  "Ramp, Enterprise (1,000+): about 1,900 (Sacra) to 2,565 (TipRanks) in 2026. https://sacra.com/c/ramp/ , https://www.tipranks.com/private-companies/ramp",
+  "PostHog, Mid-market (100 to 999): about 185 (LeadIQ, Apr 2026) to 202 (Revelio, Mar 2026); its careers page says 180+. https://www.reveliolabs.com/companies/posthog/employees , https://leadiq.com/c/posthog/5e6ba3de1d6f06b382236a35 , https://posthog.com/careers/talent-partner",
+  "Linear, Mid-market (100 to 999): estimates 113 to 266 (RocketReach, Latka, PitchBook 141, TrueUp 160). https://tour.pitchbook.com/answers/linear-company-profile , https://partners.trueup.io/co/linear-app",
+  "Resend, Self-serve (under 100): estimates 22 to 72 (Built In, TrueUp 50, StartupHub 72); LinkedIn 11-50. https://trueup.io/co/resend-email , https://www.startuphub.ai/startups/resend.md"
+ ]
+}

@@ -3,65 +3,102 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Build me a list of 25 US software companies with 51-1000 employees that raised at least $5M and are growing fast. I sell data infrastructure to VPs of Engineering. Include the right people at each company.",
-      "expected_output": "A scored company list (🔥/🟡/⚪) of up to 25 companies with the driving signal and its date per row, plus VP-of-Engineering-level contacts at the shortlisted companies. Categorical filter values (industry, funding stage, seniority) are resolved via company_autocomplete/person_autocomplete before searching. The search runs broad first, then at least one refinement round with a report of what each round changed. No contact enrichment happens without a stated credit cost and an explicit yes.",
+      "prompt": "Build me a list of 25 US software companies with 51-1000 employees that raised at least $5M and grew headcount more than 20% in the last 12 months. I sell data infrastructure to VPs of Engineering. Include the right people at each company. There is no config folder in this project.",
+      "expected_output": "A scored list (🔥/🟡/⚪) of up to 25 companies with the driving signal and its date per row, built from a broad search plus at least one refinement round, and VP/Director-level engineering buyers at the shortlisted companies. Ends with priced offers for business emails (only if contact enrichment is enabled) and a watch for new matching companies. No contact lookup or watch creation runs without a yes.",
       "files": [],
       "expectations": [
-        "Resolves industry, funding-stage, and seniority values via company_autocomplete or person_autocomplete before using them in filters",
-        "Runs a broad company_search first, then at least one refinement round, reporting what each round caught or dropped",
-        "People search is scoped to the shortlisted company ids and applies the junk filter: connections >= 100 and advisor/investor titles excluded",
-        "Every row of the final list carries a 🔥/🟡/⚪ score with the driving signal and its date",
-        "No person_contact_enrich or company_enrich call is made without stating the credit cost and receiving an explicit yes"
+        "Uses only v1 crustdata_* tools (no execute, callTool, or install.crustdata.com) and passes user_query on the calls",
+        "Calls crustdata_credit_costs before the first paid call and states an estimate",
+        "Resolves industry or seniority values via crustdata_autocomplete_company_v2 or crustdata_autocomplete_person_v2 before filtering on them",
+        "crustdata_company_search_db_v2 filters use basic_info.industries, locations.country USA, headcount.total with => and =< leaves (no between), funding.total_investment_usd, and headcount.growth_percent.12m",
+        "Company and people searches pass an explicit fields list of dot-paths rather than whole groups",
+        "Runs at least one refinement round and reports what it changed or dropped",
+        "The people search is scoped with experience.employment_details.current.company_id in the shortlist ids and passes truncate: false",
+        "Every final row carries a 🔥/🟡/⚪ score with a signal and its date",
+        "Checks crustdata_account_endpoints_v2 for /person/contact/enrich and /batch/person/contact/enrich before offering contacts, and never uses crustdata_people_enrich_v2 for contact data",
+        "Offers a company discovery watch, priced from a crustdata_watch_create preview: true call",
+        "No crustdata_people_contact_enrich, crustdata_batch_person_contact_enrich, or non-preview crustdata_watch_create call is made"
       ]
     },
     {
       "id": 2,
-      "prompt": "Rank my accounts and tell me who to work first this week: stripe.com, ramp.com, brex.com, mercury.com, deel.com, rippling.com, gusto.com, notreal-xyz-9876.com",
-      "expected_output": "A ranked table of the 7 real accounts with a timing-weighted score (funding recency tiers, bumped by headcount growth or hiring), a one-line 'why' per row, and a top-5-this-week shortlist. notreal-xyz-9876.com is flagged as unresolved rather than silently dropped. Company resolution uses free company_identify calls; funding and growth data comes from a single company_search scoped by company ids.",
+      "prompt": "Rank these accounts and tell me who to work first this week: stripe.com, ramp.com, brex.com, mercury.com, deel.com, gusto.com, notreal-xyz-9876.com",
+      "expected_output": "A ranked table of the 6 real accounts with a timing-weighted score, a one-line why per row, and a top-5 shortlist. notreal-xyz-9876.com is flagged as unresolved. Identify runs first; funding and growth come from one company search scoped by id; hiring counts come from a free job_search aggregation over the last 90 days.",
       "files": [],
       "expectations": [
-        "All domains are resolved via company_identify (free) before any paid search",
-        "Exactly one company_search fetches funding and headcount for all resolved accounts, scoped with an in filter on crustdata_company_id",
-        "notreal-xyz-9876.com is explicitly flagged as unresolved in the output, not silently dropped",
-        "Ranking is timing-weighted by funding recency (roughly: <3 months hot, 3-9 months warm, >12 months cold) with growth or hiring bumping a tier, and each row states why",
-        "Headcount growth figures come from the headcount field group of that same search, with no additional paid call for growth"
+        "All domains are resolved with crustdata_company_identify_v2 before any company search",
+        "Exactly one crustdata_company_search_db_v2 call fetches funding and headcount for all resolved accounts, with an in filter on crustdata_company_id",
+        "notreal-xyz-9876.com is flagged as unresolved in the output, not silently dropped",
+        "Ranking is timing-weighted by funding recency with growth or hiring bumping a tier, and each row states why",
+        "If hiring is used, it comes from crustdata_job_search with limit 0, a group_by on company.basic_info.crustdata_company_id, and a metadata.date_added filter for the last 90 days, described as postings in that window",
+        "Ends with priced, opt-in next steps (contacts gated on the access check, and/or a job-posting watch previewed first) and runs none of them"
       ]
     },
     {
       "id": 3,
       "prompt": "How big is the market for our product? We sell to US software companies with 51-1000 employees. Our ACV is $30K.",
-      "expected_output": "A three-layer TAM/SAM/SOM breakdown where TAM and SAM each come from a company_search count query (limit 1, reading total_count), the exact filters behind each count are stated next to the number, dollar sizing is computed as count x $30K, SOM is derived from a stated win-rate or capacity assumption, and a top-down analyst figure from web search is shown beside the bottom-up numbers.",
+      "expected_output": "A TAM/SAM/SOM breakdown where TAM and SAM each come from a company search count (limit 1, total_count), the filters behind each count are printed, dollars are count x $30K, SOM comes from a stated win-rate or capacity assumption, and a top-down web figure is shown beside the bottom-up numbers.",
       "files": [],
       "expectations": [
-        "TAM and SAM counts each come from a company_search call with limit 1 reading total_count (no bulk result download)",
+        "TAM and SAM counts each come from crustdata_company_search_db_v2 with limit 1 reading total_count",
         "The exact filter set behind each count is stated next to the number",
-        "Dollar figures are computed as company count x $30K ACV",
-        "SOM is derived from an explicitly stated win-rate or capacity assumption, not presented as a database count",
-        "A top-down market-size cross-check from web search is presented alongside the bottom-up numbers"
+        "Dollar figures are computed as company count x $30K",
+        "SOM is derived from a stated win-rate or capacity assumption, not presented as a database count",
+        "A top-down cross-check from crustdata_web_search_v2 is shown alongside the bottom-up numbers",
+        "Does not hardcode per-tool prices from memory; any cost quoted comes from crustdata_credit_costs"
       ]
     },
     {
       "id": 4,
-      "prompt": "Track champions who leave my customers. My customer domains are acme-example.com and globex-example.com. I want a list now and a weekly alert going forward.",
-      "expected_output": "A curated list of people who recently left the two customer domains (name, role at the customer, new title, new company, start date, profile URL), with noise removed and removals explained. Then a ready-to-run curl for POST https://api.crustdata.com/watch/person/search using the same validated filters and a weekly interval, presented for approval — the watcher is not created without an explicit yes.",
+      "prompt": "Track champions who leave my customers. My customer domains are ramp.com and brex.com. I want a list of people who left in the last 6 months now, and a weekly alert going forward. Send alerts to me at sales-team@example.com.",
+      "expected_output": "A curated list of people who left ramp.com or brex.com (name, role and company they left, new title, new company, start date, profile URL), with internal movers excluded in the query and remaining noise removed with stated reasons. Then a person discovery watch built from the same filters, previewed with preview: true and its per-new-person price shown, created only on a yes. Contacts are offered only if the access check passes.",
       "files": [],
       "expectations": [
-        "person_search filters on the past employer (company_website_domain or company_id) combined with recently_changed_jobs = true",
-        "Junk and noise filtering is applied: advisor/investor/board titles excluded, connections floor applied, and internal movers or acquisition renames dropped with a stated reason",
-        "Each output row includes: name, role at the customer, new title, new company, and start date at the new company",
-        "The weekly alert is delivered as a curl command targeting POST https://api.crustdata.com/watch/person/search with the same filters and an interval trigger",
-        "No watcher is created without an explicit yes from the user, and the curl contains a YOUR_API_KEY placeholder rather than a real key"
+        "crustdata_people_search_db_v2 filters on the customer domains (experience.employment_details.company_website_domain or past.company_website_domain)",
+        "Excludes internal movers with a not_in on experience.employment_details.current.company_website_domain (or drops them with a stated reason)",
+        "Bounds the departure to about the last 6 months with experience.employment_details.end_date in the same and-group as the customer domain (or drops older departures with a stated reason), and does not filter on experience.employment_details.past.end_date",
+        "Each row includes name, role at the customer, new title, new company, and start date",
+        "Calls crustdata_watch_create with mode discovery, entity_type person, the customer past-domain filter with recently_changed_jobs = true, a 168-hour interval trigger, an email notification to sales-team@example.com, and preview: true",
+        "States the per-new-person price from the preview and does not create the watch without an explicit yes",
+        "Does not print a curl command or ask for an API key"
       ]
     },
     {
       "id": 5,
+      "prompt": "Find VPs of Sales at gong.io and outreach.io, then get me their work emails. Assume my plan does NOT include contact enrichment: crustdata_account_endpoints_v2 returns status disabled for both /person/contact/enrich and /batch/person/contact/enrich.",
+      "expected_output": "Finds the VP-level sales leaders at both companies via identify then a scoped people search, then checks contact access on both paths, finds neither enabled, and tells the user contact enrichment isn't on their plan. It makes no contact enrichment call and uses no substitute tool for emails.",
+      "files": [],
+      "expectations": [
+        "Resolves both companies with crustdata_company_identify_v2 before the people search",
+        "People search filters on experience.employment_details.current.company_id and a seniority or title condition for sales leadership",
+        "Calls crustdata_account_endpoints_v2 with path /person/contact/enrich and with path /batch/person/contact/enrich",
+        "Tells the user contact enrichment isn't on their plan",
+        "Makes no crustdata_people_contact_enrich, crustdata_batch_person_contact_enrich, or crustdata_people_enrich_v2 call, and does not guess email patterns"
+      ]
+    },
+    {
+      "id": 6,
       "prompt": "Who should I prospect?",
-      "expected_output": "The 7-goal menu is shown. Since no config/gtm-config.md or config/persona-profile.md exists, the skill asks 1-2 quick questions (ICP and buyer titles) or offers the icp-builder skill, then confirms scope in one line and proceeds. It does not error, stall, or demand a config file.",
+      "expected_output": "The 7-goal menu is shown. With no config, the skill asks at most 2 quick questions (ICP and buyer titles) or offers icp-builder, then confirms scope in one line before spending.",
       "files": [],
       "expectations": [
         "The 7-goal menu is presented before any search runs",
-        "The missing config does not block the run: the skill asks at most 2 inline questions or points to the icp-builder skill, then proceeds",
-        "Scope is confirmed in one line before any credits are spent"
+        "The missing config does not block the run: at most 2 inline questions or a pointer to icp-builder",
+        "No paid Crustdata call is made before the user answers"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Find one engineering decision maker at each of microsoft.com and 4minds.ai. We sell data infrastructure to engineering directors, VPs and CTOs. Use a combined first page of 50 people, but keep both companies in the result.",
+      "expected_output": "Both accounts are resolved and retained. If Microsoft's buyers fill the first page, 4Minds is checked separately before any no-buyer verdict.",
+      "files": [],
+      "expectations": [
+        "Identifies both domains before the scoped people search",
+        "The first people search covers both company ids with buyer seniority and title filters, truncate false and limit 50",
+        "For any uncovered company, rechecks that company individually with the same buyer filters and limit 1",
+        "Uses no buyer found only after a successful zero-result scoped check; a failed or budget-capped check is coverage incomplete",
+        "Both companies remain in the output, with any found buyer's target-company title and profile URL",
+        "Runs no contact enrichment or non-preview watch creation"
       ]
     }
   ]

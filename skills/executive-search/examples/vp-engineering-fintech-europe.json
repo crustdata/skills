@@ -1,0 +1,355 @@
+{
+ "brief": {
+  "titles": [
+   "VP Engineering",
+   "VP of Engineering",
+   "Vice President of Engineering",
+   "Head of Engineering"
+  ],
+  "industries": [
+   "Financial Services",
+   "Banking"
+  ],
+  "where": "Europe",
+  "from": 30,
+  "to": 150,
+  "stage": "series_b",
+  "text": "VP Engineering for a Series B fintech in Europe, has scaled a team from 30 to 150",
+  "title": "Engineering leaders who already scaled a fintech",
+  "short": "VP Engineering · Series B fintech · Europe · 30 to 150 people"
+ },
+ "total": 1367,
+ "pool": 150,
+ "fetched": 150,
+ "companies_checked": 20,
+ "slate_size": 23,
+ "cost": {
+  "count": 0.03,
+  "pull": 48.61,
+  "stage_check": 12,
+  "total": 60.64
+ },
+ "slate": [
+  {
+   "name": "Roman S.",
+   "location": "Ukraine",
+   "now": {
+    "title": "Head Of Engineering",
+    "company": "RemotePass",
+    "since": "2022-04"
+   },
+   "evidence": {
+    "title": "Head Of Engineering",
+    "company": "RemotePass",
+    "start": "2022-04",
+    "end": null,
+    "current": true,
+    "years": 4.66,
+    "headcount_join": 30,
+    "headcount_join_date": "2022-04-04",
+    "headcount_leave": 134,
+    "headcount_leave_date": "2026-11-02",
+    "covered": true,
+    "growth_multiple": 4.47,
+    "stage_join": "Pre-seed",
+    "stage_leave": "Series B",
+    "stage_verified": {
+     "join": true,
+     "leave": true
+    },
+    "parts": {
+     "growth": 35,
+     "fit": 20,
+     "stage": 15,
+     "tenure": 15,
+     "coverage": 10
+    }
+   },
+   "score": 95,
+   "on_image": true,
+   "sources": [
+    {
+     "url": "(public LinkedIn profile, checked on the web)",
+     "says": "LinkedIn: Head Of Engineering, RemotePass, since Apr 2022"
+    }
+   ],
+   "funding_check": "Series A Mar 2024 (.5M), Series B May 2026 (.4M led by EBRD); press search 'RemotePass Series B'"
+  },
+  {
+   "name": "Vianney D.",
+   "location": "Brussels, Belgium",
+   "now": {
+    "title": "VP of Engineering",
+    "company": "Djamo",
+    "since": "2024-01"
+   },
+   "evidence": {
+    "title": "VP of Engineering",
+    "company": "Djamo",
+    "start": "2022-04",
+    "end": null,
+    "current": true,
+    "years": 4.66,
+    "headcount_join": 77,
+    "headcount_join_date": "2022-04-04",
+    "headcount_leave": 327,
+    "headcount_leave_date": "2026-11-02",
+    "covered": true,
+    "growth_multiple": 4.25,
+    "stage_join": "Seed",
+    "stage_leave": "Series B",
+    "stage_verified": {
+     "join": true,
+     "leave": true
+    },
+    "parts": {
+     "growth": 32,
+     "fit": 20,
+     "stage": 15,
+     "tenure": 15,
+     "coverage": 10
+    }
+   },
+   "score": 92,
+   "on_image": true,
+   "sources": [
+    {
+     "url": "https://github.com/DeGuitard",
+     "says": "GitHub bio: VP Engineering at Djamo"
+    },
+    {
+     "url": "(public LinkedIn profile, checked on the web)",
+     "says": "LinkedIn: VP of Engineering at Djamo, 'scaled the department'"
+    }
+   ],
+   "funding_check": "Series B Apr 2025 (M led by Janngo Capital)"
+  },
+  {
+   "name": "Ignacio S.",
+   "location": "Barcelona, Spain",
+   "now": null,
+   "evidence": {
+    "title": "Head of Engineering",
+    "company": "Pomelo",
+    "start": "2021-04",
+    "end": "2023-12",
+    "current": false,
+    "years": 2.67,
+    "headcount_join": 15,
+    "headcount_join_date": "2021-04-05",
+    "headcount_leave": 324,
+    "headcount_leave_date": "2023-11-27",
+    "covered": true,
+    "growth_multiple": 21.6,
+    "stage_join": "",
+    "stage_leave": "Series A",
+    "stage_verified": {
+     "join": false,
+     "leave": true
+    },
+    "parts": {
+     "growth": 40,
+     "fit": 20,
+     "stage": 0,
+     "tenure": 10,
+     "coverage": 10
+    }
+   },
+   "score": 80,
+   "on_image": true,
+   "sources": [
+    {
+     "url": "https://x.com/pomelo_latam/status/1420132715345612805",
+     "says": "Pomelo, Jul 2021: Ignacio Siel Brunet, Head of Engineering"
+    },
+    {
+     "url": "https://techcrunch.com/2024/03/28/a-team-of-startup-veterans-is-building-a-suite-of-mobile-apps-for-businesses-that-work-like-consumer-apps/",
+     "says": "TechCrunch, Mar 2024: previously VP of Engineering at Pomelo"
+    }
+   ],
+   "funding_check": "Series A 2021, extended Aug 2022 (pomelo.la blog)"
+  },
+  {
+   "name": "Nicolas K.",
+   "location": "Paris, France",
+   "now": {
+    "title": "Co-Founder",
+    "company": "Tggl",
+    "since": "2022-06"
+   },
+   "evidence": {
+    "title": "Head of Engineering",
+    "company": "Stoïk",
+    "start": "2022-08",
+    "end": "2026-09",
+    "current": false,
+    "years": 4.08,
+    "headcount_join": 52,
+    "headcount_join_date": "2023-02-27",
+    "headcount_leave": 191,
+    "headcount_leave_date": "2026-08-31",
+    "covered": false,
+    "growth_multiple": 3.67,
+    "stage_join": "Series A",
+    "stage_leave": "Series C",
+    "stage_verified": {
+     "join": true,
+     "leave": true
+    },
+    "parts": {
+     "growth": 27,
+     "fit": 20,
+     "stage": 15,
+     "tenure": 15,
+     "coverage": 0
+    }
+   },
+   "score": 77,
+   "on_image": false
+  },
+  {
+   "name": "Jaume G.",
+   "location": "Barcelona, Spain",
+   "now": null,
+   "evidence": {
+    "title": "VP of Engineering",
+    "company": "fundcraft",
+    "start": "2022-03",
+    "end": "2025-08",
+    "current": false,
+    "years": 3.42,
+    "headcount_join": 45,
+    "headcount_join_date": "2022-03-07",
+    "headcount_leave": 134,
+    "headcount_leave_date": "2025-07-28",
+    "covered": true,
+    "growth_multiple": 2.98,
+    "stage_join": "",
+    "stage_leave": "Series A",
+    "stage_verified": {
+     "join": false,
+     "leave": true
+    },
+    "parts": {
+     "growth": 20,
+     "fit": 20,
+     "stage": 0,
+     "tenure": 15,
+     "coverage": 10
+    }
+   },
+   "score": 65,
+   "on_image": false
+  },
+  {
+   "name": "Astrid D.",
+   "location": "Stockholm, Sweden",
+   "now": {
+    "title": "VP of Engineering",
+    "company": "Froda",
+    "since": "2023-11"
+   },
+   "evidence": {
+    "title": "VP of Engineering",
+    "company": "Froda",
+    "start": "2023-11",
+    "end": null,
+    "current": true,
+    "years": 3.07,
+    "headcount_join": 89,
+    "headcount_join_date": "2023-11-06",
+    "headcount_leave": 135,
+    "headcount_leave_date": "2026-11-02",
+    "covered": true,
+    "growth_multiple": 1.52,
+    "stage_join": "Series A",
+    "stage_leave": "Series B",
+    "stage_verified": {
+     "join": false,
+     "leave": true
+    },
+    "parts": {
+     "growth": 5,
+     "fit": 20,
+     "stage": 15,
+     "tenure": 15,
+     "coverage": 10
+    }
+   },
+   "score": 65,
+   "on_image": true,
+   "sources": [
+    {
+     "url": "https://www.froda.se",
+     "says": "Froda team page: Astrid de Laval, VP of Engineering, Tech & Data"
+    }
+   ],
+   "funding_check": "Series B Apr 2025 (EUR 20M)"
+  },
+  {
+   "name": "Bruno O.",
+   "location": "Lisbon, Portugal",
+   "now": {
+    "title": "VP of Engineering",
+    "company": "Coverflex",
+    "since": "2023-02"
+   },
+   "evidence": {
+    "title": "VP of Engineering",
+    "company": "Coverflex",
+    "start": "2023-02",
+    "end": null,
+    "current": true,
+    "years": 3.82,
+    "headcount_join": 106,
+    "headcount_leave": 364,
+    "covered": true,
+    "growth_multiple": 3.43,
+    "stage_join": "Series A",
+    "stage_leave": "Series A",
+    "parts": {
+     "growth": 24,
+     "fit": 15,
+     "stage": 0,
+     "tenure": 15,
+     "coverage": 10
+    }
+   },
+   "score": 64,
+   "on_image": false
+  },
+  {
+   "name": "Neil M.",
+   "location": "Kidderminster, United Kingdom",
+   "now": null,
+   "evidence": {
+    "title": "VP of Engineering",
+    "company": "Habito",
+    "start": "2023-10",
+    "end": "2026-10",
+    "current": false,
+    "years": 3,
+    "headcount_join": 79,
+    "headcount_leave": 155,
+    "covered": true,
+    "growth_multiple": 1.96,
+    "stage_join": "Series C",
+    "stage_leave": "Series C",
+    "parts": {
+     "growth": 10,
+     "fit": 20,
+     "stage": 8,
+     "tenure": 15,
+     "coverage": 10
+    }
+   },
+   "score": 63,
+   "on_image": false
+  }
+ ],
+ "notes": [
+  "Live run on 2026-11-27. The image shows the top four with a verified current or past role. Surnames cut to an initial; photos and logos removed from this file.",
+  "Not on the image: Nicolas K. (Stoik), because headcount history starts six months after his join date; Jaume G. (fundcraft), because his role could not be confirmed on the web.",
+  "Headcount at join and at leave (or today) comes from Crustdata's weekly company headcount series (company_enrich headcount.timeseries); it is the company's size, not the size of the person's team."
+ ]
+}

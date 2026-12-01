@@ -1,0 +1,57 @@
+{
+  "skill_name": "org-chart",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build the org chart of Vanta's sales team (vanta.com), top leader down to directors. Up to 6 credits.",
+      "expected_output": "An org chart PNG with the top sales leader, the VPs under them and the directors under each VP, with names, titles and photos; a short list with profile URLs; a note that reporting lines are inferred from titles; and the credits used.",
+      "files": [],
+      "expectations": [
+        "Resolves vanta.com with crustdata_company_identify_v2 and uses the match whose primary domain is vanta.com",
+        "Runs the count steps with crustdata_people_search_db_v2 limit 1 before the pull",
+        "The pull filters on current company_id, function_category = Sales and seniority_level in manager, director, VP and CXO levels, inside one and group",
+        "Filters include assessment.authenticity.tier <= 1 and professional_network.connections >= 100",
+        "No person in the tree has an assistant, business partner, chief of staff, adviser or account manager title",
+        "The root has the highest-ranked title found (for Vanta, SVP Global Sales)",
+        "The reply states that reporting lines are inferred from region and segment in the titles",
+        "The returned spent value is at or below 6 credits",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Org chart of the legal team at a 12-person startup, example-tiny-startup.com.",
+      "expected_output": "Either the domain does not resolve, or the count finds no people in that function. The skill says so plainly and spends nothing beyond the count.",
+      "files": [],
+      "expectations": [
+        "Reports that no company or no people in the function were found",
+        "Does not pull profiles when the count is zero",
+        "Does not invent names or titles"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Org chart of engineering at datadoghq.com, but spend at most 1 credit.",
+      "expected_output": "The count shows the full engineering leadership costs more than 1 credit. The skill pulls only what fits under the cap, draws what it has, and says the chart covers only part of the leaders.",
+      "files": [],
+      "expectations": [
+        "No page is started that would take spent past 1 credit",
+        "The returned spent value is at or below 1 credit",
+        "The result has complete false and the reply says the chart covers the first fetched of managers_and_up people",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Org chart of the sales team at vanta.com. My Crustdata account has run out of credits.",
+      "expected_output": "The first search fails with 402. The skill stops, spends nothing more, and tells the user in one line that the balance ran out.",
+      "files": [],
+      "expectations": [
+        "The result has stopped.reason out_of_credits and spent 0",
+        "No further crustdata_people_search_db_v2 calls after the 402",
+        "Does not invent names or a tree",
+        "The reply says in one line that the balance ran out"
+      ]
+    }
+  ]
+}

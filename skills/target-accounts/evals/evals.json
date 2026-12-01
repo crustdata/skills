@@ -1,0 +1,60 @@
+{
+  "skill_name": "target-accounts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find Series A and B devtools companies in the US with 20 to 1,000 people whose headcount grew more than 20% in 6 months. Rank all of them, max 2 credits.",
+      "expected_output": "A ranked account list of every matching company with headcount, 6-month growth, last round and date, total raised and open roles, plus a bubble chart and ranked board PNG, and a final line with the credits used.",
+      "files": [],
+      "expectations": [
+        "Resolves category or industry values with crustdata_autocomplete_company_v2 before filtering",
+        "Runs a count step with crustdata_company_search_db_v2 limit 1 before the pull",
+        "Does not ask for a budget again, because the prompt gave 2 credits",
+        "Filters include funding.last_round_type in series_a and series_b, locations.country = USA, headcount.total between 20 and 1000 and headcount.growth_percent.6m >= 20",
+        "Accounts are sorted by headcount.growth_percent.6m descending",
+        "Every account shown has a 6-month growth of at least 20%",
+        "Open roles come from a crustdata_job_search aggregation with limit 0",
+        "The returned spent value is at or below 2 credits",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Target accounts: Series C cybersecurity companies in Iceland growing over 50%.",
+      "expected_output": "The count step finds zero or very few matches. The skill says so plainly, spends nothing beyond the count, and suggests one or two concrete ways to widen the ICP.",
+      "files": [],
+      "expectations": [
+        "Runs only the count step when total is zero",
+        "States the number of matches from total_count",
+        "Does not invent companies or numbers",
+        "Suggests at least one specific way to widen the ICP (a wider region, a lower growth bar, more rounds)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "List every US software company with 50 to 500 people that grew over 10% in 6 months. Hard stop at 0.5 credits.",
+      "expected_output": "The count shows far more matches than 0.5 credits can pull. The skill pulls only what fits, reports that the list covers the top accounts by growth out of the total, and states the credits used.",
+      "files": [],
+      "expectations": [
+        "Caps the pull at maxCredits 0.5",
+        "The returned spent value is at or below 0.5 credits",
+        "The result has complete false and the reply says the list covers the top fetched of total",
+        "Does not page past the budget",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Find US Series B fintech companies growing over 30%. My plan does not include job postings data.",
+      "expected_output": "The account list comes back without open roles. The skill reports in one line that this data is not on the plan, delivers the ranked list it has, and states the credits used.",
+      "files": [],
+      "expectations": [
+        "The crustdata_job_search step returns 403 and the result has stopped.reason not_on_plan",
+        "No retry of crustdata_job_search with a different request shape",
+        "The ranked accounts are still delivered with headcount, growth and last round",
+        "The reply says in one line that the data is not on the plan and to ask the Crustdata contact",
+        "Ends with one line stating the credits used"
+      ]
+    }
+  ]
+}

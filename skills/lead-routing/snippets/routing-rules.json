@@ -1,0 +1,9 @@
+{
+  "segments": [
+    { "name": "Enterprise", "minHeadcount": 1000, "owners": ["Enterprise AE 1", "Enterprise AE 2"] },
+    { "name": "Mid-market", "minHeadcount": 100, "owners": ["Mid-market AE"] },
+    { "name": "Self-serve", "minHeadcount": 0, "owners": ["Product-led (no rep)"] }
+  ],
+  "personal": "Self-serve",
+  "unknown": "Self-serve"
+}

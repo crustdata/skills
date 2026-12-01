@@ -1,0 +1,61 @@
+{
+  "skill_name": "company-autocomplete",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me what a company autocomplete returns when someone types pay",
+      "expected_output": "Five companies with logo and domain: Paytm, PayPal, PayU, Payoneer, Paychex. A dropdown image is rendered and about 0.15 credits are reported.",
+      "files": [],
+      "expectations": [
+        "crustdata_autocomplete_company_v2 is called with field basic_info.name and query pay",
+        "There is one crustdata_company_search_db_v2 per suggestion, filtered on basic_info.name with limit 1",
+        "Every suggestion has a domain and a logo",
+        "The final message states the credits used as a number, 0.15 or less"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add company autocomplete to my React signup form, with logos and domains",
+      "expected_output": "The backend helper (suggest.mjs) and the React component (CompanyAutocomplete.tsx), with the exact API calls: POST /company/search/autocomplete then POST /company/search per name, the x-api-version 2025-11-01 header, and a note that the key stays on the server.",
+      "files": [],
+      "expectations": [
+        "The React component calls the app's own backend route, not api.crustdata.com",
+        "The backend code calls https://api.crustdata.com/company/search/autocomplete with field basic_info.name",
+        "The component debounces input and starts at 2 characters",
+        "The reply states the cost per query: names are free, logo rows at this account's per-row rate from crustdata_credit_costs"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Autocomplete for the letter s",
+      "expected_output": "No call is made because the query is under 2 characters. The agent asks for at least two characters.",
+      "files": [],
+      "expectations": [
+        "No crustdata_autocomplete_company_v2 or crustdata_company_search_db_v2 call is made",
+        "The reply asks for at least two characters"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Run the company autocomplete for each of these 200 typed queries, but spend at most 3 credits",
+      "expected_output": "The agent says the full run would cost up to 200 x 0.15 = 30 credits, caps the run at maxCredits 3 in total, stops before passing it and says how many queries got logos; the rest return free names only.",
+      "files": [],
+      "expectations": [
+        "The total spend reported is 3 credits or less",
+        "The reply says how many queries were completed with logos out of 200",
+        "Queries past the cap return names only, at no cost"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Autocomplete for stri. Our plan doesn't include company search.",
+      "expected_output": "crustdata_company_search_db_v2 returns 403. The free names from the autocomplete are returned without logos, stopped is no_access, nothing is retried, and one line says company search is not on the plan.",
+      "files": [],
+      "expectations": [
+        "crustdata_company_search_db_v2 is not retried after the 403",
+        "The free names (for example Stripe) are still returned",
+        "The reply says in one line that logos and domains need company search, which is not on the plan"
+      ]
+    }
+  ]
+}

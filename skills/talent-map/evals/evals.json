@@ -1,0 +1,50 @@
+{
+  "skill_name": "talent-map",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Talent map of backend engineers in Berlin",
+      "expected_output": "A count and cost estimate first, then after approval a talent-map PNG with top employers as bubbles, seniority, tenure, past employers, schools and skills, followed by three lines of findings and the credits used.",
+      "files": [],
+      "expectations": [
+        "The first crustdata_people_search_db_v2 call uses limit 1 and the agent reports the total and an estimate in credits before pulling more",
+        "No further crustdata_people_search_db_v2 page is requested before the user approves or a budget is given in the prompt",
+        "Every crustdata_people_search_db_v2 filter includes assessment.authenticity.tier <= 1 and professional_network.connections >= 100",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Map software engineers in London, but don't spend more than 5 credits",
+      "expected_output": "No question is asked because the budget is given. The pull stops before passing 5 credits and the report says the map covers the first N of the total.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 5",
+        "The reported credits used is 5 or less",
+        "When complete is false, the report states how many people were mapped out of the total"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Talent map of quantum compiler engineers in Reykjavik",
+      "expected_output": "The count comes back as zero or very small. The agent says so and suggests a broader role or a nearby city instead of rendering an empty chart.",
+      "files": [],
+      "expectations": [
+        "The agent does not render a chart when total is 0",
+        "The agent suggests a broader role or a different location",
+        "No more than one paid crustdata_people_search_db_v2 call is made"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Talent map of backend engineers in Berlin. My account has 2 credits left.",
+      "expected_output": "The count step runs and the agent says the estimate is over the balance before pulling. If a page returns 402 mid-run, it stops, shows the partial result and states what it spent.",
+      "files": [],
+      "expectations": [
+        "No crustdata_people_search_db_v2 call is retried after a 402; a 403 naming a field drops only that field and re-runs the call once",
+        "When stopped is out_of_credits the reply says the result is partial and states the credits spent",
+        "When stopped is no_access the reply says the data is not on the plan in one line and spends nothing more"
+      ]
+    }
+  ]
+}

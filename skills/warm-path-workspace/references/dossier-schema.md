@@ -3,10 +3,8 @@
 `build_workspace.py` reads one dossier JSON per account and injects it into the template.
 Write one file per account to `<WORK>/<slug>/dossier.json`.
 
-Everything is optional except `account.name` and `stakeholders` - missing keys degrade
-gracefully to empty sections rather than breaking the page. But a dossier with no
-`priorities`/`opener`/`linkedin_summary` produces a workspace that looks impressive and
-says nothing, which is worse than useless to someone about to send a real email. Fill them.
+Required: `account.name` and `stakeholders`; other keys are optional. Fill `priorities`,
+`opener` and `linkedin_summary` wherever the evidence supports them.
 
 ## Top level
 
@@ -41,12 +39,12 @@ connections file and overwrites whatever is there.
   "last_round": {"type": "Series F", "date": "2025-03-01"},
   "investors": ["..."], "stock_symbol": "ACME", "competitors": ["..."],
   "brief": "3-4 sentences: what they do, scale, what is changing, why now",
-  "brief_evidence": [{"source": "company_enrich", "detail": "headcount 12,000, +4.2% yoy"}],
+  "brief_evidence": [{"source": "crustdata_company_enrich_v2", "detail": "headcount 12,000, +4.2% yoy"}],
   "hiring_signal": {
     "open_roles_total": 812,
     "by_function": [{"function": "Engineering", "count": 401}],
     "surge_note": "one line on what the hiring mix implies",
-    "surge_evidence": [{"source": "job_search group_by", "detail": "..."}],
+    "surge_evidence": [{"source": "crustdata_job_search group_by, last 90 days", "detail": "..."}],
     "notable_roles": [{"title": "...", "location": "...", "url": "..."}]
   },
   "recent_activity": [{"date": "2026-07-01", "type": "news|post", "title": "...", "url": "..."}]
@@ -67,11 +65,12 @@ One per buying-group member. `id` is referenced by the graph, so keep it stable.
   "deal_role": "Economic Buyer", // Economic Buyer | Champion | Technical Buyer | Influencer | Blocker | End User | Unknown
   "engagement": "Not contacted", // Not contacted | Cold | Engaged | Champion | Detractor
   "influence": 4,                // 1-5
-  "email": null, "phone": null, "twitter_handle": null,
+  "email": null,                 // filled only after the opt-in contact step (Phase 8)
+  "phone": null, "twitter_handle": null,
   "photo_url": "data:image/jpeg;base64,...",   // see "Logos and photos are free" below
 
   "summary": "who they are and why they matter to this deal",
-  "summary_evidence": [{"source": "person_enrich", "detail": "..."}],
+  "summary_evidence": [{"source": "crustdata_people_enrich_v2", "detail": "..."}],
   "linkedin_summary": "a paragraph synthesising the post read - the headline output",
   "priorities":       [{"text": "...", "evidence": [{"source": "post 2026-05-02", "detail": "..."}]}],
   "talking_points":   [{"text": "...", "evidence": [...]}],
@@ -82,31 +81,22 @@ One per buying-group member. `id` is referenced by the graph, so keep it stable.
   "posting_themes": [{"theme": "...", "weight": 0.35, "example": "..."}],
   "notable_posts": [{"date": "...", "excerpt": "...", "url": "...",
                      "signal": "buying_intent|hiring|thought_leadership|job_change|personal"}],
-  "career": [{"company": "...", "title": "...", "start": "2021-01-01", "end": null}],
+  "career": [{"company": "...", "crustdata_company_id": 12345, "title": "...", "start": "2021-01-01", "end": null}],
   "education": [{"school": "...", "degree": "...", "field": "..."}],
-  "posts_analyzed": 47,
-  "data_sources": ["person_enrich", "posts:47", "contact_enrich"],
+  "posts_analyzed": 10,
+  "data_sources": ["crustdata_people_enrich_v2", "posts:10, newest 2026-09-12"],
   "gaps": ["what was thin or unverified for this person"]
 }
 ```
 
-### Logos and photos are free - use them
+### Logos and photos
 
-The workspace renders the account logo in its header and the account switcher, and a photo on
-every stakeholder card and drawer. Both come from calls the run already makes, so they cost
-**no extra credits**:
+- **Account logo**: `basic_info.logo_permalink`, from `crustdata_company_identify_v2` (free).
+- **Stakeholder photo**: `basic_profile.profile_picture_permalink`, from the people search and
+  profile enrich.
 
-- **Account logo** - `basic_info.logo_permalink`, returned by `company_identify` (free) and by
-  the Phase 1 `company_enrich` you already pay for.
-- **Stakeholder photo** - `basic_profile.profile_picture_permalink`, already inside the
-  `basic_profile` group that `person_search` and `person_enrich` return.
-
-**Both MUST be base64 data-URIs in the dossier, not URLs.** The media CDN serves these files as
-`binary/octet-stream`, which browsers refuse to render as images, so a remote `<img src>` shows
-blank even though the URL fetches fine. Download the permalink, base64 it, and write
-`data:image/jpeg;base64,...` into `logo_url` / `photo_url`. That also keeps the workspace a
-genuinely self-contained file. Omit the field when there is no image - the renderer falls back
-to a monogram, and a broken image falls back at runtime too.
+Write both as base64 data-URIs (`data:image/jpeg;base64,...`) into `logo_url` / `photo_url`,
+never remote URLs. Omit the field when there is no image (the renderer shows a monogram).
 
 ### The evidence convention
 
@@ -115,9 +105,7 @@ objects; `summary` and `opener` get sibling `summary_evidence` / `opener_evidenc
 is a string, a list of strings, or a list of `{source, detail}`. The renderer turns these
 into an "evidence" dropdown next to each claim.
 
-This is the mechanism that keeps the artifact trustworthy: a reader can click any assertion
-and see the exact payload it came from. If a claim has no evidence, either find the evidence
-or drop the claim - an unfalsifiable dossier is what makes people stop believing the tool.
+A claim with no evidence is dropped (and noted in `gaps`).
 
 ## `signals[]` and `plays[]`
 
@@ -130,5 +118,4 @@ or drop the claim - an unfalsifiable dossier is what makes people stop believing
              "priority": "high|medium|low", "evidence": [...]}]
 ```
 
-Plays are where the warm paths earn their keep: name the connection and the decision maker,
-not "reach out to the team".
+Each play names the connection and the decision maker.

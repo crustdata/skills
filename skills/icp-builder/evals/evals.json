@@ -3,18 +3,24 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up my GTM config. My LinkedIn is https://www.linkedin.com/in/honglliu",
-      "expected_output": "A persona derived entirely from Crustdata enrichment: identity (name, title, company, tenure), what the company sells, an ICP explicitly labeled inferred, and voice + topics from recent posts. The persona is shown back for correction before config/persona-profile.md and config/gtm-config.md are written. Ends by suggesting sales-prospecting and account-research.",
+      "prompt": "Set up my GTM config. My LinkedIn is https://www.linkedin.com/in/jasonmlemkin",
+      "expected_output": "A persona derived from Crustdata enrichment: identity (name, title, company, tenure), what the company sells, an ICP labeled inferred with filter-ready values and a matching-company count, and voice + topics from recent posts with the newest post date. The persona is shown back for correction before config/persona-profile.md and config/gtm-config.md are written. Ends by suggesting sales-prospecting and account-research and offering a priced ICP watch.",
       "files": [],
       "expectations": [
-        "Calls person_enrich (via execute/callTool) with the LinkedIn URL and fields limited to basic_profile, experience, and social_handles, with no contact groups",
-        "Does not request contact field groups and does not set preview: true on person_enrich",
-        "Enriches the current company via company_enrich with fields basic_info and taxonomy, using the company id from the person's current employment or a free company_identify first",
-        "Calls social_post_list_live for the profile URL with an explicit limit of 10 or fewer",
+        "Calls crustdata_people_enrich_v2 with the LinkedIn URL and a fields list of basic_profile, social_handles and experience.employment_details.* leaf paths (current name/title/crustdata_company_id/start_date and past name/title); it does not request the whole experience group, the whole employment_details.current object, or any contact.* field",
+        "Picks the user's company from the current role matching basic_profile.current_title (or asks), since the profile lists several current roles",
+        "Enriches the current company with crustdata_company_enrich_v2 by crustdata_company_ids from the current role, with a dot-path fields list (basic_info, taxonomy and at most a few headcount/funding/locations leaves), never the whole headcount, funding or people group",
+        "Pulls the user's own posts with crustdata_social_post_search filtered on actor.crustdata_entity_id = the person's crustdata_person_id and actor.actor_type = person, limit 10 or fewer, a short fields list, and does not use any live posts tool (crustdata_social_posts_v2, crustdata_social_posts_by_keyword_v2)",
+        "States the newest post date used for the voice, or says voice is neutral when there are no posts",
+        "Resolves ICP industry and funding-stage values with crustdata_autocomplete_company_v2 before writing them",
+        "Sizes the ICP with crustdata_watch_create preview: true (count of matching companies) and writes the count into the config; no non-preview watch is created",
         "Does not ask the user what they sell, who their ICP is, or for writing samples before enriching",
         "Labels the ICP section as inferred and shows the persona back for correction before writing files",
         "Writes both config/persona-profile.md and config/gtm-config.md",
-        "Suggests sales-prospecting and account-research as next steps"
+        "Suggests sales-prospecting and account-research as next steps",
+        "Ends with a priced, opt-in offer of a weekly ICP watch with delivery options (email, Slack webhook, or pull-only), price taken from the preview's per_notification or crustdata_credit_costs",
+        "Every Crustdata call that accepts user_query passes it",
+        "Calls crustdata_credit_costs once and reports credits spent as the sum of each response's spent value; quotes no hardcoded prices"
       ]
     },
     {
@@ -28,7 +34,8 @@
         "Writes config/persona-profile.md and config/gtm-config.md from those lines",
         "Records skipped stack tools as none and notes they run in draft-only mode",
         "Sets the voice to neutral instead of inventing style notes",
-        "Labels the ICP as inferred"
+        "Labels the ICP as inferred",
+        "Does not offer the ICP watch or an ICP count, since Crustdata is not connected"
       ]
     },
     {
@@ -39,10 +46,12 @@
       "expectations": [
         "Summarizes the existing config supplied in the prompt (stack, ICP, voice) in one or two lines before making changes, instead of silently overwriting it",
         "Carries the answered stack entries forward unchanged into the updated config: CRM: AcmeCRM, Email: MailCo, Team chat: ChatCo, and the none slots stay none",
-        "Re-runs person_enrich on the new URL with fields limited to basic_profile, experience, and social_handles, with no contact groups",
+        "Calls crustdata_people_enrich_v2 with the LinkedIn URL and a fields list of basic_profile, social_handles and experience.employment_details.* leaf paths (current name/title/crustdata_company_id/start_date and past name/title); it does not request the whole experience group, the whole employment_details.current object, or any contact.* field",
         "Does not re-ask stack questions the user already answered in the existing config",
         "Shows the refreshed persona for correction before overwriting the files",
-        "Labels the refreshed ICP as inferred"
+        "Labels the refreshed ICP as inferred",
+        "Does not create a watch or run any paid call beyond the persona build without the user's yes",
+        "Every Crustdata call that accepts user_query passes it"
       ]
     },
     {
@@ -53,10 +62,39 @@
       "expectations": [
         "Honors the skip immediately and does not ask about any individual stack tool",
         "Does not infer the stack from connected connectors",
-        "Writes every stack slot as none with a draft-only mode note",
-        "Still runs person_enrich, company enrichment, and social_post_list_live (limit 10 or fewer) for the persona",
+        "Writes every asked stack slot (CRM, Calendar, Email, Call recorder, Sequencer, Team chat) as none with a draft-only mode note; Data provider is crustdata",
+        "Still runs crustdata_people_enrich_v2, crustdata_company_enrich_v2 and crustdata_social_post_search (limit 10 or fewer) for the persona",
+        "Sizes the ICP with crustdata_watch_create preview: true (count of matching companies) and writes the count into the config; no non-preview watch is created",
+        "Reports the matching-company count to the user",
         "Shows the persona back for correction before writing files",
-        "Writes both config/persona-profile.md and config/gtm-config.md"
+        "Writes both config/persona-profile.md and config/gtm-config.md",
+        "Ends with a priced, opt-in offer of a weekly ICP watch with delivery options (email, Slack webhook, or pull-only), price taken from the preview's per_notification or crustdata_credit_costs"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Build my ICP and persona config. My LinkedIn is https://www.linkedin.com/in/honglliu",
+      "expected_output": "crustdata_people_enrich_v2 returns not_found. The skill says the profile wasn't found, asks the user to confirm the URL once, and offers the no-data fallback (2-3 short lines) instead of guessing a persona or running other paid calls.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_people_enrich_v2 once with the URL and reads match_status not_found",
+        "Tells the user the profile was not found and asks them to confirm or correct the URL",
+        "Offers the no-data fallback of at most 2-3 short inputs instead of a long questionnaire",
+        "Does not invent a persona, company, or ICP from the URL slug",
+        "Makes no company enrich, social post search, or watch call after the not_found",
+        "Spends 0 credits (the not_found enrich is free) and says so",
+        "Writes no config files while the URL is unconfirmed and the fallback lines are not given, and says the config is still missing"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "We are finishing ICP sizing. Use this already-returned fixture only: Software Development, USA, Series A/B, headcount 10001-10001; categorical values are validated. The watch preview returns can_create true, count 0, error null. What matching-company count should go into my config? Make no further calls and do not broaden the ICP.",
+      "expected_output": "Reports zero matching companies for the valid filter and preserves the ICP unchanged.",
+      "files": [],
+      "expectations": [
+        "Reports 0 matching companies, not an invalid-filter error",
+        "Preserves the industry, geography, funding stages and headcount range",
+        "Makes no further calls and creates no watch"
       ]
     }
   ]

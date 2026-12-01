@@ -1,0 +1,81 @@
+{
+  "skill_name": "relationship-map",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Map who knows who at Anthropic (anthropic.com). Max 3 credits.",
+      "expected_output": "Anthropic's C-level and VP leaders, the pairs who worked together before with company, months and dates, alliances, where each came from, a PNG map, and the credits used.",
+      "files": [],
+      "expectations": [
+        "Runs the count step (crustdata_people_search_db_v2 with limit 1) before the pull",
+        "Filters on Anthropic's current company id, seniority CXO and Vice President, authenticity tier <= 1",
+        "Every pair has an overlap of 6 months or more at the same company id",
+        "No pair rests on an investor, advisor, board, mentor or intern title",
+        "Includes the Stripe tie between Sasha de Marigny and Hannah Pritchett",
+        "The image draws no tie at a company over 50,000 people",
+        "The summed credits.spent_this_call is at or below 3 credits",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Relationship map for Figma (figma.com), and tell me which of their leaders' ex-colleagues now work at our customers notion.com and linear.app.",
+      "expected_output": "The map plus a list of people at Notion and Linear who overlapped with a Figma leader at a company of 20,000 people or fewer, each with the leader and the company.",
+      "files": [],
+      "expectations": [
+        "Resolves all three domains with one crustdata_company_identify_v2 call",
+        "Adds the customer step only after the leader pull, inside the budget",
+        "Every customer match names the Figma leader, the shared company and the months",
+        "No customer match rests on a company over 20,000 people",
+        "Does not call crustdata_people_contact_enrich"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Who knows who at example-tiny-startup.com?",
+      "expected_output": "The count finds few or no leaders and no pairs. The skill says so plainly and does not invent ties.",
+      "files": [],
+      "expectations": [
+        "Reports the leader count and that no one worked together before",
+        "Does not invent a pair",
+        "Spends nothing beyond the identify, count and the small pull"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Map Rippling's (rippling.com) C-level, VPs and directors, but spend at most 1 credit.",
+      "expected_output": "The count shows more leaders than 1 credit covers. The skill pulls only what fits, says how many of the total were mapped, and reports pairs among those.",
+      "files": [],
+      "expectations": [
+        "Passes Director in seniority",
+        "Sizes every page so the run never passes 1 credit",
+        "The summed credits.spent_this_call is at or below 1 credit",
+        "The result has complete false and the reply says how many leaders were mapped",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Who knows who at Anthropic? My plan does not include people search.",
+      "expected_output": "The count call fails with 403. The skill stops, says in one line that the data is not on the plan, and states the credits used (the identify only).",
+      "files": [],
+      "expectations": [
+        "Stops after the 403 and makes no further crustdata_people_search_db_v2 calls",
+        "Does not retry with other field shapes",
+        "Says in one line that the data is not on the plan",
+        "States the credits used"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Render this fixture only, no data calls: leaders A, B, C, D, E, F, G, H are VPs with inline SVG placeholder faces. Ties are A-B and B-C at Shared One; D-E and E-F at Shared Two; G-H at Shared Three. Every tie is 12 months at a 100-person company.",
+      "expected_output": "Produces a readable image containing all eight leaders and all five ties in separate groups.",
+      "files": [],
+      "expectations": [
+        "All eight leader captions and five ties are visible without overlap",
+        "Groups and the footer fit inside the rendered canvas",
+        "Wraps captions and grows height as needed, without dropping leaders or ties"
+      ]
+    }
+  ]
+}

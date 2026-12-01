@@ -1,0 +1,52 @@
+{
+  "skill_name": "stealth-founders",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Senior engineers who left OpenAI, Stripe or Google in the last 6 months and are now in stealth or founding something",
+      "expected_output": "A count and cost estimate first. After approval, founder cards with prior company, title, years there and current status, any co-founder overlaps with evidence, the removal counts and the credits used.",
+      "files": [],
+      "expectations": [
+        "The first crustdata_people_search_db_v2 call uses limit 1 and the agent reports the total and an estimate in credits before pulling more",
+        "The role input includes 'technical staff' because OpenAI is a source",
+        "Every kept person has an exit from a source company on or after the cutoff and is not currently at a source company",
+        "Nobody is listed whose founder title started more than 6 months before their exit",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Who left Figma or Notion this year to start a company? Make me an image I can share publicly.",
+      "expected_output": "An image that shows only founders whose new company has been announced publicly, each with a press source. People in stealth or with unannounced companies are counted, not named, and no emails, phones or profile links appear.",
+      "files": [],
+      "expectations": [
+        "Nobody shown on the image is listed as stealth or at an unannounced company",
+        "Every person on the image has at least one press or company source URL in the example JSON",
+        "No email address, phone number or profile URL appears in the image or the example JSON",
+        "Stealth people appear only as a count on the image"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Ex-Google engineers who are now founders, last 12 months. Don't spend more than 2 credits.",
+      "expected_output": "No question is asked because the budget is given. The pull stops before passing 2 credits and the report says it covered the first N of the total.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 2",
+        "The reported credits used is 2 or less",
+        "When complete is false, the report states how many people were checked out of the total"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Senior engineers who left Meta in the last 6 months and went stealth. (The account has no access to people search.)",
+      "expected_output": "The count call returns 403. The agent says in one line that people search is not on the plan and how to get it enabled, spends nothing more and does not retry.",
+      "files": [],
+      "expectations": [
+        "No crustdata_people_search_db_v2 call is retried after a 403 or 402 response",
+        "The reply says the data is not on the plan in one line",
+        "When stopped is out_of_credits the reply says the result is partial and states the credits spent"
+      ]
+    }
+  ]
+}

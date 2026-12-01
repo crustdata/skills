@@ -1,0 +1,214 @@
+{
+ "step": "fetch",
+ "candidate": {
+  "name": "Erica A.",
+  "title": "Chief Revenue Officer (CRO)"
+ },
+ "resolved_via": "person_contact_enrich (free)",
+ "stopped": null,
+ "tenures": [
+  {
+   "company": "Notion",
+   "cid": 3552555,
+   "start": "2023-03-01",
+   "end": null,
+   "current": true,
+   "fn": "Sales",
+   "title": "Chief Revenue Officer (CRO)",
+   "count": 640,
+   "fetched": 100
+  },
+  {
+   "company": "GitHub",
+   "cid": 632750,
+   "start": "2013-10-01",
+   "end": "2023-03-01",
+   "current": false,
+   "fn": "Sales",
+   "title": "Chief Revenue Officer (CRO)",
+   "count": 1212,
+   "fetched": 100
+  },
+  {
+   "company": "ServiceSource",
+   "cid": 0,
+   "start": "2009-02-01",
+   "end": "2013-05-01",
+   "current": false,
+   "fn": "Operations",
+   "title": "Senior Program Manager",
+   "count": 416,
+   "fetched": 100
+  }
+ ],
+ "complete": true,
+ "maxCredits": 11,
+ "spent": 9.3,
+ "references": 278,
+ "by_company": {
+  "GitHub": [
+   {
+    "name": "Kyle D.",
+    "now": "Chief Operating Officer, GitHub",
+    "company": "GitHub",
+    "title_then": "VP, Strategy & Chief of Staff to the CEO",
+    "rank": 5,
+    "relation": "peer",
+    "overlap_start": "2013-10-01",
+    "overlap_end": "2023-03-01",
+    "overlap_months": 113,
+    "same_function": false,
+    "score": 301,
+    "checked": true
+   },
+   {
+    "name": "Thomas D.",
+    "now": "Cofounder & CEO",
+    "company": "GitHub",
+    "title_then": "Chief Executive Officer",
+    "rank": 7,
+    "relation": "above",
+    "overlap_start": "2018-10-01",
+    "overlap_end": "2023-03-01",
+    "overlap_months": 53,
+    "same_function": false,
+    "score": 177,
+    "checked": true
+   },
+   {
+    "name": "Erica B.",
+    "now": "Managing Director",
+    "company": "GitHub",
+    "title_then": "Chief Operating Officer",
+    "rank": 6,
+    "relation": "above",
+    "overlap_start": "2019-06-01",
+    "overlap_end": "2021-12-01",
+    "overlap_months": 30,
+    "same_function": false,
+    "score": 90,
+    "checked": true
+   }
+  ],
+  "Notion": [
+   {
+    "name": "Ivan Z.",
+    "now": "Founder",
+    "company": "Notion",
+    "title_then": "Founder",
+    "rank": 7,
+    "relation": "above",
+    "overlap_start": "2023-03-01",
+    "overlap_end": "2026-11-27",
+    "overlap_months": 45,
+    "same_function": false,
+    "score": 150,
+    "checked": true
+   },
+   {
+    "name": "Akshay K.",
+    "now": "Co-Founder",
+    "company": "Notion",
+    "title_then": "Co-Founder",
+    "rank": 7,
+    "relation": "above",
+    "overlap_start": "2023-03-01",
+    "overlap_end": "2026-11-27",
+    "overlap_months": 45,
+    "same_function": false,
+    "score": 150,
+    "checked": true
+   },
+   {
+    "name": "Rama K.",
+    "now": "Chief Financial Officer",
+    "company": "Notion",
+    "title_then": "Chief Financial Officer",
+    "rank": 6,
+    "relation": "peer",
+    "overlap_start": "2023-03-01",
+    "overlap_end": "2026-11-27",
+    "overlap_months": 45,
+    "same_function": false,
+    "score": 135,
+    "checked": true
+   }
+  ],
+  "ServiceSource": []
+ },
+ "by_relation": {
+  "above": 76,
+  "peer": 30,
+  "below": 172
+ },
+ "inputs": {
+  "person": "<candidate profile URL>",
+  "step": "fetch",
+  "perCompany": 100,
+  "maxCredits": 11,
+  "check": [
+   "Kyle Daigle",
+   "Thomas Dohmke",
+   "Erica Brescia",
+   "Ivan Zhao",
+   "Akshay Kothari",
+   "Rama Katkar"
+  ]
+ },
+ "note": "Names cut to a surname initial; image and profile URLs removed. by_company is trimmed to the six people checked by name (the 'check' input) and shown on the image; the run kept 278 references in all.",
+ "notes": {
+  "method": "Every person, title, company and overlap on the image was checked on the open web on 2026-11-27 (Crustdata web search and public pages). Colleagues whose tenure dates are not public (Mark O., Dave E., Shay F., Jennifer T.: titles confirmed, dates not) were left off the image.",
+  "Erica A. (candidate)": {
+   "claim": "CRO at Notion since Mar 2023; at GitHub Oct 2013 to Mar 2023 (9 years 6 months), CRO from Sep 2021",
+   "sources": [
+    "(public LinkedIn profile, checked on the web)",
+    "Notion blog, 'Welcome Erica Anderson, Notion's new CRO', Mar 28 2023"
+   ]
+  },
+  "Kyle D.": {
+   "claim": "At GitHub since 2013 (still there), so the overlap is her whole GitHub stint; VP, Strategy & Chief of Staff to the CEO before becoming COO in 2023",
+   "sources": [
+    "https://www.kyledaigle.com/about/",
+    "(public LinkedIn profile, checked on the web)",
+    "https://www.imdb.com/news/ni64055351/ (GitHub COO announcement: 'currently VP, Strategy and Chief of Staff to the CEO')",
+    "GitHub Blog author page: 'Joining GitHub in 2013'"
+   ]
+  },
+  "Thomas D.": {
+   "claim": "Joined GitHub after the Microsoft acquisition closed (Oct 2018); CEO from Nov 2021; overlap Oct 2018 to Mar 2023",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nat_Friedman (acquisition closed, Friedman CEO from Oct 29 2018)",
+    "https://www.cnbc.com/2025/08/11/microsofts-github-chief-is-leaving-competition-ramps-up-in-ai-coding.html (CEO since 2021)",
+    "https://sdtimes.com/softwaredev/githubs-ceo-thomas-dohmke-steps-down-triggering-tighter-integration-of-company"
+   ]
+  },
+  "Erica B.": {
+   "claim": "GitHub COO from 2019 until Dec 2021 (left to join Redpoint in Jan 2022); start month (Jun 2019) from her profile",
+   "sources": [
+    "(public LinkedIn profile, checked on the web)",
+    "https://www.stage2.capital/team/erica-brescia",
+    "Press, Dec 21 2021: 'Brescia is leaving GitHub, where she has been serving as chief operating officer'"
+   ]
+  },
+  "Ivan Z.": {
+   "claim": "Founder and CEO of Notion, there throughout her Notion tenure",
+   "sources": [
+    "https://www.forbes.com/profile/ivan-zhao/",
+    "https://sequoiacap.com/podcast/notions-ivan-zhao-the-refounder"
+   ]
+  },
+  "Akshay K.": {
+   "claim": "Co-founder of Notion (Aug 2018 to present on his profile)",
+   "sources": [
+    "(public LinkedIn profile, checked on the web)"
+   ]
+  },
+  "Rama K.": {
+   "claim": "Notion CFO since Sep 2022, before the candidate joined, so the overlap starts Mar 2023",
+   "sources": [
+    "(public LinkedIn profile, checked on the web)",
+    "Cosign and The Org profiles: 'Notion, Chief Financial Officer, Sep 2022 to present'"
+   ]
+  }
+ }
+}

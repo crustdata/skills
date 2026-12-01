@@ -1,0 +1,80 @@
+{
+ "input": {
+  "team": "atlassian.com",
+  "teamSeniority": [
+   "CXO"
+  ],
+  "account": "airbnb.com",
+  "leaderSeniority": [
+   "CXO"
+  ],
+  "maxCredits": 5,
+  "pitch": "real-time people and company data for your teams"
+ },
+ "ran": "2026-11-27",
+ "account": {
+  "name": "Airbnb",
+  "domain": "airbnb.com"
+ },
+ "team": {
+  "name": "Atlassian",
+  "size": 40,
+  "note": "Atlassian's C-level (40 pulled)"
+ },
+ "leaders_checked": 35,
+ "leaders_with_a_path": 8,
+ "spent": 2.68,
+ "why_this_example": "Public example: a software vendor's leadership (Atlassian) reaching a large customer-type account (Airbnb), with public executives on both sides and every overlap confirmed in a published source. The live skill works the same on any private team.",
+ "paths_shown": [
+  {
+   "teammate": "Charlie Sutton",
+   "teammate_title": "Chief Design Officer, Atlassian",
+   "leader": "Rebecca Van Dyck",
+   "leader_title": "Chief Marketing Officer, Airbnb",
+   "via": "Meta (Facebook)",
+   "overlap": "both at Meta until 2022",
+   "kind": "worked",
+   "sources": {
+    "teammate": [
+     "https://events.atlassian.com/team/speaker/1547804/charlie-sutton (Atlassian Head of Design, previously VP and Head of Design at Meta and Product Design Director at Facebook)",
+     "https://theorg.com/org/atlassian/org-chart/charlie-sutton (SVP and Head of Design at Atlassian since May 2022)",
+     "https://www.atlassian.com/company/people"
+    ],
+    "leader": [
+     "https://news.airbnb.com/rebecca-van-dyck-joins-as-chief-marketing-officer-hiroki-asai-named-chief-experience-officer/ (joins Airbnb as CMO from Meta, where she was COO of Reality Labs and CMO for AR/VR)",
+     "https://www.marketingweek.com/airbnb-appoints-cmo-amid-major-transformation/"
+    ]
+   },
+   "ask": "Hey Charlie, you and Rebecca were both at Meta until 2022. I'd love to talk to Rebecca about real-time people and company data for your teams. Would you be up for a quick intro? Happy to send a blurb you can forward."
+  },
+  {
+   "teammate": "James Chuong",
+   "teammate_title": "Chief Financial Officer, Atlassian",
+   "leader": "Kalinda Raina",
+   "leader_title": "Vice President, Chief Privacy Officer, Airbnb",
+   "via": "LinkedIn",
+   "overlap": "both at LinkedIn from 2017 to 2023 at least",
+   "kind": "worked",
+   "sources": {
+    "teammate": [
+     "https://www.businesswire.com/news/home/20260218091594/en/ (Atlassian names James Chuong CFO; most recently CFO of LinkedIn)",
+     "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000017/team-20260218.htm",
+     "https://finance.yahoo.com/news/atlassian-corporation-team-appoints-james-170928682.html (10 years as LinkedIn's finance chief)"
+    ],
+    "leader": [
+     "https://modern-counsel.com/2017/linkedin/ (LinkedIn head of global privacy, Jun 2017)",
+     "https://conferences.law.stanford.edu/directorscollege2019/speakers/kalinda-raina/ (Head of Global Privacy, LinkedIn, 2019)",
+     "https://www.radarfirst.com/?p=6924 (VP, Chief Privacy Officer at LinkedIn, Jan 2023)",
+     "(public LinkedIn profile, checked on the web) (her own profile: now VP, Chief Privacy Officer at Airbnb)"
+    ]
+   },
+   "ask": "Hey James, you and Kalinda were both at LinkedIn for years. I'd love to talk to Kalinda about real-time people and company data for your teams. Would you be up for a quick intro? Happy to send a blurb you can forward."
+  }
+ ],
+ "notes": {
+  "method": "Both teams were pulled at C-level only. The script found 8 paths; the image keeps the two where both people's tenure at the shared company is dated in published sources. Ties dated only by profiles (for example a Facebook tie to Airbnb's security lead) stay in the list, not on the image.",
+  "labels": "Each label states the overlap as the sources date it (span_label).",
+  "caveat": "Kalinda Raina's move from LinkedIn to Airbnb is on her own profile and in event listings; no press release was found.",
+  "privacy": "Everyone on the image is a C-level executive shown in their public role. No photo or logo URLs are stored here."
+ }
+}

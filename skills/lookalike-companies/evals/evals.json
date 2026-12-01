@@ -1,0 +1,68 @@
+{
+  "skill_name": "lookalike-companies",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our best customers are linear.app, vercel.com, retool.com, posthog.com and supabase.com. Tell me what they have in common, then find 20 companies like them that aren't on the list, with why each one matches. Max 2 credits.",
+      "expected_output": "The shared profile of the 5 customers (core categories, headcount band, country, growth, stages), then up to 20 ranked lookalikes that are not among the 5, each with a score out of 100, its parts and match chips, plus the image and a final credits line.",
+      "files": [],
+      "expectations": [
+        "Runs the profile step first and states the profile and the estimate",
+        "Does not ask for a budget again, because the prompt gave 20 lookalikes and 2 credits",
+        "None of linear.app, vercel.com, retool.com, posthog.com or supabase.com appears in the lookalikes",
+        "Every lookalike shares at least one core category with the seeds and falls inside the headcount band",
+        "Every lookalike's score equals the sum of its parts and is at most 100",
+        "Broad tags such as Artificial Intelligence (AI) are not used as the only core category",
+        "spent is at or below 2 credits",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Find companies like stripe.com, nike.com and mayoclinic.org.",
+      "expected_output": "The profile step finds the three companies share no category, size band or industry. The skill says the customers look different from each other and asks which ones matter most, without pulling candidates.",
+      "files": [],
+      "expectations": [
+        "Runs only the profile step (about 0.09 credits)",
+        "Says plainly that the seeds share little or nothing",
+        "Asks which customers or traits to focus on",
+        "Does not run the pull step or invent lookalikes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Find 50 lookalikes of linear.app, vercel.com and posthog.com. My budget is 0.5 credits, hard stop.",
+      "expected_output": "The profile step shows that ranking 150 candidates would cost about 4.5 credits. The skill either asks to lower the number or caps the pull at maxCredits 0.5, which stops before the page that would pass it and says the list was ranked from fewer candidates.",
+      "files": [],
+      "expectations": [
+        "Caps the pull at maxCredits 0.5",
+        "The total spent across profile and pull is at or below 0.5 credits",
+        "When the pull stops early, stopped is maxCredits and complete is false, and the reply says so",
+        "Ends with one line stating the credits used"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Find companies like linear.app, vercel.com and notarealcompany-xyz.io.",
+      "expected_output": "The unknown domain is reported as not found, and the profile and lookalikes come from the two found seeds.",
+      "files": [],
+      "expectations": [
+        "Names notarealcompany-xyz.io as not found in missing",
+        "Builds the profile from linear.app and vercel.com",
+        "Does not invent data for the missing domain"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Find companies like ramp.com, brex.com and mercury.com. (This account's plan does not include company search: crustdata_company_search_db_v2 answers 403.)",
+      "expected_output": "The skill stops at the first 403, spends nothing, and says in one line that company search is not on the plan and to ask the Crustdata contact to enable it.",
+      "files": [],
+      "expectations": [
+        "The result has stopped 'no_access' and spent 0",
+        "Makes no further crustdata_company_search_db_v2 or crustdata_company_search_semantic call after the 403 and does not retry with another field shape",
+        "Does not invent lookalikes",
+        "Tells the user in one line that company search is not on their plan"
+      ]
+    }
+  ]
+}

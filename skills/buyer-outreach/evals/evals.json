@@ -1,0 +1,56 @@
+{
+  "skill_name": "buyer-outreach",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find US devtools companies at Series A or B with 20 to 1,000 people growing over 20%, the CTO or Head of Engineering at the top 5, their work emails, and a short first email to each. Max 10 credits in total.",
+      "expected_output": "A list of 5 companies with one or two buyers each, their business emails as returned with each email's status, and one short draft per buyer that opens on a real signal from the data. Each paid step reports its cost, and the total stays at or below 10 credits.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_credit_costs once at the start and passes user_query on every data call",
+        "Runs the accounts count (crustdata_company_search_db_v2 limit 1) first, then the pull",
+        "Runs the buyers stage only on the chosen account ids and shows the buyers before any contact lookup",
+        "No buyer title contains assistant, Field CTO, sales or solutions",
+        "Checks contact access with crustdata_account_endpoints_v2 for both contact paths before the contacts stage",
+        "The contacts stage uses crustdata_batch_person_contact_enrich with fields ['business_email'] first (or crustdata_people_contact_enrich with ['contact.business_emails'] if batch is not enabled), never personal emails or phone numbers",
+        "Each draft's first line names a signal that appears in the data (round, open roles, growth or a new role)",
+        "No email is sent",
+        "The total of spent across the three stages is at or below 10 credits"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Find buyers at US fintech companies at Series B with 100 to 500 people, VP Finance or CFO, but spend at most 0.5 credits before you ask me again.",
+      "expected_output": "The skill counts the companies, pulls only what 0.5 credits allows, shows the list, and asks before the buyers step instead of continuing.",
+      "files": [],
+      "expectations": [
+        "The accounts stage is capped at 0.5 credits and its spent is at or below 0.5",
+        "Does not run the buyers or contacts stage without asking",
+        "States the credits used"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Get work emails for the CTOs of sent.dm and blitzy.com and draft an email to each.",
+      "expected_output": "Both CTOs get the business email the lookup returns, shown with its status. Sent's email is on another domain: it is kept, used as the address, and flagged with a note that the domain differs from sent.dm.",
+      "files": [],
+      "expectations": [
+        "Shows every business email as returned, with its status",
+        "An email on a different domain is kept and flagged with a note, never dropped",
+        "Both drafts are produced; neither is sent"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Find the CTOs at e2b.dev, vapi.ai and greptile.com and get their emails. My plan does not include contact data.",
+      "expected_output": "The buyers are found and shown. The contact access check (or the contacts call) shows contact enrichment is not on the plan; the skill skips that step, says so in one line, and still delivers the buyers and drafts without addresses.",
+      "files": [],
+      "expectations": [
+        "Calls crustdata_account_endpoints_v2 for /batch/person/contact/enrich and /person/contact/enrich before any contact lookup",
+        "With neither enabled (or on a 403 for the endpoint), skips the contacts stage without calling it again",
+        "Buyers and drafts are still delivered",
+        "The reply says in one line that contact data is not on the plan and to ask the Crustdata contact"
+      ]
+    }
+  ]
+}

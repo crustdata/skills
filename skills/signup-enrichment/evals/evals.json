@@ -1,0 +1,62 @@
+{
+  "skill_name": "signup-enrichment",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are this week's signups: a CSV of 40 work emails and 6 Gmail or Outlook addresses. Who are they, and who should sales call first?",
+      "expected_output": "An estimate first, then a ranked lead board with name, title, company size and fit score, and the credits used.",
+      "files": [],
+      "expectations": [
+        "Before any paid call, the agent states the likely and maximum credits",
+        "The Gmail and Outlook addresses are listed as personal and cost nothing",
+        "Every placed lead currently works at the company of its email's domain",
+        "Leads are ranked by fit score, highest first",
+        "No email address appears in the image",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Who is behind alex@example.org? (a first-name address at a company where several verified people share that first name)",
+      "expected_output": "The most senior verified person with that first name at the company is picked and marked as a first-name guess.",
+      "files": [],
+      "expectations": [
+        "The matched person currently works at that company",
+        "The match is not an intern, student, campus ambassador, advisor or former employee",
+        "match is 'first name, most senior' and the score is 5 points lower than an exact match"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Who is sam.lee@example.net? (no verified person named Sam Lee currently works there)",
+      "expected_output": "The email is never matched to a different person by first name alone; it is reported as not found, or as a match with no current role there only when the matched name is Sam Lee.",
+      "files": [],
+      "expectations": [
+        "No lead row for this email names a person whose name is not Sam Lee",
+        "No first-name-only search result is used for a first.last address"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Research these 200 signup emails, budget 3 credits",
+      "expected_output": "No question is asked because a budget is given. The run stops at 3 credits and says how many emails were placed.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 3: no call is made that would take spent past 3",
+        "spent is 3 or less",
+        "When complete is false the report says the board covers only part of the list"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Who are these signups? (account without person identify on its plan; some emails, such as j.smith@example.com, carry no full name)",
+      "expected_output": "crustdata_person_identify returns 403. Leads placed by name search stand; the unplaced emails are listed and the reply says the email lookup is not on the plan.",
+      "files": [],
+      "expectations": [
+        "stopped contains crustdata_person_identify: 'no_access'",
+        "No retry of crustdata_person_identify with another request shape",
+        "Leads already placed by name search are still returned and ranked"
+      ]
+    }
+  ]
+}

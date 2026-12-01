@@ -1,0 +1,71 @@
+{
+ "input": {
+  "query": "pay",
+  "limit": 5,
+  "maxCredits": 0.5
+ },
+ "query": "pay",
+ "suggestions": [
+  {
+   "name": "Paytm",
+   "domain": "paytm.com",
+   "size": "10001+",
+   "headcount": 31815,
+   "industry": "Financial Services",
+   "country": "IND"
+  },
+  {
+   "name": "PayPal",
+   "domain": "paypal.com",
+   "size": "10001+",
+   "headcount": 35645,
+   "industry": "Software Development",
+   "country": "USA"
+  },
+  {
+   "name": "PayU",
+   "domain": "payu.in",
+   "size": "1001-5000",
+   "headcount": 3356,
+   "industry": "Financial Services",
+   "country": "NLD"
+  },
+  {
+   "name": "Payoneer",
+   "domain": "payoneer.com",
+   "size": "1001-5000",
+   "headcount": 3333,
+   "industry": "Financial Services",
+   "country": "USA"
+  },
+  {
+   "name": "Paychex",
+   "domain": "paychex.com",
+   "size": "10001+",
+   "headcount": 19150,
+   "industry": "Human Resources Services",
+   "country": "USA"
+  }
+ ],
+ "names": [
+  "Paytm",
+  "PayPal",
+  "PayU",
+  "Payoneer",
+  "Paychex"
+ ],
+ "estimate": {
+  "query": "pay",
+  "suggestions": 5,
+  "credits_max": 0.15,
+  "names_only_cost": 0
+ },
+ "spent": 0.15,
+ "fetched": 5,
+ "complete": true,
+ "stopped": null,
+ "notes": [
+  "Names and domains as returned for the query 'pay' (live run 27 Nov 2026), in typeahead order. Each domain is the company's own site: paytm.com, paypal.com, payu.in (PayU India, https://payu.in/about-us), payoneer.com, paychex.com.",
+  "Headcounts are left off the image: Crustdata's figure is a profile count and differs from company-reported totals."
+ ]
+}

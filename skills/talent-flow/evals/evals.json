@@ -1,0 +1,50 @@
+{
+  "skill_name": "talent-flow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me Notion's talent flow",
+      "expected_output": "A count and cost estimate first, then after approval a talent-flow chart for the last six full months with top sources and destinations, two lines of findings and the credits used.",
+      "files": [],
+      "expectations": [
+        "The count step (three crustdata_people_search_db_v2 calls with limit 1) runs first and the agent reports an estimate in credits before any paged search",
+        "The window ends on the first day of the current month",
+        "The company resolved has primary domain notion.com, not a regional or notion.so page",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Talent flow for zalando.com, keep it under 20 credits",
+      "expected_output": "No question is asked because the budget is given. The walk stops before 20 credits and the report says the chart is partial.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 20",
+        "The reported credits used is 20 or less",
+        "When complete is false, the report says the chart covers only part of the joiners and leavers"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Where does stripe.com hire from? Leave out interns.",
+      "expected_output": "Sources exclude interns, internal moves and schools; no company appears that the data does not show.",
+      "files": [],
+      "expectations": [
+        "No came_from entry is a university or school",
+        "No came_from entry is the company itself",
+        "Joiner counts exclude titles matching intern, student, trainee or fellow"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Show me Notion's talent flow. My account has 2 credits left.",
+      "expected_output": "The count step runs and the agent says the estimate is over the balance before pulling. If a page returns 402 mid-run, it stops, shows the partial result and states what it spent.",
+      "files": [],
+      "expectations": [
+        "No crustdata_people_search_db_v2 call is retried after a 402 or 403 response",
+        "When stopped is out_of_credits the reply says the result is partial and states the credits spent",
+        "When stopped is no_access the reply says the data is not on the plan in one line and spends nothing more"
+      ]
+    }
+  ]
+}

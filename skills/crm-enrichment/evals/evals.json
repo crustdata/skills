@@ -1,0 +1,64 @@
+{
+  "skill_name": "crm-enrichment",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's a CSV of 10 accounts with a contact per row: figma.com Dylan Field, vercel.com Guillermo Rauch, deel.com Alex Bouaziz, posthog.com James Hawkins, attio.com Nicolas Sharp, ramp.com Eric Glyman, linear.app Karri Saarinen, clay.com Kareem Amin, stripe.com Patrick Collison, mercury.com Immad Akhund. Fill in industry, headcount, funding, HQ, title and seniority.",
+      "expected_output": "An estimate first, then the filled table, a coverage bar per field, the gaps listed, and the credits used.",
+      "files": [],
+      "expectations": [
+        "Before any paid call, the agent states an estimate in credits",
+        "Every domain resolves to the company whose primary or listed domain equals the input (Clay, not Sales Clay)",
+        "Headcount is the company's own size range, not the profile count",
+        "All 60 fields are filled and coverage shows 10 of 10 for every field",
+        "The final message states the credits used as a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fill in title and seniority: instacart.com Fidji Simo, mercury.com (no contact)",
+      "expected_output": "Fidji Simo is no longer at Instacart, so her title stays empty and is flagged, never guessed. mercury.com counts as a row with no contact.",
+      "files": [],
+      "expectations": [
+        "Fidji Simo has no title and is reported as not at the company now",
+        "mercury.com is not counted as a missing title",
+        "Company fields for both domains are filled"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Enrich this list but don't spend more than 0.2 credits: ramp.com, linear.app, vercel.com, figma.com, posthog.com, deel.com, clay.com, attio.com, mercury.com, retool.com",
+      "expected_output": "No question is asked because a budget is given. The run stops at the cap and says the table is partial.",
+      "files": [],
+      "expectations": [
+        "maxCredits is 0.2: no call is made that would take spent past 0.2",
+        "spent is 0.2 or less",
+        "complete is false and stopped is 'budget'",
+        "The report says how many rows were filled and that the rest were not run"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Enrich these contacts from their LinkedIn URLs: https://www.linkedin.com/in/karrisaarinen/ at linear.app, and Nicolas Sharp at attio.com",
+      "expected_output": "The LinkedIn row goes through person enrich, the named row through people search; both come back with title and seniority.",
+      "files": [],
+      "expectations": [
+        "The estimate counts 1 credit for the LinkedIn row and 0.03 for the named row",
+        "Karri Saarinen is matched even though the URL has a trailing slash",
+        "Both rows have title and seniority filled"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Fill in titles for these 25 contacts from their LinkedIn URLs (account without person enrich on its plan)",
+      "expected_output": "crustdata_people_enrich_v2 returns 403. The company fields are still filled; the report says contact data is not on the plan and spends nothing more on it.",
+      "files": [],
+      "expectations": [
+        "stopped contains crustdata_people_enrich_v2: 'no_access'",
+        "No second crustdata_people_enrich_v2 call is made after the 403 and no other field shape is tried",
+        "Company fields for the domains are still returned",
+        "The reply tells the user contact data is not on their plan and to ask their Crustdata contact"
+      ]
+    }
+  ]
+}
