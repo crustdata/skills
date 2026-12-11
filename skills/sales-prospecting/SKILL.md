@@ -203,8 +203,7 @@ End every list with the offers that fit, each priced from `crustdata_credit_cost
 **Contacts** (people from playbooks 1, 4, 5, 7): business emails.
 - First check access, free: `crustdata_account_endpoints_v2` with `path: "/person/contact/enrich"` and with `path: "/batch/person/contact/enrich"` (in parallel). If neither returns `status: "enabled"`, don't offer contacts; tell the user contact enrichment isn't on their plan.
 - On yes:
-  - Batch, when enabled: `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls` (≤300), `fields: ["business_email"]`. If it returns a `batch_id` without results, fetch them with `crustdata_get_batch`. Never resubmit: that bills again.
-  - Sync, only when batch isn't enabled: `crustdata_people_contact_enrich` with `professional_network_profile_urls` (≤100), `fields: ["contact.business_emails"]`.
+  - `crustdata_people_contact_enrich` with `professional_network_profile_urls` (≤300 per call), `fields: ["business_emails"]` and `user_query`. If it comes back still running, fetch the results with `crustdata_get_batch` and the `batch_id` it gives; never call it again for the same people, that bills them twice.
   - `verified: true` if the user wants only deliverable addresses. A 403 means skip and tell the user.
   - No substitutes: no `crustdata_people_enrich_v2` email fields, no guessed address patterns.
 - Billed per matched person. Show the returned emails as they come, with their status, in the list or its CSV. Don't filter them.
@@ -232,4 +231,4 @@ End every list with the offers that fit, each priced from `crustdata_credit_cost
 
 ## Tool dependencies
 
-- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_company_identify_v2`, `crustdata_company_search_db_v2`, `crustdata_people_search_db_v2`, `crustdata_job_search`, `crustdata_autocomplete_company_v2`, `crustdata_autocomplete_person_v2`, `crustdata_web_search_v2`, `crustdata_web_fetch_v2`, `crustdata_social_post_search`, `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_watch_create`, `crustdata_watch_runs`. Contact enrichment (`crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` / `crustdata_get_batch`) isn't on every plan (checked before offering).
+- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_company_identify_v2`, `crustdata_company_search_db_v2`, `crustdata_people_search_db_v2`, `crustdata_job_search`, `crustdata_autocomplete_company_v2`, `crustdata_autocomplete_person_v2`, `crustdata_web_search_v2`, `crustdata_web_fetch_v2`, `crustdata_social_post_search`, `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_watch_create`, `crustdata_watch_runs`. Contact enrichment (`crustdata_people_contact_enrich` / `crustdata_get_batch`) isn't on every plan (checked before offering).

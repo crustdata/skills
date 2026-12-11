@@ -69,7 +69,7 @@ For agent frameworks and backend jobs, see the [MCP docs](https://docs.crustdata
 | `crustdata_social_posts_v2` | Who commented on their own posts (optional; offered only when your plan includes it) | 1 credit per post, plus 5 per 100 comments |
 | `crustdata_web_search_v2` / `crustdata_web_fetch_v2` | Papers, patents, panels and press that name them together | 1 credit per 10 results / 1 credit per page |
 | `crustdata_autocomplete_person_v2` | Resolves exact filter values | Free |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for the people you pick (optional; offered only when your plan includes it) | 1 credit per person |
+| `crustdata_people_contact_enrich` | Work emails for the people you pick (optional; offered only when your plan includes it) | 1 credit per person |
 | `crustdata_watch_create` | Alerts on job changes or new posts tagging them (optional) | 5 credits per job-change alert, 2 per new post |
 
 Expected costs are standard list prices; your plan's rates may differ, and Claude reads your account's rates before quoting. A focused run (a few angles and the person's top posts) costs about 30 to 40 credits. A full run with every angle and every match tied to a current employer can pass 150. Most of it goes to the overlap searches and the employer lookup. Calls that return nothing are free. Without the post tools the skill still runs on work and school history, and says what it skipped.

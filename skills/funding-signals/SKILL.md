@@ -32,8 +32,8 @@ A company that just raised has new budget and a plan to spend it. This skill fin
 Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode): `crustdata_credit_costs`,
 `crustdata_autocomplete_company_v2`, `crustdata_company_search_db_v2`, `crustdata_company_enrich_v2`,
 `crustdata_people_search_db_v2`, and for opt-in emails `crustdata_account_endpoints_v2`,
-`crustdata_batch_person_contact_enrich`, `crustdata_get_batch` and `crustdata_people_contact_enrich`. Every call
-puts its arguments inside `params` and passes `format: "json"` where the tool takes it. `crustdata_credit_costs`
+`crustdata_people_contact_enrich` and `crustdata_get_batch`. Every call puts its arguments inside `params` and
+passes `format: "json"` where the tool takes it. `crustdata_credit_costs`
 and `crustdata_credits_check` take no params.
 
 - Pass `user_query` (the user's request, verbatim) on every call that accepts it.
@@ -167,10 +167,10 @@ Emails, only for the buyers the user picks, never the whole list:
 2. Price it from `crustdata_credit_costs`: the business-email rate per matched person (unmatched people are free;
    `verified: true` adds 0.5). Ask, for example: "Find work emails for these 6 buyers? Up to <rate> × N credits,
    charged only for people matched." Send only as many URLs as `maxCredits` covers at that rate.
-3. Batch first: `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls`, `fields:
-   ["business_email"]` and `user_query`. If it returns a `batch_id` without results, fetch them with
-   `crustdata_get_batch` (free); never resubmit, because that bills again. The batch call reports its spend as an estimate (often 0) and bills when the job finishes, so count it as matched people × the contact rate from `crustdata_credit_costs`. If batch isn't enabled or returns a 403,
-   fall back to `crustdata_people_contact_enrich` with `fields: ["contact.business_emails"]` (up to 100 URLs a call).
+3. `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per call), `fields:
+   ["business_emails"]` and `user_query`. If it comes back still running, fetch the results with
+   `crustdata_get_batch` (free) and the `batch_id` it gives; never call it again for the same people, that bills
+   them twice.
 4. Show each email as returned, with its status. Never drop an email because its domain differs from the company's;
    add a note if it does.
 

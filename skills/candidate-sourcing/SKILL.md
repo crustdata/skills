@@ -39,7 +39,6 @@ Server: `https://mcp.crustdata.com/mcp`. Tools take arguments in one `params` ob
 **Costs.** Call `crustdata_credit_costs` once per run for this account's rates; never quote prices from memory. Before any paid step, state the estimate (rate × expected rows). Confirm with the user before a run you estimate above ~25 credits. Track spend by summing each response's `credits.spent_this_call`.
 - People search bills per result plus premium groups per profile, once for filtering and again for returning (filtering on a current title and returning it both bill `experience`). `research_profiles` and `dev_platform_profiles` can cost more: price them from the rate card. Empty results are free.
 - Enrich and contact calls bill per matched person; unmatched are free.
-- Async contacts: count each `batch_id` once, replacing submit/poll spend with the confirmed job charge or an estimated rate × profiles with business emails (plus applicable verification fees). Label estimates; update this entry on polling.
 
 ## Step 1: Intake
 
@@ -135,10 +134,8 @@ Contact info comes only from contact enrichment.
 
 1. Check access, free, in parallel: `crustdata_account_endpoints_v2` with `{"path": "/person/contact/enrich", "user_query": "..."}` and with `{"path": "/batch/person/contact/enrich", "user_query": "..."}`. If neither returns `status: "enabled"`, skip this step, tell the user contact enrichment isn't on their plan, and log candidates as `no_contact`.
 2. Offer it with the price from `crustdata_credit_costs` × the number of verified URLs. Run it only on yes (a prompt that asks for emails still gets the priced confirmation when it's over ~25 credits).
-3. Pick the endpoint: batch if enabled; sync only when batch isn't enabled.
-   - Batch: `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls` (up to 300 per job), `fields: ["business_email"]`. It waits for the job; if it returns a `batch_id` without results, fetch them with `crustdata_get_batch`. Never resubmit: that bills again.
-   - Sync: `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 100 per call), `fields: ["contact.business_emails"]`.
-   - Both take `verified: true` if the user wants only deliverable addresses.
+3. Call `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per call) and `fields: ["business_emails"]`. If it comes back still running, fetch the results with `crustdata_get_batch` and the `batch_id` it gives; never call it again for the same people, that bills them twice.
+   - It takes `verified: true` if the user wants only deliverable addresses.
 4. Show every returned email with its `status`, as returned. Don't filter by domain or anything else. Draft to the first email unless the user picks another. `not_found` / no email → `no_contact`.
 
 ## Step 5: Write outreach
@@ -203,5 +200,5 @@ End with a summary table (candidate, company, proof of work, email, status) and 
 
 ## Tool dependencies
 
-- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_people_search_db_v2`, `crustdata_people_search_researchers`, `crustdata_people_search_developers`, `crustdata_people_enrich_v2`, `crustdata_company_enrich_v2`, `crustdata_web_search_v2`, `crustdata_web_fetch_v2`, `crustdata_autocomplete_person_v2`, `crustdata_watch_create`, `crustdata_credit_costs`, `crustdata_account_endpoints_v2`. Contact enrichment (`crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich`, `crustdata_get_batch`) isn't on every plan (checked before offering).
+- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_people_search_db_v2`, `crustdata_people_search_researchers`, `crustdata_people_search_developers`, `crustdata_people_enrich_v2`, `crustdata_company_enrich_v2`, `crustdata_web_search_v2`, `crustdata_web_fetch_v2`, `crustdata_autocomplete_person_v2`, `crustdata_watch_create`, `crustdata_credit_costs`, `crustdata_account_endpoints_v2`. Contact enrichment (`crustdata_people_contact_enrich`, `crustdata_get_batch`) isn't on every plan (checked before offering).
 - **Gmail connector**: draft creation.

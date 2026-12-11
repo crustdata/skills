@@ -63,7 +63,7 @@ Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Every call puts i
 | `crustdata_people_search_db_v2` | Pulls your team, then counts and pulls the account's leaders who share a past |
 | `crustdata_people_enrich_v2` | Reads a pasted team list |
 | `crustdata_account_endpoints_v2` | Checks contact enrichment is on your plan (free) |
-| `crustdata_batch_person_contact_enrich` / `crustdata_people_contact_enrich` | Work emails for the leaders you pick (opt-in, batch first) |
+| `crustdata_people_contact_enrich` | Work emails for the leaders you pick (opt-in) |
 
 ## Related skills
 

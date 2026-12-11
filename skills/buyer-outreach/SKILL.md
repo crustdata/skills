@@ -30,8 +30,8 @@ the cost of each step.
 
 Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode): `crustdata_credit_costs`,
 `crustdata_account_endpoints_v2`, `crustdata_autocomplete_company_v2`, `crustdata_company_search_db_v2`,
-`crustdata_job_search`, `crustdata_people_search_db_v2`, `crustdata_batch_person_contact_enrich`,
-`crustdata_get_batch`, `crustdata_people_contact_enrich`, and `crustdata_web_search` for checks. Every call puts its
+`crustdata_job_search`, `crustdata_people_search_db_v2`, `crustdata_people_contact_enrich`, `crustdata_get_batch`,
+and `crustdata_web_search` for checks. Every call puts its
 arguments inside `params`; the search tools also take `format: "json"` (contact enrich has no `format` and returns
 JSON). `crustdata_credit_costs` and `crustdata_credits_check` take no params.
 
@@ -127,14 +127,13 @@ that rate. Business emails only; never ask for personal emails or phones.
 
 **Look up.**
 
-1. Batch first, if enabled: `crustdata_batch_person_contact_enrich` with `{professional_network_profile_urls: [...],
-   fields: ["business_email"], user_query}`. It waits for the job. If it returns a `batch_id` without `results`,
-   fetch them with `crustdata_get_batch` (`{batch_id}`, free); never resubmit, because that bills again. The batch call reports its spend as an estimate (often 0) and bills when the job finishes, so count it as matched people × the contact rate from `crustdata_credit_costs`. Each
-   `results[]` row has `professional_network_url` and `business_email[]` as `{email, status}`.
-2. If batch isn't enabled or returns a 403: `crustdata_people_contact_enrich` with
-   `{professional_network_profile_urls: [...], fields: ["contact.business_emails"], user_query}`, up to 100 URLs per
-   call. Each `results[]` row has `matched_on` (the profile URL), `match_status` and `business_emails[]` with each
-   address and its status.
+1. `crustdata_people_contact_enrich` with `{professional_network_profile_urls: [...], fields: ["business_emails"],
+   user_query}`, up to 300 URLs per call. If it comes back still running, fetch the results with
+   `crustdata_get_batch` (`{batch_id}`, free) and the `batch_id` it gives; never call it again for the same people,
+   that bills them twice. A 403 means contact enrichment isn't on the plan: skip this stage and tell the user.
+2. Each `results[]` row has `matched_on` (the profile URL), `match_status` (`matched`, `not_found` or `redacted`),
+   `crustdata_person_id` and `business_emails[]` with each address and its status. Rows carry no name or company:
+   join them back to the buyers by `matched_on`.
 
 **Show emails as returned.** Keep every business email with its status (deliverable, catch_all, ...). Never drop an
 email because its domain differs from the account's: the buyer's `email` is the first returned address. If its

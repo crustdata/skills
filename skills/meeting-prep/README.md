@@ -85,7 +85,7 @@ All optional. With no config present, the skill asks two quick questions and run
 | `crustdata_social_post_search` | What the person you're meeting posts about | 0.5 credits per post |
 | `crustdata_web_search_v2` | Recent news the company data missed (only when needed) | 1 credit per 10 results |
 | `crustdata_autocomplete_company_v2` / `crustdata_autocomplete_person_v2` | Resolve exact filter values | Free |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for attendees (optional; offered only when your plan includes it) | 1 credit per person |
+| `crustdata_people_contact_enrich` | Work emails for attendees (optional; offered only when your plan includes it) | 1 credit per person |
 | `crustdata_watch_create` | Alerts when the account posts news, changes headcount, or raises (optional) | 5 credits per alert |
 
 Expected costs are standard list prices; your plan's rates may differ. Triage of 10 leads costs about 7 credits, and a pre-call brief about 5. Calls that return nothing are free. Optional steps are priced and run only when you say yes.

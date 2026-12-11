@@ -66,9 +66,8 @@ Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Every call puts i
 | `crustdata_people_search_db_v2` | Finds the buyers by title at each company |
 | `crustdata_credit_costs` | This account's rates, for every estimate (free) |
 | `crustdata_account_endpoints_v2` | Checks contact enrichment is on your plan (free) |
-| `crustdata_batch_person_contact_enrich` | Work emails for the buyers you approve (batch first) |
-| `crustdata_get_batch` | Fetches a batch's results without billing again |
-| `crustdata_people_contact_enrich` | Work emails, when batch isn't on your plan |
+| `crustdata_people_contact_enrich` | Work emails for the buyers you approve |
+| `crustdata_get_batch` | Fetches the results of a lookup still running, without billing again |
 
 ## Related skills
 

@@ -68,7 +68,7 @@ Plus a "top 5 this week" shortlist and, if you want them, the right people at ea
 | `crustdata_web_search_v2` | Event rosters, analyst market sizes | 1 credit per 10 results |
 | `crustdata_web_fetch_v2` | Reads sponsor and exhibitor pages | 1 credit per page |
 | `crustdata_social_post_search` | People posting about an event | 0.5 credits per post |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for the people you pick (optional; offered only when your plan includes it) | 1 credit per person found |
+| `crustdata_people_contact_enrich` | Work emails for the people you pick (optional; offered only when your plan includes it) | 1 credit per person found |
 | `crustdata_watch_create` | Weekly alerts (optional) | 0.5 per new person or posting, 2 per new company |
 
 Expected costs are standard list prices; your plan's rates may differ, and the skill quotes your rates before it spends. Calls that return nothing are free. Typical runs: ranking 20 accounts about 13 credits, a 25-company list after two 10-row refine rounds, with 50 buyers, about 50 credits, a 3-layer TAM about 3 credits.

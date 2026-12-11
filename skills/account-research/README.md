@@ -70,7 +70,7 @@ Works standalone: if you haven't defined your ICP yet, it asks two quick questio
 | `crustdata_web_search_v2` | Last-90-days news sweep | 1 credit per 10 results |
 | `crustdata_web_fetch_v2` | Reads specific pages (docs, blogs, leadership pages) | 1 credit per page |
 | `crustdata_autocomplete_company_v2` / `crustdata_autocomplete_person_v2` | Resolve exact filter values | Free |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for the people you choose (optional; offered only when your plan includes it) | 1 credit per person |
+| `crustdata_people_contact_enrich` | Work emails for the people you choose (optional; offered only when your plan includes it) | 1 credit per person |
 | `crustdata_watch_create` | Alerts on account changes or new job postings (optional) | 5 credits per change alert, 0.5 per new posting |
 
 Expected costs are standard list prices; your plan's rates may differ. A full account plan typically costs about 15 credits, and an org chart of 100 leaders about 25. Calls that return nothing are free.

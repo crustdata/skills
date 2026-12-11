@@ -57,12 +57,12 @@
     {
       "id": 5,
       "prompt": "Yes, get work emails for the four Airbnb leaders from the warm intro list. Up to 2 credits.",
-      "expected_output": "The skill checks contact access for both contact paths, then calls crustdata_batch_person_contact_enrich with the profile URLs and fields ['business_email'] (or crustdata_people_contact_enrich with contact.business_emails if batch is not enabled), reports every email found with its status (masked in anything shared) and the credits used.",
+      "expected_output": "The skill checks contact access for both contact paths, then calls crustdata_people_contact_enrich once with the profile URLs and fields ['business_emails'], reports every email found with its status (masked in anything shared) and the credits used.",
       "files": [],
       "expectations": [
         "Calls crustdata_account_endpoints_v2 for /batch/person/contact/enrich and /person/contact/enrich first",
-        "Uses the batch contact tool first and fetches a pending batch with crustdata_get_batch, never resubmitting",
-        "Names business_email (batch) or contact.business_emails (sync) in fields, never the whole contact group",
+        "Uses crustdata_people_contact_enrich and fetches a still-running result with crustdata_get_batch, never calling the contact tool again for the same people",
+        "Names business_emails in fields, never the whole contact group",
         "Requests no phone numbers or personal emails",
         "Spends at most 2 credits"
       ]

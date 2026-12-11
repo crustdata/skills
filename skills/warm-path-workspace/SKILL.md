@@ -322,12 +322,11 @@ each only on the user's yes to it.
   `path: "/person/contact/enrich"` and with `path: "/batch/person/contact/enrich"`. Neither
   `status: "enabled"`: don't offer; tell the user contact enrichment isn't on their plan.
 - On yes:
-  - Batch enabled: `crustdata_batch_person_contact_enrich` with
-    `professional_network_profile_urls`, `fields: ["business_email"]`. A `batch_id` without
-    results: fetch with `crustdata_get_batch` (never resubmit).
-  - Only sync enabled: `crustdata_people_contact_enrich` with
-    `professional_network_profile_urls`, `fields: ["contact.business_emails"]`.
-  - Both take `verified: true` for deliverable-only addresses. A 403: skip and tell the user.
+  - `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300
+    per call), `fields: ["business_emails"]` and `user_query`. Still running: fetch the
+    results with `crustdata_get_batch` and the `batch_id` it gives; never call it again for
+    the same people, that bills them twice.
+  - It takes `verified: true` for deliverable-only addresses. A 403: skip and tell the user.
 - Billed per matched person. Write the emails to each stakeholder's `email` as returned, with
   status, and rebuild (Phase 7, same file path).
 
@@ -380,8 +379,8 @@ re-run Phase 7 to the same file path.
   `crustdata_company_identify_v2`, `crustdata_company_enrich_v2`, `crustdata_job_search`,
   `crustdata_social_post_search`, `crustdata_people_search_db_v2`,
   `crustdata_autocomplete_person_v2`, `crustdata_people_enrich_v2`, `crustdata_web_search_v2`;
-  for next steps `crustdata_account_endpoints_v2`, `crustdata_people_contact_enrich` /
-  `crustdata_batch_person_contact_enrich`, `crustdata_get_batch`, `crustdata_watch_create`.
+  for next steps `crustdata_account_endpoints_v2`, `crustdata_people_contact_enrich`,
+  `crustdata_get_batch`, `crustdata_watch_create`.
 - **Python 3**: `scripts/parse_connections.py` (exports → connections.json),
   `scripts/build_workspace.py` (matching, route scoring, HTML), `scripts/test_build_workspace.py`.
 - **Artifact publishing** where the client supports it.

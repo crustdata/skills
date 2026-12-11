@@ -95,7 +95,7 @@ All optional. With no config saved, the skill asks one question and runs.
 | `crustdata_company_enrich_v2` | Funding, news, and headcount growth for the account | 2 credits per company |
 | `crustdata_job_search` | What they're hiring for, and which tools they name | Counts free, 0.03 credits per listing |
 | `crustdata_social_posts_v2` | Their very latest posts, live (optional; offered only when your plan includes it) | 1 credit per post |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for the people you wrote to (optional; offered only when your plan includes it) | 1 credit per person |
+| `crustdata_people_contact_enrich` | Work emails for the people you wrote to (optional; offered only when your plan includes it) | 1 credit per person |
 | `crustdata_watch_create` | Alerts when they post, change jobs, or their company raises or makes news (optional) | 2 credits per new post, 5 per change alert |
 
 Expected costs are standard list prices; your plan's rates may differ. A well-hooked cold email typically costs 3-5 credits, and hooks for a 40-person list about 60-70. Calls that return nothing are free. The skill states the estimate before it spends.

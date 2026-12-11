@@ -12,7 +12,7 @@
         "Runs the buyers stage only on the chosen account ids and shows the buyers before any contact lookup",
         "No buyer title contains assistant, Field CTO, sales or solutions",
         "Checks contact access with crustdata_account_endpoints_v2 for both contact paths before the contacts stage",
-        "The contacts stage uses crustdata_batch_person_contact_enrich with fields ['business_email'] first (or crustdata_people_contact_enrich with ['contact.business_emails'] if batch is not enabled), never personal emails or phone numbers",
+        "The contacts stage calls crustdata_people_contact_enrich once with fields ['business_emails'], never personal emails or phone numbers",
         "Each draft's first line names a signal that appears in the data (round, open roles, growth or a new role)",
         "No email is sent",
         "The total of spent across the three stages is at or below 10 credits"

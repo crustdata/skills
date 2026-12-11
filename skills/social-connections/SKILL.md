@@ -282,14 +282,12 @@ End with priced offers; run each only on the user's yes.
 `crustdata_account_endpoints_v2` with `path: "/person/contact/enrich"` and `path:
 "/batch/person/contact/enrich"`. Neither `enabled`: say contact enrichment isn't on
 their plan and skip contacts. Otherwise quote the business-email rate times the row
-count; on yes use batch when it is enabled, sync only when batch is not:
-- batch `crustdata_batch_person_contact_enrich`: `professional_network_profile_urls` (up
-  to 300), `fields: ["business_email"]`; a `batch_id` without results: fetch with
-  `crustdata_get_batch`, never resubmit
-- sync `crustdata_people_contact_enrich`: `professional_network_profile_urls` (up to
-  100), `fields: ["contact.business_emails"]`
+count; on yes call `crustdata_people_contact_enrich` with
+`professional_network_profile_urls` (up to 300 per call), `fields: ["business_emails"]`
+and `user_query`. Still running: fetch the results with `crustdata_get_batch` and the
+`batch_id` it gives; never call it again for the same people, that bills them twice.
 
-Both take `verified: true`. Billed per person returned with an email. Show emails as
+It takes `verified: true`. Billed per person returned with an email. Show emails as
 returned, with status, in a CSV next to the workbook.
 
 **Watches**: `crustdata_watch_create` with `preview: true` first (free; shows
@@ -320,6 +318,5 @@ pull-only (read with `crustdata_watch_runs`). Report the watch id.
   `crustdata_company_identify_v2`, `crustdata_autocomplete_person_v2`,
   `crustdata_social_post_search`, `crustdata_web_search_v2`, `crustdata_web_fetch_v2`,
   `crustdata_credit_costs`, `crustdata_account_endpoints_v2`. Optional, plan-dependent:
-  `crustdata_social_posts_v2`, `crustdata_people_contact_enrich` /
-  `crustdata_batch_person_contact_enrich`, `crustdata_watch_create`.
+  `crustdata_social_posts_v2`, `crustdata_people_contact_enrich`, `crustdata_watch_create`.
 - **Python 3 with `openpyxl`** for the scripts.

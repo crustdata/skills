@@ -32,8 +32,8 @@ Output: the best path into each leader, a drafted intro ask per path, and a PNG 
 
 Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode): `crustdata_credit_costs`,
 `crustdata_company_identify_v2`, `crustdata_people_search_db_v2`, `crustdata_people_enrich_v2` (for a pasted team),
-and for the opt-in contact step `crustdata_account_endpoints_v2`, `crustdata_batch_person_contact_enrich`,
-`crustdata_get_batch` and `crustdata_people_contact_enrich`. Every call puts its arguments inside `params` and
+and for the opt-in contact step `crustdata_account_endpoints_v2`, `crustdata_people_contact_enrich` and
+`crustdata_get_batch`. Every call puts its arguments inside `params` and
 passes `format: "json"` where the tool takes it; people calls also pass `truncate: false`. `crustdata_credit_costs`
 and `crustdata_credits_check` take no params.
 
@@ -207,15 +207,14 @@ Only after the user says yes to the leaders they picked.
 2. Price it from `crustdata_credit_costs`: the business-email rate per matched person (unmatched people are free;
    `verified: true` adds 0.5); phones and personal emails have their own per-type rates. Ask, for example: "Find work emails for these 4 leaders? Up to <rate> × N credits,
    charged only for people matched." Send only as many URLs as `maxCredits` covers at that rate.
-3. Batch first: `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls`, `fields:
-   ["business_email"]` and `user_query`. If it returns a `batch_id` without results, fetch them with
-   `crustdata_get_batch` (free); never resubmit, because that bills again. The batch call reports its spend as an estimate (often 0) and bills when the job finishes, so count it as matched people × the contact rate from `crustdata_credit_costs`. If batch isn't enabled or returns a 403,
-   fall back to `crustdata_people_contact_enrich` with `fields: ["contact.business_emails"]` (up to 100 URLs a call).
+3. Run it: `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per call),
+   `fields: ["business_emails"]` and `user_query`. If it comes back still running, fetch the results with
+   `crustdata_get_batch` (free) and the `batch_id` it gives; never call it again for the same people, that bills
+   them twice. A 403 means contact enrichment isn't on their plan: skip contacts and say so.
 4. Show each email as returned, with its status. Never drop an email because its domain differs from the company's;
    add a note if it does.
 
-Phones only when asked: then add `personal_contact_info.phone_numbers` to the batch `fields`, or
-`contact.phone_numbers` on the sync tool. Name the contact fields one by one, never the whole contact group. Then
+Phones only when asked: then add `phone_numbers` to `fields`. Name the contact fields one by one, never the whole contact group. Then
 offer to draft the outreach for the leaders whose intro did not come through. Never send anything yourself.
 
 ## Example

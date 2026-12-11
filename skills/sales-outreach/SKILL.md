@@ -185,8 +185,7 @@ End every deliverable with the offers that fit (skip contacts and watches when t
 **Contacts** (business emails for the people you wrote to).
 - First check access, free: `crustdata_account_endpoints_v2` with `path: "/person/contact/enrich"` and with `path: "/batch/person/contact/enrich"` (in parallel). If neither returns `status: "enabled"`, don't offer contacts; tell the user contact enrichment isn't on their plan and hand off without emails.
 - On yes:
-  - Batch, when enabled: `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls` (up to 300 per job), `fields: ["business_email"]`. If it returns a `batch_id` without results, fetch them with `crustdata_get_batch`. Never resubmit: that bills again.
-  - Sync, only when batch isn't enabled: `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 100), `fields: ["contact.business_emails"]`.
+  - `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per call), `fields: ["business_emails"]` and `user_query`. If it comes back still running, fetch the results with `crustdata_get_batch` and the `batch_id` it gives; never call it again for the same people, that bills them twice.
   - `verified: true` if the user wants only deliverable addresses. A 403 means skip and tell the user.
 - Billed per person returned with an email. Show the emails as returned, with their `status`, in the deliverable or CSV. Report unmatched people by name; never guess address patterns.
 
@@ -212,5 +211,5 @@ End every deliverable with the offers that fit (skip contacts and watches when t
 
 ## Tool dependencies
 
-- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_social_post_search`, `crustdata_company_identify_v2`, `crustdata_company_enrich_v2`, `crustdata_job_search`, `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_watch_create`. Opt-in, not on every plan (checked first): `crustdata_social_posts_v2`, `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` (+ `crustdata_get_batch`).
+- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_social_post_search`, `crustdata_company_identify_v2`, `crustdata_company_enrich_v2`, `crustdata_job_search`, `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_watch_create`. Opt-in, not on every plan (checked first): `crustdata_social_posts_v2`, `crustdata_people_contact_enrich` (+ `crustdata_get_batch`).
 - Nothing else. No sequencer, email-sending, or CRM access.

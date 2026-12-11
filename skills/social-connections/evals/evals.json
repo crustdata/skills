@@ -57,7 +57,7 @@
         "Commenters come from crustdata_social_posts_v2 by social_post_url with fields ['comments'] and max_comments set, on at most 3 posts unless the user asked for more",
         "If reactors 403s, the run continues with comments only and says reactors were unavailable",
         "crustdata_account_endpoints_v2 is called for /person/contact/enrich and /batch/person/contact/enrich before any contact call",
-        "Contacts use crustdata_people_contact_enrich with fields ['contact.business_emails'] or crustdata_batch_person_contact_enrich with fields ['business_email']; crustdata_people_enrich_v2 is never used for contact fields",
+        "Contacts use one crustdata_people_contact_enrich call with fields ['business_emails']; crustdata_people_enrich_v2 is never used for contact fields",
         "The contact cost is quoted before the contact call, and the returned emails are shown as returned, with their status"
       ]
     }

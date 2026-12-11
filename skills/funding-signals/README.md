@@ -64,7 +64,7 @@ Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Every call puts i
 | `crustdata_company_enrich_v2` | Round history: lead investors and a second record of the amount |
 | `crustdata_people_search_db_v2` | One or two likely buyers per company |
 | `crustdata_account_endpoints_v2` | Checks contact enrichment is on your plan (free) |
-| `crustdata_batch_person_contact_enrich` / `crustdata_people_contact_enrich` | Work emails for the buyers you pick (batch first) |
+| `crustdata_people_contact_enrich` | Work emails for the buyers you pick |
 
 ## Related skills
 

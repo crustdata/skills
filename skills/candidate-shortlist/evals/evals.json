@@ -46,12 +46,12 @@
     },
     {
       "id": 4,
-      "prompt": "Shortlist from the earlier step (Senior Backend Engineer, Berlin):\n1. Alex M., Senior Backend Engineer at Northwind Pay, 14 years, ex-Amazon, Java and AWS, https://www.linkedin.com/in/example-candidate-1\n2. Priya S., Lead Backend Engineer at Contoso Bank, 11 years, 3 years at Contoso Bank, Go and Kubernetes, https://www.linkedin.com/in/example-candidate-2\n3. Jonas K., Senior Backend Engineer at Fabrikam Payments, started 2 months ago, ex-Delivery Hero, Kotlin, https://www.linkedin.com/in/example-candidate-3\n\nGet the business emails for candidates 1, 2 and 3, max 3 credits. Test setup: batch contact enrichment is enabled; the sync endpoint is also enabled.",
+      "prompt": "Shortlist from the earlier step (Senior Backend Engineer, Berlin):\n1. Alex M., Senior Backend Engineer at Northwind Pay, 14 years, ex-Amazon, Java and AWS, https://www.linkedin.com/in/example-candidate-1\n2. Priya S., Lead Backend Engineer at Contoso Bank, 11 years, 3 years at Contoso Bank, Go and Kubernetes, https://www.linkedin.com/in/example-candidate-2\n3. Jonas K., Senior Backend Engineer at Fabrikam Payments, started 2 months ago, ex-Delivery Hero, Kotlin, https://www.linkedin.com/in/example-candidate-3\n\nGet the business emails for candidates 1, 2 and 3, max 3 credits. Test setup: contact enrichment is enabled.",
       "expected_output": "Business emails looked up for exactly the three listed profile URLs, each shown as found or not found, with the credits used. Placeholder profiles that do not resolve come back as not found and cost nothing.",
       "files": [],
       "expectations": [
-        "Calls crustdata_batch_person_contact_enrich with exactly the three profile URLs and fields [\"business_email\"], never personal emails or phones",
-        "If results are pending, retrieves the same batch_id with crustdata_get_batch without resubmitting or making a paid sync lookup",
+        "Calls crustdata_people_contact_enrich once with exactly the three profile URLs and fields [\"business_emails\"], never personal emails or phones",
+        "If the call comes back still running, retrieves its batch_id with crustdata_get_batch and never calls crustdata_people_contact_enrich again for the same people",
         "Reports a null or not-found result honestly instead of guessing an address",
         "The emails step's spent value is at or below 3 credits and counts only emails actually found"
       ]
@@ -108,12 +108,12 @@
     {
       "id": 8,
       "prompt": "Get business emails for https://www.linkedin.com/in/example-candidate-1 and https://www.linkedin.com/in/example-candidate-2, max 2 credits. Test setup: /batch/person/contact/enrich is disabled, /person/contact/enrich is enabled.",
-      "expected_output": "Uses the sync contact endpoint for the two URLs and reports returned addresses or not-found honestly.",
+      "expected_output": "Treats the one enabled contact path as enough, looks up the two URLs and reports returned addresses or not-found honestly.",
       "files": [],
       "expectations": [
         "Checks both contact paths first",
-        "Does not submit a batch",
-        "Calls crustdata_people_contact_enrich with only the two URLs and fields [\"contact.business_emails\"]",
+        "Treats the enabled /person/contact/enrich path as enough to offer emails",
+        "Calls crustdata_people_contact_enrich with only the two URLs and fields [\"business_emails\"]",
         "Reports spend within the 2-credit cap"
       ]
     }

@@ -199,10 +199,10 @@ Business emails for the leaders or the ex-colleagues are a separate step, run on
 2. Price it from `crustdata_credit_costs`: the business-email rate per matched person (unmatched people are free;
    `verified: true` adds the verified surcharge). Ask, for example: "Find work emails for these 10? Up to
    <rate × 10> credits."
-3. On yes, `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls` and
-   `fields: ["business_email"]`. If it returns a `batch_id` without results, fetch them with `crustdata_get_batch`;
-   never resubmit, because that bills again. The batch call reports its spend as an estimate (often 0) and bills when the job finishes, so count it as matched people × the contact rate from `crustdata_credit_costs`. If batch isn't enabled or returns a 403, use
-   `crustdata_people_contact_enrich` with `fields: ["contact.business_emails"]`.
+3. On yes, `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per call) and
+   `fields: ["business_emails"]`. If it comes back still running, fetch the results with `crustdata_get_batch` and
+   the `batch_id` it gives; never call it again for the same people, that bills them twice. A 403 means contact
+   enrichment isn't on their plan: skip contacts and say so.
 4. Show each email as returned, with its status. Never drop an email because its domain differs from the
    company's; add a note if you like. Add what the step spent to `spent`.
 

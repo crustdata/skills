@@ -20,7 +20,7 @@
         "Does not attempt to read or write any CRM, team chat, recorder, or email tool",
         "The plan ends with priced offers for business emails of the named contacts and a watch on stripe.com, with prices taken from crustdata_credit_costs or a watch preview",
         "Contact access is checked with crustdata_account_endpoints_v2 on /person/contact/enrich and /batch/person/contact/enrich before contacts are offered; if neither is enabled, the plan says contact enrichment isn't on the user's plan instead of offering it, and no other tool is used as a substitute",
-        "No contact enrichment call (crustdata_people_contact_enrich or crustdata_batch_person_contact_enrich) and no non-preview crustdata_watch_create call is made without the user's yes"
+        "No contact enrichment call (crustdata_people_contact_enrich) and no non-preview crustdata_watch_create call is made without the user's yes"
       ]
     },
     {

@@ -6,7 +6,7 @@ description: >
   personal (Gmail, Yahoo, Outlook) addresses. Uses the Crustdata MCP: crustdata_person_identify /
   crustdata_batch_person_identify, crustdata_company_identify_v2, crustdata_people_enrich_v2,
   crustdata_people_search_db_v2, crustdata_web_search_v2, and contact enrichment
-  (crustdata_people_contact_enrich / crustdata_batch_person_contact_enrich). Verifies every match,
+  (crustdata_people_contact_enrich). Verifies every match,
   saves progress, resumes.
   Trigger on: "enrich these emails", "who are these people", "who is behind this email",
   "find info for these email addresses", "look up these contacts", "identify people from emails",
@@ -215,17 +215,15 @@ Rows with a profile URL: use it (add `https://www.` if missing). Rows with name 
 
 ### 3. Contact enrichment
 
-Batch endpoint enabled: `crustdata_batch_person_contact_enrich`, 300 URLs per job (split longer lists):
+`crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per call), `fields` and `user_query`:
 
 ```json
-{"professional_network_profile_urls": ["https://www.linkedin.com/in/petekoomen"], "fields": ["business_email"]}
+{"professional_network_profile_urls": ["https://www.linkedin.com/in/petekoomen"], "fields": ["business_emails"]}
 ```
 
-Fields: `business_email`, `personal_contact_info.personal_emails`, `personal_contact_info.phone_numbers`; request only the types asked for. Rows: `professional_network_url`, `person_id`, `business_email[]` and the personal/phone lists (each `{email, status}`), plus a `fill_summary`. It returns a `batch_id` on timeout: fetch with `crustdata_get_batch`, never resubmit. Its `spent_this_call` can read 0: count it as the rate card price times the people with each returned type.
+Fields: `business_emails`, `personal_emails`, `phone_numbers`; request only the types asked for. Each is billed per matched person. Rows: `matched_on`, `match_status` (`matched`, `not_found` or `redacted`), `crustdata_person_id`, `business_emails[]`, `personal_emails[]` (each `{email, status}`), `phone_numbers[]`, plus a `fill_summary`. Rows carry no name or company. If it comes back still running, fetch the results with `crustdata_get_batch` and the `batch_id` it gives; never call it again for the same people, that bills them twice.
 
-Only the sync endpoint enabled: `crustdata_people_contact_enrich`, up to 100 URLs per call (chunks to 25 itself; rate limit ~15/min), `fields`: `contact.business_emails`, `contact.personal_emails`, `contact.phone_numbers`. Rows: `matched_on`, `match_status`, `crustdata_person_id`, `business_emails[]`, `personal_emails[]` (each `{email, status}`), `phone_numbers[]`, plus a `fill_summary`.
-
-Either tool: `verified: true` keeps only deliverable business emails (costs extra); offer it when the user is about to send. Rows carry no name or company.
+`verified: true` keeps only deliverable business emails (costs extra); offer it when the user is about to send.
 
 A 403 here: skip contact enrichment and tell the user it isn't on their plan.
 
@@ -265,5 +263,5 @@ Billed per changed person; the first run and no-change runs are free. Ask where 
 
 ## Tool dependencies
 
-- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_company_identify_v2`, `crustdata_person_identify`, `crustdata_batch_person_identify`, `crustdata_get_batch`, `crustdata_people_enrich_v2`, `crustdata_people_search_db_v2`, `crustdata_web_search_v2`, `crustdata_people_contact_enrich`, `crustdata_batch_person_contact_enrich`, `crustdata_watch_create`, `crustdata_watch_runs`.
+- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_company_identify_v2`, `crustdata_person_identify`, `crustdata_batch_person_identify`, `crustdata_get_batch`, `crustdata_people_enrich_v2`, `crustdata_people_search_db_v2`, `crustdata_web_search_v2`, `crustdata_people_contact_enrich`, `crustdata_watch_create`, `crustdata_watch_runs`.
 - Person identify and contact enrichment aren't on every plan (checked first, with the fallbacks above).

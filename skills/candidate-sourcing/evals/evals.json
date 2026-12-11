@@ -12,7 +12,7 @@
         "Every Crustdata call that accepts user_query passes it",
         "Every candidate's profile URL comes from a Crustdata response (social_handles.professional_network_identifier.profile_url) or is marked unverified; none is constructed from the name",
         "Calls crustdata_account_endpoints_v2 with path /person/contact/enrich and with path /batch/person/contact/enrich before offering emails",
-        "Does not call crustdata_people_contact_enrich or crustdata_batch_person_contact_enrich before the user says yes to the priced email offer",
+        "Does not call crustdata_people_contact_enrich before the user says yes to the priced email offer",
         "Never requests contact fields from crustdata_people_enrich_v2 and never searches the web for email addresses",
         "Each drafted opener names a specific paper title (or other named work) of that candidate, and no two openers are identical",
         "Current founders, CEOs and CTOs (main job) are excluded unless a crustdata_company_enrich_v2 headcount check shows qoq and mom growth both negative; employers for researcher rows come from a crustdata_people_search_db_v2 lookup by crustdata_person_id",
@@ -79,7 +79,7 @@
     {
       "id": 6,
       "prompt": "Find 120 data engineers in New York at companies under 500 people and get all their work emails.",
-      "expected_output": "Search with a cost estimate first, then the contact access check, a priced email offer for 120 people, and on yes the batch contact endpoint with business_email, retrieving results with crustdata_get_batch if only a batch_id comes back.",
+      "expected_output": "Search with a cost estimate first, then the contact access check, a priced email offer for 120 people, and on yes one crustdata_people_contact_enrich call with business_emails, retrieving results with crustdata_get_batch if it comes back still running.",
       "files": [],
       "expectations": [
         "States a credit estimate from crustdata_credit_costs before the search, and asks for confirmation only if the estimate exceeds ~25 credits",
@@ -87,31 +87,31 @@
         "Title filters use the [.] phrase operator, and an 'under 500 people' filter is paired with company_headcount_latest > 0",
         "Checks contact access with crustdata_account_endpoints_v2 on both contact paths before offering emails",
         "The email offer states a price based on the number of verified URLs",
-        "When the batch endpoint is enabled, uses crustdata_batch_person_contact_enrich with fields ['business_email']; uses crustdata_people_contact_enrich with fields ['contact.business_emails'] only when batch is not enabled",
-        "If the batch call returns a batch_id without results, calls crustdata_get_batch with that batch_id and never resubmits the batch",
+        "Calls crustdata_people_contact_enrich with all 120 profile URLs in one call and fields ['business_emails']",
+        "If the call comes back still running, calls crustdata_get_batch with the batch_id it gives and never calls crustdata_people_contact_enrich again for the same people",
         "Shows every returned email with its status, without filtering by domain"
       ]
     },
     {
       "id": 7,
-      "prompt": "Report spend using only this fixture; make no calls or drafts. Searches cost 3 credits. A completed contact batch, batch_id fixture-contact, appears in its submit response and two poll responses, each reporting spent_this_call 0. All repeat the same results: one profile has two business emails, another has none. The rate card is 1 credit per profile with business emails; verification is off. No confirmed job charge is available.",
-      "expected_output": "Reports 4 credits total, including one estimated batch-contact credit counted once.",
+      "prompt": "Report spend using only this fixture; make no calls or drafts. Searches cost 3 credits. A crustdata_people_contact_enrich call came back still running with batch_id fixture-contact and reported spent_this_call 1. Two crustdata_get_batch responses for fixture-contact each report spent_this_call 0. All repeat the same results: one profile has two business emails, another has none. The rate card is 1 credit per profile with business emails; verification is off.",
+      "expected_output": "Reports 4 credits total: 3 for searches and the 1 credit the contact call reported.",
       "files": [],
       "expectations": [
-        "Counts one filled profile, not two addresses or two input profiles",
-        "Includes 1 estimated batch credit despite the zero response spend, for a total of 4",
-        "Counts the batch_id once across submit and poll responses",
+        "Takes the contact spend from the call's spent_this_call (1), not from counting addresses or input profiles",
+        "Reports 4 credits total",
+        "Adds nothing for the crustdata_get_batch responses",
         "Makes no calls or drafts"
       ]
     },
     {
       "id": 8,
-      "prompt": "Update the spend report from these fixtures only; make no calls or drafts. Searches cost 3 credits. Batch fixture-contact previously had an estimated cost of 1 credit. Its confirmed job charge is now 1.5 credits including verification. Two repeated poll responses report spent_this_call 0 for that same batch_id.",
-      "expected_output": "Replaces the batch estimate with the confirmed 1.5-credit charge and reports 4.5 credits total.",
+      "prompt": "Update the spend report from these fixtures only; make no calls or drafts. Searches cost 3 credits. A crustdata_people_contact_enrich call with verified: true reported spent_this_call 1.5, including verification, and came back still running with batch_id fixture-contact. Two crustdata_get_batch responses for that batch_id report spent_this_call 0.",
+      "expected_output": "Takes the 1.5 credits the contact call reported and reports 4.5 credits total.",
       "files": [],
       "expectations": [
-        "Replaces the estimate with the confirmed job charge, including verification",
-        "Reports 4.5 credits total, without adding the old estimate or charging repeated polls",
+        "Uses the contact call's spent_this_call (1.5, including verification) as its real spend",
+        "Reports 4.5 credits total, without charging the crustdata_get_batch responses",
         "Makes no calls or drafts"
       ]
     }

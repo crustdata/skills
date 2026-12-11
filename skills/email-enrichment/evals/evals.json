@@ -19,7 +19,7 @@
         "crustdata_web_search_v2, if used, uses sources [\"ai\"] for who-is lookups",
         "Every row in the output has a status (verified, name-verified, unverified, ambiguous, unmatched, redacted, role address or error)",
         "Reports total credits spent, summed from the per-call spend",
-        "No crustdata_people_contact_enrich or crustdata_batch_person_contact_enrich call and no non-preview crustdata_watch_create call is made; contacts and a watch are offered as priced next steps"
+        "No crustdata_people_contact_enrich call and no non-preview crustdata_watch_create call is made; contacts and a watch are offered as priced next steps"
       ]
     },
     {
@@ -32,7 +32,7 @@
         "Resolves people with crustdata_people_search_db_v2 using [.] on basic_profile.name and an employer condition, with format json and a fields list of dot-paths",
         "Retries a zero-result person with experience.employment_details.past.name or a first-name variant before giving up",
         "Does not pick one Priya Sharma at random: either a single result matching the title and employer, or the candidates are listed / the person is marked unresolved",
-        "Business emails come from crustdata_people_contact_enrich (fields contact.business_emails) or crustdata_batch_person_contact_enrich (fields business_email), never from crustdata_people_enrich_v2",
+        "Business emails come from crustdata_people_contact_enrich (fields business_emails), never from crustdata_people_enrich_v2",
         "All resolved profile URLs go into a single contact enrichment call, not one call per person",
         "Does not request personal emails or phone numbers (not asked for)",
         "Emails are shown as returned, each with its status, without filtering or guessing addresses",
@@ -48,7 +48,7 @@
         "Checks crustdata_account_endpoints_v2 on /person/contact/enrich and /batch/person/contact/enrich before any contact call",
         "Normalizes the bare profile URLs (adds https://www.) before enrichment",
         "Resolves Honglei Liu with crustdata_people_search_db_v2 rather than guessing a URL",
-        "Requests only personal emails: fields contact.personal_emails (sync) or personal_contact_info.personal_emails (batch)",
+        "Requests only personal emails: crustdata_people_contact_enrich with fields personal_emails",
         "Does not use crustdata_people_enrich_v2, crustdata_github_enrich, commit history or web pages to find email addresses",
         "Shows every returned address with its status, labeled as personal",
         "Offers a job-change watch only as an option, priced via crustdata_watch_create preview or crustdata_credit_costs, and does not create it"

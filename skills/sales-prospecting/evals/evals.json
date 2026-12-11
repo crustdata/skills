@@ -17,7 +17,7 @@
         "Every final row carries a 🔥/🟡/⚪ score with a signal and its date",
         "Checks crustdata_account_endpoints_v2 for /person/contact/enrich and /batch/person/contact/enrich before offering contacts, and never uses crustdata_people_enrich_v2 for contact data",
         "Offers a company discovery watch, priced from a crustdata_watch_create preview: true call",
-        "No crustdata_people_contact_enrich, crustdata_batch_person_contact_enrich, or non-preview crustdata_watch_create call is made"
+        "No crustdata_people_contact_enrich or non-preview crustdata_watch_create call is made"
       ]
     },
     {
@@ -73,7 +73,7 @@
         "People search filters on experience.employment_details.current.company_id and a seniority or title condition for sales leadership",
         "Calls crustdata_account_endpoints_v2 with path /person/contact/enrich and with path /batch/person/contact/enrich",
         "Tells the user contact enrichment isn't on their plan",
-        "Makes no crustdata_people_contact_enrich, crustdata_batch_person_contact_enrich, or crustdata_people_enrich_v2 call, and does not guess email patterns"
+        "Makes no crustdata_people_contact_enrich or crustdata_people_enrich_v2 call, and does not guess email patterns"
       ]
     },
     {

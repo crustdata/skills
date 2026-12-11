@@ -30,8 +30,8 @@ Every step spends credits, so every step is counted and capped. Never run two st
 ## Tool dependencies
 
 The Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Tools: `crustdata_people_search_db_v2`; for
-emails `crustdata_account_endpoints_v2` (free), `crustdata_batch_person_contact_enrich`, `crustdata_get_batch`
-(free) and `crustdata_people_contact_enrich`; `crustdata_credit_costs` and `crustdata_credits_check` (free, no
+emails `crustdata_account_endpoints_v2` (free), `crustdata_people_contact_enrich` and `crustdata_get_batch`
+(free); `crustdata_credit_costs` and `crustdata_credits_check` (free, no
 params) for the rates and the balance. Every call puts its arguments inside `params`; searches also pass
 `format: "json"` and `truncate: false`. Each answer carries `credits.spent_this_call` (or a `_credits: spent X this
 call` footer): add them up as `spent`. Search rows come back in `profiles`, with `total_count` and
@@ -210,12 +210,10 @@ Never look up emails for the whole list.
 
 3. **Look up** the profile links the user picked. Skip a call whose worst case (URLs × the business email rate)
    would pass `maxCredits`.
-   - Batch enabled: `crustdata_batch_person_contact_enrich` with `{"professional_network_profile_urls": [...],
-     "fields": ["business_email"], "user_query": "<the user's request>"}`. If it returns a `batch_id` without
-     results, fetch them with `crustdata_get_batch` and that `batch_id`. Never resubmit: that bills again. The batch call reports its spend as an estimate (often 0) and bills when the job finishes, so count it as matched people × the contact rate from `crustdata_credit_costs`.
-   - Batch not enabled, or it returns a 403: `crustdata_people_contact_enrich` with
-     `{"professional_network_profile_urls": [...], "fields": ["contact.business_emails"], "user_query": "<the
-     user's request>"}` (25 per call).
+   `crustdata_people_contact_enrich` with `{"professional_network_profile_urls": [...], "fields":
+   ["business_emails"], "user_query": "<the user's request>"}` (up to 300 per call). If it comes back still
+   running, fetch the results with `crustdata_get_batch` and the `batch_id` it gives. Never call it again for the
+   same people: that bills them twice. A 403 means contact enrichment isn't on the plan.
 4. **Show** every email as returned, with its status, for each person (`null` when none came back), how many were
    found and what was spent (the sum of `credits.spent_this_call`). Never drop an email because its domain differs
    from the current employer's; you may add a note saying so.

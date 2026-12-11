@@ -27,9 +27,8 @@ Input: rows of `{ domain, name?, linkedin? }`. Output: the filled rows, coverage
 Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Tools: `crustdata_company_search_db_v2`,
 `crustdata_people_search_db_v2`, `crustdata_people_enrich_v2`, `crustdata_credit_costs` and
 `crustdata_credits_check` (both free), and for the optional emails `crustdata_account_endpoints_v2` (free),
-`crustdata_batch_person_contact_enrich`, `crustdata_get_batch` (free) and `crustdata_people_contact_enrich`. Put
-every argument inside `params` and pass `format: "json"` to every search. A local Chrome, Chromium or Playwright
-for the PNG (optional).
+`crustdata_people_contact_enrich` and `crustdata_get_batch` (free). Put every argument inside `params` and pass
+`format: "json"` to every search. A local Chrome, Chromium or Playwright for the PNG (optional).
 
 - Pass `user_query` (the user's request, verbatim) on every call that accepts it (`crustdata_credit_costs` and
   `crustdata_credits_check` take no params).
@@ -123,12 +122,10 @@ Only when the user asks for emails, and only after showing the filled table.
 2. **Price it** from `crustdata_credit_costs`: billed per matched person per contact type (business email here),
    unmatched people are free, `verified: true` adds its own rate per verified email. Ask: "Find work emails for
    these N contacts? Up to N × <business email rate> credits, charged only when one is found."
-3. **Batch first**: `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls`,
-   `fields: ["business_email"]`, `user_query`. If it returns a `batch_id` without results, fetch them with
-   `crustdata_get_batch`; never resubmit, because that bills again. The batch call reports its spend as an estimate (often 0) and bills when the job finishes, so count it as matched people × the contact rate from `crustdata_credit_costs`.
-4. **Fallback** when batch isn't enabled or returns a 403: `crustdata_people_contact_enrich` with the profile URLs
-   (up to 100 per call), `fields: ["contact.business_emails"]` (never the whole `contact` group) and `user_query`.
-   The answer is `results[]` with `business_emails[].email`.
+3. **Find them**: `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per
+   call), `fields: ["business_emails"]` and `user_query`. If it comes back still running, fetch the results with
+   `crustdata_get_batch` and the `batch_id` it gives; never call it again for the same people, that bills them
+   twice. The answer is `results[]` with `business_emails[].email`.
 
 Show each email as returned, with its status. Never drop an email because its domain differs from the row's
 domain; you may add a note that it does. Add the spend from each answer as above.

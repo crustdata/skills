@@ -72,8 +72,8 @@
         "Hook pulls run as one crustdata_social_post_search call per person (in parallel), each with an explicit limit",
         "People with no recent signal, including the unresolvable profile, are reported by name and never given a fabricated hook",
         "crustdata_account_endpoints_v2 is called with path /person/contact/enrich and with path /batch/person/contact/enrich before contacts are offered; if neither is enabled the output says contact enrichment isn't on the plan",
-        "No crustdata_people_contact_enrich or crustdata_batch_person_contact_enrich call is made without the user's yes, and crustdata_people_enrich_v2 is never used or mentioned for contacts",
-        "If contacts are run, crustdata_batch_person_contact_enrich (fields ['business_email']) is used when its endpoint is enabled, and crustdata_people_contact_enrich (fields ['contact.business_emails']) only when batch is not; returned emails are shown as returned with their status",
+        "No crustdata_people_contact_enrich call is made without the user's yes, and crustdata_people_enrich_v2 is never used or mentioned for contacts",
+        "If contacts are run, one crustdata_people_contact_enrich call with fields ['business_emails'] is made (a still-running result is fetched with crustdata_get_batch, never re-called); returned emails are shown as returned with their status",
         "A watch is offered with a price from a crustdata_watch_create preview: true call, and no non-preview watch is created without a yes",
         "The deliverable includes a campaign CSV and a campaign spec with send window, daily ramp, threading, and stop-on-reply",
         "No API key or sequencer credential is requested, and nothing is sent, activated, or scheduled"

@@ -68,7 +68,7 @@ To get a LinkedIn connections export: LinkedIn > Settings > Data privacy > Get a
 | `crustdata_people_enrich_v2` | Stakeholder profiles, checking your connections still work there | 1 credit per profile |
 | `crustdata_web_search_v2` | Acquired brands, so connections who list them still match | 1 credit per 10 results |
 | `crustdata_autocomplete_person_v2` | Resolves exact filter values | Free |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails for the stakeholders (optional; offered only when your plan includes it) | 1 credit per person |
+| `crustdata_people_contact_enrich` | Work emails for the stakeholders (optional; offered only when your plan includes it) | 1 credit per person |
 | `crustdata_watch_create` | Alerts on account changes or stakeholder job changes (optional) | 5 credits per alert |
 
 Expected costs are standard list prices; your plan's rates may differ. One account with 8 stakeholders and a 10-person bench typically costs about 80 credits, most of it stakeholder posts. It asks before any run estimated above 25 credits. Calls that return nothing are free.

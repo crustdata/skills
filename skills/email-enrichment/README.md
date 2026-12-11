@@ -66,7 +66,7 @@ info@acme.com
 | `crustdata_people_enrich_v2` | Confirms where a matched person has worked | 1 credit per person |
 | `crustdata_people_search_db_v2` | Finds people by name and company | 0.03 credits per result by name, 0.23 with a company |
 | `crustdata_web_search_v2` | Web lookup for addresses the database misses | 1 credit per search |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Business emails, personal emails, phone numbers (when your plan includes contact data) | 1 credit per business email, 2 per personal email, 2 per phone |
+| `crustdata_people_contact_enrich` | Business emails, personal emails, phone numbers (when your plan includes contact data) | 1 credit per business email, 2 per personal email, 2 per phone |
 | `crustdata_watch_create` | Job-change alerts on the people you choose (optional) | 5 credits per change alert |
 | `crustdata_credit_costs` / `crustdata_account_endpoints_v2` | Reads your rates and what your plan includes | Free |
 

@@ -210,9 +210,8 @@ End every deliverable with the offers that fit it, each with its price from `cru
 **Contacts** (account plan "Who to talk to", org chart people): business emails for the named people.
 - First check access, free: `crustdata_account_endpoints_v2` with `path: "/person/contact/enrich"` and with `path: "/batch/person/contact/enrich"` (in parallel). If neither returns `status: "enabled"`, don't offer contacts; tell the user contact enrichment isn't on their plan.
 - Offer it with the price from `crustdata_credit_costs`. On yes:
-  - Batch, when enabled: `crustdata_batch_person_contact_enrich` with `professional_network_profile_urls`, `fields: ["business_email"]`. It waits for the job; if it returns a `batch_id` without results, fetch them with `crustdata_get_batch` (never resubmit: that bills again).
-  - Sync, only when batch isn't enabled: `crustdata_people_contact_enrich` with `professional_network_profile_urls`, `fields: ["contact.business_emails"]`.
-  - Both take `verified: true` if the user wants only deliverable addresses. A 403 means skip and tell the user.
+  - `crustdata_people_contact_enrich` with `professional_network_profile_urls` (up to 300 per call) and `fields: ["business_emails"]`. If it comes back still running, fetch the results with `crustdata_get_batch` and the `batch_id` it gives; never call it again for the same people, that bills them twice.
+  - It takes `verified: true` if the user wants only deliverable addresses. A 403 means skip and tell the user.
 - Billed per matched person; unmatched are free. Show the returned emails as they come, with their status, in the deliverable or its CSV.
 
 **Watch** (account plan: this account; battlecard: the competitor). `crustdata_watch_create`, `preview: true` first (free; shows `credits.per_notification`), then create on yes:
@@ -234,6 +233,6 @@ End every deliverable with the offers that fit it, each with its price from `cru
 
 ## Tool dependencies
 
-- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`). Contact enrichment (`crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich`) isn't on every plan (checked before offering); the rest works on self-serve plans.
+- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`). Contact enrichment (`crustdata_people_contact_enrich`, `crustdata_get_batch`) isn't on every plan (checked before offering); the rest works on self-serve plans.
 - **Optional connectors**: CRM, call recorder, team chat, email (read-only).
 - **Optional, Claude Code**: Python and headless Chrome for the org chart (fallbacks in `orgchart-playbook.md`).

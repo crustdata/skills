@@ -68,7 +68,7 @@ Each draft opens with their work: "Read your RAG benchmarking paper. The ablatio
 | `crustdata_web_search_v2` | Company research, extra proof of work, profile URL fallback | 1 credit per 10 results |
 | `crustdata_web_fetch_v2` | Reads a code profile to name a specific repo | 1 credit per page |
 | `crustdata_autocomplete_person_v2` | Resolve exact filter values | Free |
-| `crustdata_people_contact_enrich` / `crustdata_batch_person_contact_enrich` | Work emails (optional; offered only when your plan includes it) | 1 credit per person found |
+| `crustdata_people_contact_enrich` | Work emails (optional; offered only when your plan includes it) | 1 credit per person found |
 | `crustdata_watch_create` | Alerts on candidate job changes or new matches (optional) | 5 credits per job-change alert, 0.5 per new match |
 
 Expected costs are standard list prices; your plan's rates may differ. Sourcing 10 candidates typically costs 3 to 15 credits before emails, plus about 10 credits for their work emails. Calls that return nothing are free.
