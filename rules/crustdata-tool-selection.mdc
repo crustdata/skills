@@ -20,7 +20,7 @@ Order of preference (cheapest correct path first):
 - People search: `crustdata_people_search_db_v2` → `crustdata_people_search_live_v2` only when the DB returns 0 results or realtime data is required
 - Researchers and developers (publications, PhD students, professors, open-source maintainers): add `crustdata_people_search_researchers` or `crustdata_people_search_developers` next to the title search, and merge by profile URL
 - Company search: `crustdata_company_search_db_v2` → `crustdata_company_search_v2` only for live, realtime profiles
-- Contact info (emails, phones): `crustdata_people_contact_enrich` is THE tool, up to 100 profile URLs per call. Use `crustdata_people_enrich_v2` only for full profile data (work history, education, skills)
+- Contact info (emails, phones): `crustdata_people_contact_enrich` is THE tool, up to 300 profile URLs or person IDs per call, `fields` naming only the wanted `business_emails`, `personal_emails`, `phone_numbers`. Use `crustdata_people_enrich_v2` only for full profile data (work history, education, skills)
 - Job listings: `crustdata_job_search` (filters, sorts, aggregations) or `crustdata_job_search_live` (realtime postings by company)
 - Social posts: `crustdata_social_post_search` (indexed posts by author, keyword or engagement) → `crustdata_social_posts_v2` (live, by person or company) or `crustdata_social_posts_by_keyword_v2` (live, by keyword) when the freshest posts matter
 - Web: `crustdata_web_search_v2` to find pages → `crustdata_web_fetch_v2` to read them
