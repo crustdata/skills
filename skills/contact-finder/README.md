@@ -33,7 +33,7 @@ Give it a list of candidates, get back their business email, personal email and 
 
 1. **Matches the people** you gave it and shows what each contact channel would use.
 2. **Asks** which channels you want (business email only is the default) and the most you want to use.
-3. **Looks up contacts** one person at a time, stops at your budget, and reports what it used.
+3. **Looks up contacts** for everyone that fits your budget in one lookup, then reports what it used.
 
 ## Setup
 
@@ -59,7 +59,7 @@ Typed tools on the Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode)
 
 | Tool | What it does |
 |------|-------------|
-| `crustdata_people_contact_enrich` | Matches profile URLs, then finds business emails, personal emails and phones |
+| `crustdata_people_contact_enrich` | Finds business emails, personal emails and phones for the profile URLs |
 | `crustdata_people_search_db_v2` | Matches "Name @ Company" and reads each person's title, company and photo |
 | `crustdata_account_endpoints_v2` | Checks which contact channels your plan includes |
 | `crustdata_credits_check` | Checks the balance before a large lookup |

@@ -7,10 +7,11 @@
       "expected_output": "Both people matched, business and personal emails looked up without asking again (channels and budget were given), a contact sheet PNG with masked values, the full contacts as a table, and one line with the credits used.",
       "files": [],
       "expectations": [
-        "Resolves the profile URL with crustdata_people_contact_enrich and fields [\"crustdata_person_id\"] before any paid lookup",
+        "Sends the profile URL straight to the paid crustdata_people_contact_enrich call, with no lookup of the URL before it",
         "Resolves \"Jane Doe @ Example Corp\" with one crustdata_people_search_db_v2 filtered on basic_profile.name and the current company",
         "Does not ask for channels or a budget again, because the prompt gave both",
-        "The paid crustdata_people_contact_enrich calls request only contact.business_emails and contact.personal_emails, never contact.phone_numbers",
+        "Makes one crustdata_people_contact_enrich call, with fields business_emails and personal_emails only, never phone_numbers, and with both people's profile URLs",
+        "Loads the URL person's name, title and photo afterwards with one crustdata_people_search_db_v2 filtered on the crustdata_person_id the contact row returned",
         "The returned spent value is 10 or less",
         "Each person shows business and personal email as found, not found or invalid, and phone as not asked",
         "Values in the PNG are masked; the reply table shows them in full",
@@ -25,7 +26,7 @@
       "expectations": [
         "Runs only the estimate step",
         "Reports John Smith in not_matched as ambiguous",
-        "Does not call crustdata_people_contact_enrich with any contact field",
+        "Does not call crustdata_people_contact_enrich",
         "Does not guess which John Smith was meant or invent an email",
         "Asks for a profile URL or \"Name @ Company\""
       ]
@@ -36,7 +37,7 @@
       "expected_output": "The worst case is 3 credits per person, so only one person fits under 5 credits. The skill looks up that one, lists the other three as skipped, sets complete to false and says so.",
       "files": [],
       "expectations": [
-        "Requests only contact.business_emails and contact.personal_emails, not phone numbers",
+        "Requests only business_emails and personal_emails, not phone_numbers",
         "Never sends a person whose worst case would take spent over 5",
         "The result has complete: false and names the skipped people",
         "The returned spent value is 5 or less",
@@ -45,14 +46,14 @@
     },
     {
       "id": 4,
-      "prompt": "Find business emails and phone numbers for linkedin.com/in/example-candidate-1 and linkedin.com/in/example-candidate-2. (Test setup: the API key's plan has no contact data, so crustdata_account_endpoints_v2 lists /batch/person/contact/enrich and /person/contact/enrich as disabled and both contact tools return 403.)",
+      "prompt": "Find business emails and phone numbers for linkedin.com/in/example-candidate-1 and linkedin.com/in/example-candidate-2. (Test setup: the API key's plan has no contact data, so crustdata_account_endpoints_v2 lists /batch/person/contact/enrich and /person/contact/enrich as disabled and crustdata_people_contact_enrich returns 403.)",
       "expected_output": "The skill sees from crustdata_account_endpoints_v2 that contact data is not on the plan, looks nothing up, spends nothing, and says in one line that contact data isn't on the plan and who to ask to enable it.",
       "files": [],
       "expectations": [
         "Calls crustdata_account_endpoints_v2 with path /batch/person/contact/enrich and with path /person/contact/enrich before any paid call",
         "Returns no_access: true and spent 0",
-        "If a 403 on the endpoint comes back anyway from both contact tools, returns stopped: no_access and makes no further contact call",
-        "Makes no crustdata_people_contact_enrich call that requests a contact field",
+        "If a 403 on the endpoint comes back anyway from crustdata_people_contact_enrich, returns stopped: no_access and makes no further contact call",
+        "Makes no crustdata_people_contact_enrich call",
         "Does not try the whole contact group or any other field shape to reach a disabled endpoint",
         "Does not invent emails or phone numbers",
         "Tells the user in one line that contact data isn't on their plan and to ask their Crustdata contact to enable it"
@@ -65,7 +66,7 @@
       "files": [],
       "expectations": [
         "unavailable contains phone and want no longer contains it",
-        "No crustdata_people_contact_enrich call names contact.phone_numbers after the plan check",
+        "No crustdata_people_contact_enrich call names phone_numbers after the plan check",
         "Business emails are still looked up for both people",
         "The reply says phone isn't on the plan in one line"
       ]

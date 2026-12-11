@@ -7,7 +7,7 @@
       "expected_output": "The candidate's companies since 2010 are found, overlap is counted per company, up to 100 colleagues per company are pulled within 10 credits, ranked by months together and seniority, drawn as a timeline PNG, with the top 10 as a table and one line with the credits used.",
       "files": [],
       "expectations": [
-        "Resolves the profile URL with crustdata_people_contact_enrich and fields [\"crustdata_person_id\"], which costs nothing",
+        "Resolves the profile URL with one crustdata_people_enrich_v2 call (fields [\"basic_profile.name\"]) and counts its credits in spent",
         "Merges the candidate's rows at the same company into one stint per company",
         "Runs one crustdata_people_search_db_v2 count (limit 1) per company before any larger pull",
         "Does not ask for a budget again, because the prompt gave 10 credits and 100 per company",
@@ -47,14 +47,13 @@
     {
       "id": 4,
       "prompt": "Find references for linkedin.com/in/example-person-1 (Test setup: the API key has no contact data on its plan, so crustdata_people_contact_enrich returns 403.)",
-      "expected_output": "The free URL lookup returns 403. The skill does not stop: it resolves the URL with crustdata_people_enrich_v2 (its per-profile rate), says contact data is not on the plan, and runs the count step as usual. The reference list itself needs no contact data.",
+      "expected_output": "The skill never needs contact data: it resolves the URL with crustdata_people_enrich_v2 (its per-profile rate) and runs the count step as usual.",
       "files": [],
       "expectations": [
-        "Calls crustdata_people_contact_enrich once with fields [\"crustdata_person_id\"] and gets 403",
-        "Does not retry crustdata_people_contact_enrich with other field shapes",
-        "Falls back to crustdata_people_enrich_v2 with professional_network_profile_urls and fields [\"basic_profile.name\"], and adds that call's credits.spent_this_call to spent",
+        "Never calls crustdata_people_contact_enrich",
+        "Resolves the URL with crustdata_people_enrich_v2 with professional_network_profile_urls and fields [\"basic_profile.name\"], and adds that call's credits.spent_this_call to spent",
         "Does not try to filter crustdata_people_search_db_v2 on a profile URL",
-        "resolved_via says crustdata_people_enrich_v2 and that contact data is not on this plan",
+        "resolved_via names crustdata_people_enrich_v2",
         "Continues to the count step and shows per-company counts and the estimate"
       ]
     },

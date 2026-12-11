@@ -25,9 +25,8 @@ it cost.
 
 ## Tool dependencies
 
-The Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Tools: `crustdata_people_contact_enrich` (with
-no contact fields it only resolves a URL and bills no contact type), `crustdata_people_enrich_v2` (the fallback,
-billed per profile), `crustdata_people_search_db_v2`, and `crustdata_credit_costs` and `crustdata_credits_check`
+The Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Tools: `crustdata_people_enrich_v2` (resolves a
+profile URL, billed per profile), `crustdata_people_search_db_v2`, and `crustdata_credit_costs` and `crustdata_credits_check`
 (free, no params) for the rates and the balance. Every call puts its arguments inside `params`; searches also pass
 `format: "json"` and `truncate: false`. Each answer carries `credits.spent_this_call` (or a `_credits: spent X
 this call` footer): add them up as `spent`. Search rows come back in `profiles`, with `total_count` and
@@ -51,12 +50,10 @@ and `C.` is `experience.employment_details.current.`.
 ## 1 · Find the candidate, then count
 
 1. **The candidate.**
-   - A profile URL (free): `crustdata_people_contact_enrich` with `professional_network_profile_urls: [url]` and
-     `fields: ["crustdata_person_id"]`. The id is `results[0].crustdata_person_id`. On a 403 (no contact data on
-     the plan), use `crustdata_people_enrich_v2` with the same URL and `fields: ["basic_profile.name"]` (its
-     per-profile rate);
-     the id is `[0].matches[0].person_data.crustdata_person_id`. Say so in `resolved_via`. If that 403s too, ask
-     for "Name @ Company".
+   - A profile URL (its per-profile rate): `crustdata_people_enrich_v2` with
+     `professional_network_profile_urls: [url]` and `fields: ["basic_profile.name"]`. The id is
+     `[0].matches[0].person_data.crustdata_person_id`. `resolved_via` names the tool. On a 403, ask for
+     "Name @ Company".
    - `Name @ Company`: `crustdata_people_search_db_v2` with an `and` of `basic_profile.name = <name>`,
      `C.company_name (.) <company>` and `GATES`, `fields: ["crustdata_person_id"]`, `limit: 2`. Two hits and no
      company: ask for the URL or the company. None: say no profile was found.

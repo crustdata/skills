@@ -10,7 +10,7 @@ Give it a candidate, get back the people who actually worked with them: managers
 - **Ranks them**: by months together and seniority, each marked above, peer or below the candidate's role at the time.
 - **Checks names you give it**: ask whether specific people worked with the candidate, and it tells you where and for how long.
 - **Cleans the list**: verified profiles only, with interns, advisors, resellers and agency partners removed.
-- **Works on any plan**: if your plan has no contact data, it still finds the candidate and their colleagues.
+- **Works on any plan**: it needs no contact data to find the candidate and their colleagues.
 - **Shows it**: a timeline of the candidate's career, with a bar for each top colleague over the exact months they worked together, plus the full ranked list.
 
 ## Example
@@ -61,8 +61,7 @@ Typed tools on the Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode)
 
 | Tool | What it does |
 |------|-------------|
-| `crustdata_people_contact_enrich` | Matches a profile URL to a person |
-| `crustdata_people_enrich_v2` | Matches a profile URL when contact data is not on your plan |
+| `crustdata_people_enrich_v2` | Matches a profile URL to a person |
 | `crustdata_people_search_db_v2` | Reads the candidate's history, counts the overlap, pulls the colleagues |
 | `crustdata_credits_check` | Checks the balance before a large pull |
 
@@ -73,6 +72,6 @@ Typed tools on the Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode)
 
 ## Evals
 
-Test cases in [`evals/evals.json`](./evals/evals.json) cover a senior candidate with three companies, an ambiguous name, a budget smaller than the pull, and a plan without contact data.
+Test cases in [`evals/evals.json`](./evals/evals.json) cover a senior candidate with three companies, an ambiguous name, a budget smaller than the pull, and a plan without contact data (the skill never needs it).
 
 See [SKILL.md](./SKILL.md) for the full method.
