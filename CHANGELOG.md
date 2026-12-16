@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented here.
 
+## 1.11.2
+
+- Bulk work in the bundled skills and the Cursor rule `crustdata-tool-selection` uses
+  `crustdata_run_batch` (read the rows with `crustdata_read_result`) in place of the retired
+  `crustdata_batch_person_identify` and `crustdata_batch_person_search`. Skills that still named the
+  retired `crustdata_web_search` call `crustdata_web_search_v2`.
+
 ## 1.11.0
 
 - The `crustdata` MCP server moves to `https://mcp.crustdata.com/mcp`, which serves one typed tool

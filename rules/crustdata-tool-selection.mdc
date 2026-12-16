@@ -24,7 +24,7 @@ Order of preference (cheapest correct path first):
 - Job listings: `crustdata_job_search` (filters, sorts, aggregations) or `crustdata_job_search_live` (realtime postings by company)
 - Social posts: `crustdata_social_post_search` (indexed posts by author, keyword or engagement) → `crustdata_social_posts_v2` (live, by person or company) or `crustdata_social_posts_by_keyword_v2` (live, by keyword) when the freshest posts matter
 - Web: `crustdata_web_search_v2` to find pages → `crustdata_web_fetch_v2` to read them
-- Bulk work: the async `crustdata_batch_*` tools. Submit, then read with `crustdata_get_batch`
+- Bulk work: `crustdata_run_batch` (one tool for bulk search, enrich, contact, identify, live jobs and posts; set `max_credits`). Still running: `crustdata_get_batch` with the `batch_id`, never resubmit. Read the rows with `crustdata_read_result` (free). `crustdata_batch_job_search` (every listing at up to 10 companies) and `crustdata_batch_person_verify` stay their own tools
 - Alerts: `crustdata_watch_create` with `preview: true` first (free, creates nothing). Show the user what it found and what it will cost, then create it on their yes. List and inspect with `crustdata_watch_list`, `crustdata_watch_runs` and `crustdata_watch_run_summary`
 
 Costs: call `crustdata_credit_costs` (free) for this account's rates before estimating spend, and never quote prices from memory. Search tools bill per result, so `limit: 0` counts cost nothing, and empty results are free. `crustdata_credits_check` (free) returns the balance.
