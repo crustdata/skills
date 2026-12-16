@@ -64,7 +64,7 @@ For agent frameworks and backend jobs, see the [MCP docs](https://docs.crustdata
 |------|-------------|------|
 | `crustdata_people_enrich_v2` | The person's profile, and where each match works now | 1 credit per profile |
 | `crustdata_company_identify_v2` | Turns each employer into an exact company id | 0.2 credits per company |
-| `crustdata_people_search_db_v2` / `crustdata_batch_person_search` | Who overlapped with them at each job and school | About 0.23 credits per person found |
+| `crustdata_people_search_db_v2` / `crustdata_run_batch` | Who overlapped with them at each job and school | About 0.23 credits per person found |
 | `crustdata_social_post_search` | Posts that tag them | Counts free, 0.5 credits per post |
 | `crustdata_social_posts_v2` | Who commented on their own posts (optional; offered only when your plan includes it) | 1 credit per post, plus 5 per 100 comments |
 | `crustdata_web_search_v2` / `crustdata_web_fetch_v2` | Papers, patents, panels and press that name them together | 1 credit per 10 results / 1 credit per page |

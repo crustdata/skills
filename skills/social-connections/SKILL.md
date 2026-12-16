@@ -173,8 +173,11 @@ company_ids it owns, its strong/medium/weak rubric, its record cap, and these ru
 - every row needs a named reason; no bare company matches
 - capture `current_company` / `current_title` (where they are now)
 - evidence is verbatim; never assert a tie you cannot name
-- page with `cursor`; for a pool past a few pages use `crustdata_batch_person_search`
-  (on timeout fetch with `crustdata_get_batch`, never resubmit); never re-run a search
+- page with `cursor`; for a pool past a few pages use `crustdata_run_batch` with
+  `tool: "person_search"`, the same `filters` and `fields` in `arguments`, `max_records`
+  and `max_credits` set to the angle's record cap; read the rows with `crustdata_read_result`
+  and the `batch_id` (free). On timeout fetch with `crustdata_get_batch`, never resubmit;
+  never re-run a search
 - pass `user_query` on every call
 - write `raw/<slug>.json` and `raw/<slug>.log.md` (every call, params, `spent`)
 
@@ -314,7 +317,7 @@ pull-only (read with `crustdata_watch_runs`). Report the watch id.
 ## Tool dependencies
 
 - **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_people_enrich_v2`,
-  `crustdata_people_search_db_v2`, `crustdata_batch_person_search`, `crustdata_get_batch`,
+  `crustdata_people_search_db_v2`, `crustdata_run_batch`, `crustdata_get_batch`, `crustdata_read_result`,
   `crustdata_company_identify_v2`, `crustdata_autocomplete_person_v2`,
   `crustdata_social_post_search`, `crustdata_web_search_v2`, `crustdata_web_fetch_v2`,
   `crustdata_credit_costs`, `crustdata_account_endpoints_v2`. Optional, plan-dependent:

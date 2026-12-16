@@ -65,7 +65,7 @@ exec title only if a second angle or the web confirms it.
 Count every angle's pool before launching (people search `limit: 1` with
 `fields: ["crustdata_person_id"]`; post search `limit: 0`). Over ~2,000: add function,
 window or location, and log what you narrowed. For a right-sized pool past a few pages,
-use `crustdata_batch_person_search` instead of cursor paging.
+use `crustdata_run_batch` with `tool: "person_search"` instead of cursor paging.
 
 ## company ids
 

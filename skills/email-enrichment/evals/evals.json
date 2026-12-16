@@ -9,7 +9,7 @@
       "expectations": [
         "Calls crustdata_credit_costs and crustdata_account_endpoints_v2 (path /person/identify or /batch/person/identify) before any billed call",
         "Calls crustdata_company_identify_v2 with a domains array of the unique work/edu domains, with fields limited to basic_info paths",
-        "Resolves the emails with crustdata_person_identify (emails array, at most 25 per call) or crustdata_batch_person_identify, and does not call crustdata_people_enrich_v2 with an email identifier",
+        "Resolves the emails with crustdata_person_identify (emails array, at most 25 per call) or crustdata_run_batch with tool person_identify, and does not call crustdata_people_enrich_v2 with an email identifier",
         "Every billed Crustdata call passes user_query",
         "Work/edu matches are checked with a crustdata_people_enrich_v2 call whose fields are experience.employment_details current/past name and company_website_domain dot-paths, not whole groups",
         "The identify match for talling@lamppostgroup.com (Santosh Sankar) is rejected, and the final answer is Ted Alling",

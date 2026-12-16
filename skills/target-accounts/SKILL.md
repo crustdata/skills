@@ -120,7 +120,7 @@ and `notice` to the one-line reason.
 - For an image that leaves the team, source each shown account's last round with a URL and set `verified: true`
   on it (and `false` on the rest); the renderer then shows only verified accounts. Record the URLs in `notes`.
 - Sanity-check money. A huge round at a tiny company is often a data error; check rounds you put on an image with
-  `crustdata_web_search` (priced per query in `crustdata_credit_costs`), or leave the amount out.
+  `crustdata_web_search_v2` (priced per query in `crustdata_credit_costs`), or leave the amount out.
 
 ## 5 · Render
 

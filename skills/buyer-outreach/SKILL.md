@@ -31,7 +31,7 @@ the cost of each step.
 Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode): `crustdata_credit_costs`,
 `crustdata_account_endpoints_v2`, `crustdata_autocomplete_company_v2`, `crustdata_company_search_db_v2`,
 `crustdata_job_search`, `crustdata_people_search_db_v2`, `crustdata_people_contact_enrich`, `crustdata_get_batch`,
-and `crustdata_web_search` for checks. Every call puts its
+and `crustdata_web_search_v2` for checks. Every call puts its
 arguments inside `params`; the search tools also take `format: "json"` (contact enrich has no `format` and returns
 JSON). `crustdata_credit_costs` and `crustdata_credits_check` take no params.
 
@@ -163,7 +163,7 @@ on yes, create one draft per buyer addressed to their email. Never send. Without
 ## Check before you share
 
 Profiles can be stale. Before a list leaves the team, confirm each buyer's current title and each signal used in an
-opener with `crustdata_web_search` (priced per query in `crustdata_credit_costs`). Mark confirmed rows `verified: true` and keep the links in
+opener with `crustdata_web_search_v2` (priced per query in `crustdata_credit_costs`). Mark confirmed rows `verified: true` and keep the links in
 `notes`; the renderer with `--public` shows only verified rows with a real photo, logo and email.
 
 ## Render

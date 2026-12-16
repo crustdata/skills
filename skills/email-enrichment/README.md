@@ -61,7 +61,7 @@ info@acme.com
 
 | Tool | What it does | Expected cost |
 |------|-------------|------|
-| `crustdata_person_identify` / `crustdata_batch_person_identify` | Finds the person behind an email address | 1 credit per match |
+| `crustdata_person_identify` / `crustdata_run_batch` | Finds the person behind an email address | 1 credit per match |
 | `crustdata_company_identify_v2` | Finds the company behind an email domain | 0.2 credits per company |
 | `crustdata_people_enrich_v2` | Confirms where a matched person has worked | 1 credit per person |
 | `crustdata_people_search_db_v2` | Finds people by name and company | 0.03 credits per result by name, 0.23 with a company |

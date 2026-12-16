@@ -143,7 +143,7 @@ and `notice` to the one-line reason.
 
 ## Check before you share
 
-Profiles can be stale. Before a result leaves the team, confirm each move you show with `crustdata_web_search`
+Profiles can be stale. Before a result leaves the team, confirm each move you show with `crustdata_web_search_v2`
 (the person's own post, a press note or the new company's team page; priced per query in `crustdata_credit_costs`). Keep unconfirmed moves
 in the list, set `verified: false` on them, and leave them off the image; the renderer then shows only confirmed
 moves.

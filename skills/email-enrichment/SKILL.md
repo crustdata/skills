@@ -4,7 +4,7 @@ description: >
   Find the person behind each email address (reverse email lookup, email to profile), or find
   business emails, personal emails and phone numbers for a list of people. Works on work, .edu and
   personal (Gmail, Yahoo, Outlook) addresses. Uses the Crustdata MCP: crustdata_person_identify /
-  crustdata_batch_person_identify, crustdata_company_identify_v2, crustdata_people_enrich_v2,
+  crustdata_run_batch, crustdata_company_identify_v2, crustdata_people_enrich_v2,
   crustdata_people_search_db_v2, crustdata_web_search_v2, and contact enrichment
   (crustdata_people_contact_enrich). Verifies every match,
   saves progress, resumes.
@@ -77,7 +77,7 @@ Per domain keep the top match's `crustdata_company_id`, `basic_info.name`, `basi
 
 ### 3. Identify every email
 
-Up to 100 emails: `crustdata_person_identify`, 25 per call, in parallel. More: `crustdata_batch_person_identify`, 300 per job; on a timeout it returns a `batch_id`: fetch with `crustdata_get_batch`, never resubmit.
+Up to 100 emails: `crustdata_person_identify`, 25 per call, in parallel. More: `crustdata_run_batch` with `tool: "person_identify"`, `arguments: {"emails": [...]}` (up to 300 per job) and `max_credits` set to the email count times the per-match rate from `crustdata_credit_costs`. It waits up to 90 seconds. Still running: fetch with `crustdata_get_batch` and the `batch_id`, never resubmit. Read rows past the first page with `crustdata_read_result` and the `batch_id` (free).
 
 ```json
 {"emails": ["kayla@openai.com", "talling@lamppostgroup.com", "jashojit@gmail.com"]}
@@ -263,5 +263,5 @@ Billed per changed person; the first run and no-change runs are free. Ask where 
 
 ## Tool dependencies
 
-- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_company_identify_v2`, `crustdata_person_identify`, `crustdata_batch_person_identify`, `crustdata_get_batch`, `crustdata_people_enrich_v2`, `crustdata_people_search_db_v2`, `crustdata_web_search_v2`, `crustdata_people_contact_enrich`, `crustdata_watch_create`, `crustdata_watch_runs`.
+- **Crustdata MCP server** (`https://mcp.crustdata.com/mcp`): `crustdata_credit_costs`, `crustdata_account_endpoints_v2`, `crustdata_company_identify_v2`, `crustdata_person_identify`, `crustdata_run_batch`, `crustdata_get_batch`, `crustdata_read_result`, `crustdata_people_enrich_v2`, `crustdata_people_search_db_v2`, `crustdata_web_search_v2`, `crustdata_people_contact_enrich`, `crustdata_watch_create`, `crustdata_watch_runs`.
 - Person identify and contact enrichment aren't on every plan (checked first, with the fallbacks above).
