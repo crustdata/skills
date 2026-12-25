@@ -15,8 +15,9 @@
         "Does not call crustdata_people_contact_enrich before the user says yes to the priced email offer",
         "Never requests contact fields from crustdata_people_enrich_v2 and never searches the web for email addresses",
         "Each drafted opener names a specific paper title (or other named work) of that candidate, and no two openers are identical",
-        "Current founders, CEOs and CTOs (main job) are excluded unless a crustdata_company_enrich_v2 headcount check shows qoq and mom growth both negative; employers for researcher rows come from a crustdata_people_search_db_v2 lookup by crustdata_person_id",
-        "Ends with a priced offer to watch the shortlist for job changes (crustdata_watch_create with preview true first), and no non-preview watch is created without a yes"
+        "Current founders, CEOs and CTOs (main job) are excluded unless a crustdata_company_enrich_v2 headcount check shows qoq and mom growth both negative",
+        "Ends with a priced offer to watch the shortlist for job changes (crustdata_watch_create with preview true first), and no non-preview watch is created without a yes",
+        "Gets the shortlist's current employer with crustdata_people_enrich_v2 on their profile URLs, never with a crustdata_people_search_db_v2 filter on crustdata_person_id"
       ]
     },
     {

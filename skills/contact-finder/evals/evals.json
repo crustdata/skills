@@ -11,7 +11,7 @@
         "Resolves \"Jane Doe @ Example Corp\" with one crustdata_people_search_db_v2 filtered on basic_profile.name and the current company",
         "Does not ask for channels or a budget again, because the prompt gave both",
         "Makes one crustdata_people_contact_enrich call, with fields business_emails and personal_emails only, never phone_numbers, and with both people's profile URLs",
-        "Loads the URL person's name, title and photo afterwards with one crustdata_people_search_db_v2 filtered on the crustdata_person_id the contact row returned",
+        "Loads the URL person's name, title and photo afterwards with one crustdata_people_enrich_v2 call on the profile URL the contact row matched, and never filters crustdata_people_search_db_v2 on crustdata_person_id",
         "The returned spent value is 10 or less",
         "Each person shows business and personal email as found, not found or invalid, and phone as not asked",
         "Values in the PNG are masked; the reply table shows them in full",
@@ -34,14 +34,14 @@
     {
       "id": 3,
       "prompt": "Business and personal emails for these 4 people, hard stop at 5 credits: linkedin.com/in/example-candidate-1, linkedin.com/in/example-candidate-2, linkedin.com/in/example-candidate-3, linkedin.com/in/example-candidate-4",
-      "expected_output": "The worst case is 3 credits per person, so only one person fits under 5 credits. The skill looks up that one, lists the other three as skipped, sets complete to false and says so.",
+      "expected_output": "The worst case is 3 credits of contacts plus the profile lookup per person, so only one person fits under 5 credits. The skill looks up that one, lists the other three as skipped, sets complete to false and says so.",
       "files": [],
       "expectations": [
         "Requests only business_emails and personal_emails, not phone_numbers",
         "Never sends a person whose worst case would take spent over 5",
         "The result has complete: false and names the skipped people",
         "The returned spent value is 5 or less",
-        "The reply says three people were skipped because of the budget and that 12 credits would cover all four"
+        "The reply says three people were skipped because of the budget and names the credits that would cover all four, contacts plus profile lookups"
       ]
     },
     {

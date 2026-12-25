@@ -26,7 +26,7 @@ Give it a topic and see who is talking about it on LinkedIn, powered by [Crustda
 | Really about it | 15 of the 40 most-liked, 2,651 reactions |
 | Biggest voices | Maja Voje (author, GTM Strategist) 90.1k followers, Brigitta Ruha (Growth Today) 21.9k, Katya Rozenoer (Blastra) 12.2k, Liz Fulham (TAMI) 8.1k |
 | Themes | Which tools to stack (5 posts), AI doing the enrichment (3), accuracy and stale records (3), price and contracts (2), privacy and data rules (2) |
-| Credits used | 20.24 |
+| Credits used | 28: 40 posts at 0.5, 8 author lookups at 1 |
 
 ## How it works
 
@@ -59,7 +59,7 @@ Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Every call puts i
 | Tool | What it does |
 |------|-------------|
 | `crustdata_social_post_search` | Counts the posts for free, then reads the most-liked ones |
-| `crustdata_people_search_db_v2` | Followers, title, company and photo for the top authors |
+| `crustdata_people_enrich_v2` | Followers, title, company and photo for the top authors |
 
 ## Evals
 

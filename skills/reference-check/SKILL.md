@@ -49,16 +49,15 @@ and `C.` is `experience.employment_details.current.`.
 
 ## 1 · Find the candidate, then count
 
-1. **The candidate.**
+1. **The candidate and their history (one call).**
    - A profile URL (its per-profile rate): `crustdata_people_enrich_v2` with
-     `professional_network_profile_urls: [url]` and `fields: ["basic_profile.name"]`. The id is
-     `[0].matches[0].person_data.crustdata_person_id`. `resolved_via` names the tool. On a 403, ask for
-     "Name @ Company".
-   - `Name @ Company`: `crustdata_people_search_db_v2` with an `and` of `basic_profile.name = <name>`,
-     `C.company_name (.) <company>` and `GATES`, `fields: ["crustdata_person_id"]`, `limit: 2`. Two hits and no
-     company: ask for the URL or the company. None: say no profile was found.
-2. **The history (one row billed).** `crustdata_people_search_db_v2` with `filters: {field: "crustdata_person_id",
-   type: "=", value: <id>}`, `limit: 1` and these fields:
+     `professional_network_profile_urls: [url]` and `fields: HISTORY`. The row is `[0].matches[0].person_data`.
+     `resolved_via` names the tool. On a 403, ask for "Name @ Company".
+   - `Name @ Company` (one row billed per hit): `crustdata_people_search_db_v2` with an `and` of
+     `basic_profile.name = <name>`, `C.company_name (.) <company>` and `GATES`, `fields: HISTORY`, `limit: 2`.
+     Two hits and no company: ask for the URL or the company. None: say no profile was found.
+
+   `HISTORY`:
 
    ```json
    ["basic_profile.name", "basic_profile.current_title", "basic_profile.profile_picture_permalink",
@@ -75,7 +74,7 @@ and `C.` is `experience.employment_details.current.`.
     "experience.employment_details.past.function_category", "experience.employment_details.past.seniority_level"]
    ```
 
-   Build the **tenures** by company id; use a normalised name only when ids are missing and unambiguous. Never
+2. **The tenures.** Build them by company id; use a normalised name only when ids are missing and unambiguous. Never
    combine different ids. Skip rows with no start date or whose title says intern, internship, student, trainee,
    apprentice, working student, summer, advisor, adviser, board member, investor, mentor, volunteer or angel.
    Per employer, merge only overlapping or touching dates into `intervals: [{start, end}]` (open ends are null,

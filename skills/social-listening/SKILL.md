@@ -26,7 +26,7 @@ voices, the numbers behind it, and three short lines of findings with the themes
 ## Tool dependencies
 
 Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode): `crustdata_credit_costs`,
-`crustdata_social_post_search`, `crustdata_people_search_db_v2`. Every call puts its arguments inside `params` and
+`crustdata_social_post_search`, `crustdata_people_enrich_v2`. Every call puts its arguments inside `params` and
 passes `format: "json"`. `crustdata_credit_costs` and `crustdata_credits_check` take no params.
 
 - Pass `user_query` (the user's request, verbatim) on every call that accepts it.
@@ -48,8 +48,8 @@ value: "original"}` and, unless the user wants company pages too (`includeCompan
 
 `crustdata_social_post_search` with `{filters: FILTERS, limit: 0, user_query: "<the user's request>"}`. It is free.
 `total_count` is `total`. The plan is `min(total, maxPosts)` posts. From `crustdata_credit_costs`, `R` is the
-post-search rate per post and `A` the author lookup: people-search rate × 8 (+ the `professional_network` and
-`experience` groups it filters on and returns, if priced). The estimate is `R × plan + A`.
+post-search rate per post and `E` the `crustdata_people_enrich_v2` per-profile rate. `n` is the smaller of 8 and
+floor(maxCredits / 2 / E), and `A` is `E × n`. The estimate is `R × plan + A`.
 
 Posts are billed per post, so this skill reads only the most-liked posts, not all of them. Tell the user in
 one message, and wait for the answer:
@@ -89,15 +89,15 @@ on-topic post, highest score first. `bestPost` is their best on-topic post. Star
 `actor`: `name`, `title`, `company_name`, `headline`, `professional_network_url`, `profile_picture_url`,
 `location.country`.
 
-**Top authors (people-search rate each), one call.** For the top 8 person authors by score, `crustdata_people_search_db_v2` with an
-`and` of `crustdata_person_id` `in` [their `actor.crustdata_entity_id`], `assessment.authenticity.tier` `=<` 1 and
-`professional_network.connections` `=>` 100, `limit` the number of ids, `fields: ["crustdata_person_id",
-"basic_profile.name", "basic_profile.profile_picture_permalink", "professional_network.followers",
+**Top authors (`E` each), one call.** For the top `n` person authors by score, `crustdata_people_enrich_v2` on their
+`actor.professional_network_url` with `fields: ["basic_profile.name", "basic_profile.profile_picture_permalink",
+"assessment.authenticity.tier", "professional_network.connections", "professional_network.followers",
 "experience.employment_details.current.title", "experience.employment_details.current.name",
 "experience.employment_details.current.is_default",
 "experience.employment_details.current.company_profile_picture_permalink",
-"experience.employment_details.current.company_headcount_latest"]`. Skip it if it would pass `maxCredits`. An author
-it does not return is unverified: drop them. For each verified author take `followers`, the default current job
+"experience.employment_details.current.company_headcount_latest"]`. Enrich fewer if `E × n` would pass `maxCredits`.
+Match rows back on the handle after `/in/`. An author not returned, or with `assessment.authenticity.tier` above 1
+or under 100 `professional_network.connections`, is unverified: drop them. For each verified author take `followers`, the default current job
 (`is_default`, else the first) for `title`, `company` and `logo`, and the photo; set `verified: true`.
 
 **Words people use.** Over the on-topic posts, with links removed, count each word and each two-word phrase once per

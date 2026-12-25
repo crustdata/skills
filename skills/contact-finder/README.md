@@ -60,7 +60,8 @@ Typed tools on the Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode)
 | Tool | What it does |
 |------|-------------|
 | `crustdata_people_contact_enrich` | Finds business emails, personal emails and phones for the profile URLs |
-| `crustdata_people_search_db_v2` | Matches "Name @ Company" and reads each person's title, company and photo |
+| `crustdata_people_search_db_v2` | Matches "Name @ Company" and reads that person's title, company and photo |
+| `crustdata_people_enrich_v2` | Reads the title, company and photo for each profile URL you give |
 | `crustdata_account_endpoints_v2` | Checks which contact channels your plan includes |
 | `crustdata_credits_check` | Checks the balance before a large lookup |
 

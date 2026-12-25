@@ -28,7 +28,8 @@ Contact lookups are the expensive step, so this skill always prices first and as
 ## Tool dependencies
 
 The Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Tools: `crustdata_account_endpoints_v2`
-(free), `crustdata_people_contact_enrich`, `crustdata_get_batch` (free), `crustdata_people_search_db_v2`, and
+(free), `crustdata_people_contact_enrich`, `crustdata_get_batch` (free), `crustdata_people_search_db_v2`,
+`crustdata_people_enrich_v2`, and
 `crustdata_credit_costs` and `crustdata_credits_check` (free, no params) for the rates and the balance. Every call
 puts its arguments inside `params`; searches also pass `format: "json"` and `truncate: false`. Each answer carries
 `credits.spent_this_call` (or a `_credits: spent X this call` footer): add them up as `spent`. Python 3 and Chrome,
@@ -40,7 +41,7 @@ HTML file.
   memory. Contacts bill per matched person, per channel returned, at that channel's rate (unmatched people are
   free; `verified: true` adds its own rate per matched person). People search bills a rate per result plus the
   premium groups it filters on or returns (`professional_network` here), once for filtering and again for
-  returning; `perPerson` is that sum.
+  returning; `perPerson` is that sum. `<enrich rate>` is the `crustdata_people_enrich_v2` per-profile rate.
 - 429: wait and retry once. 5xx: retry once, then report the gap. 403s and 402s: see "No access".
 
 The `fields` value per channel: business `business_emails`, personal `personal_emails`, phone `phone_numbers`.
@@ -89,7 +90,7 @@ Name only the channels wanted: each one is billed.
 4. **Estimate** per person, from the channel rates on the rate card: the worst case counts every wanted channel.
    For a person found by name, the likely case skips the business email when `has_business_email` is false (a
    `false` profile still returns an email now and then). A profile URL has no profile yet, so it gets the worst
-   case only.
+   case only, plus `<enrich rate>` for its name, title and photo.
 
 Then ask, in one short message, unless the prompt already named the channels and a budget:
 
@@ -114,15 +115,15 @@ estimate is over half the balance (`account.credits` from `crustdata_credits_che
    `business_emails[]` and `personal_emails[]` (`{email, status}`), and `phone_numbers[]` (plain strings, status
    `unknown`). `not_found` goes in `not_matched` (free). `redacted` was removed at the person's request: leave it
    out and say so.
-3. **Profiles for the URLs** (`perPerson` per person): `crustdata_people_search_db_v2` with `filters: {field:
-   "crustdata_person_id", type: "in", value: <ids of the matched URL rows>}`, `limit: <number of ids>` and the
-   profile fields from step 1. People found by name already have theirs. A person the search does not return
-   keeps the URL and initials.
+3. **Profiles for the URLs** (`<enrich rate>` each): one `crustdata_people_enrich_v2` call on the `matched_on` URLs,
+   with the profile fields from step 1 minus `contact.has_business_email` (enrich rejects it), for as many as fit
+   under `maxCredits`. Match rows back on the handle after `/in/`. A person not looked up or not returned keeps the
+   URL and initials.
 
 Show every email as returned, with its status. An email with `status: "invalid"` is shown with that status but
 does not count as found. Never drop an email because its domain differs from the person's current employer; you
 may note it. Billing is per channel returned, whatever its status. Use `credits.spent_this_call` (or the
-`_credits` footer) for the real spend. `spent` is the contact credits plus the search credits.
+`_credits` footer) for the real spend. `spent` is the contact credits plus the search and profile credits.
 
 ## 3 · Render
 
@@ -130,7 +131,7 @@ Save the result as `result.json` with these keys:
 
 - `step: "fetch"`, `want` (e.g. `["business", "personal"]`), `unavailable`, `stopped`, `message`, `maxCredits`,
   `total`, `fetched`, `complete`, `skipped` (names), `not_matched` (inputs), `found: {business, personal, phone}`
-  (counts, `null` for channels not asked), `spent`, `contact_credits`, `search_credits`
+  (counts, `null` for channels not asked), `spent`, `contact_credits`, `search_credits` (search and enrich)
 - `people`: each `{name, title, company, logo, photo, city, url, result}`, where `result` is `{business, personal,
   phone}`, each a list of `{value, status}` (or `null` when not asked), and `result` is `null` for skipped people
 

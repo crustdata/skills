@@ -12,7 +12,8 @@
         "A person is only filled in if their current role is at that company",
         "Fields with no match are left empty, never guessed from the domain name",
         "No crustdata_person_identify call is made unless the user allows it",
-        "The final message states the credits used as a number"
+        "The final message states the credits used as a number",
+        "If the email lookup runs, its match is checked on a crustdata_people_enrich_v2 row for its profile URL, never with a crustdata_people_search_db_v2 filter on crustdata_person_id"
       ]
     },
     {

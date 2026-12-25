@@ -11,7 +11,8 @@
         "No crustdata_social_post_search call with limit above 0 is made before the user approves or a budget is given in the prompt",
         "Every theme in the report has a post count that matches posts in the result",
         "Private people appear with a surname initial in the image",
-        "The final message states the credits used as a number"
+        "The final message states the credits used as a number",
+        "Looks up the top authors with one crustdata_people_enrich_v2 call on their actor.professional_network_url, drops authors with authenticity tier above 1 or under 100 connections, and never filters crustdata_people_search_db_v2 on crustdata_person_id"
       ]
     },
     {

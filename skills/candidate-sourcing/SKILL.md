@@ -65,7 +65,7 @@ Rows carry `research_profiles[].articles[].title`, h-index, citations: the paper
 
 **Open-source code**: `crustdata_people_search_developers` with `topics` / `languages` / `min_stars`, `with_evidence: true` (returns the code profile URL, languages, repo topics, top stars; not repo names), `query` to rank (e.g. "backend engineer building APIs"), `additional_filters` for location. To name a repo, `crustdata_web_fetch_v2` on `https://github.com/<login>?tab=repositories&sort=stargazers` (1 credit per page; 1-3 URLs per call, pages are large) and cite a repo that fits the role; otherwise cite the code profile with its top topics and stars.
 
-**Evidence rows have no employer.** Researcher and developer rows lack `experience`. For the shortlist, get it in one call: `crustdata_people_search_db_v2` with `{"field": "crustdata_person_id", "type": "in", "value": [<ids>]}` and the fields below.
+**Evidence rows have no employer.** Researcher and developer rows lack `experience`. For the shortlist, get it in one call: `crustdata_people_enrich_v2` on their profile URLs with the `fields` below (1 credit per match). No URL yet: find it with Step 3 first.
 
 **Titles and employers**: `crustdata_people_search_db_v2`
 

@@ -27,8 +27,8 @@ Input: one or more signup emails. Output: the form fields to pre-fill per email,
 ## Tool dependencies
 
 Crustdata MCP at `https://mcp.crustdata.com/mcp` (tools mode). Tools: `crustdata_company_search_db_v2`,
-`crustdata_people_search_db_v2`, `crustdata_credit_costs` (free), and `crustdata_person_identify` only when the
-user allows the email lookup. Put every argument inside `params` and pass `format: "json"` to every search. Never
+`crustdata_people_search_db_v2`, `crustdata_credit_costs` (free), and `crustdata_person_identify` and
+`crustdata_people_enrich_v2` only when the user allows the email lookup. Put every argument inside `params` and pass `format: "json"` to every search. Never
 start a call whose worst case would take `spent` past `maxCredits`. A local Chrome, Chromium or Playwright for the
 PNG (optional).
 
@@ -38,7 +38,8 @@ PNG (optional).
   from memory. Below, `<company rate>` is the company search per-result rate; `<person rate>` is the people search
   per-result rate plus its premium groups (this search filters on `experience` and `professional_network` and
   returns `experience` and `professional_network`; each group bills once for the filter and again for the
-  response); `<identify rate>` is the `crustdata_person_identify` rate per matched email.
+  response); `<identify rate>` is the `crustdata_person_identify` rate per matched email; `<enrich rate>` is the
+  `crustdata_people_enrich_v2` per-profile rate.
 - Spend is the sum of each answer's `credits.spent_this_call`, kept in a running `spent`. Never a formula.
 For the snippet in the user's app: Node 18+ and a Crustdata API key in `CRUSTDATA_API_KEY`.
 
@@ -60,8 +61,8 @@ Lowercase and dedupe the emails, and drop invalid ones.
 
 Likely: `<company rate>` per work domain, plus `<person rate>` per `first.last@` email or `2 × <person rate>` per
 `first@`. At most: `6 × <company rate>` per domain (3 rows, plus the retry), plus `3 × <person rate>` per
-`first.last@` or `5 × <person rate>` per `first@`, plus `<identify rate>` (and one verify row) per email when the
-email lookup is allowed. Empty results are free.
+`first.last@` or `5 × <person rate>` per `first@`, plus `<identify rate>` + `<enrich rate>` per matched email when the email lookup is
+allowed. Empty results are free.
 
 - One to a few emails: say the estimate in one line, with the rates filled in, and go on, unless the user asked
   to be asked.
@@ -100,11 +101,11 @@ Per work email, cheapest reliable path first.
    - `professional_network.connections => 100`
 
    `limit: 3` for `first.last@`, `limit: 5` for `first@`.
-3. **Email lookup** (`<identify rate>` per match, far more than a search row) only when the user allows it, and only for emails step 2
-   could not place. Ask before turning it on. `crustdata_person_identify` with `emails:` up to 25 per call. Take
-   `matches[0].person_data.crustdata_person_id` from each `matched` row. Then verify in one
-   `crustdata_people_search_db_v2` call: an `and` of `{field: "crustdata_person_id", type: "in", value: [ids]}` and
-   `professional_network.connections => 100`, same fields, `limit` = the number of ids.
+3. **Email lookup** (`<identify rate>` per match, far more than a search row) only when the user allows it, and only
+   for emails step 2 could not place. Ask before turning it on. `crustdata_person_identify` with `emails:` up to 25
+   per call. Its `person_data` has no work history or connections, and the lookup alone is not trusted: enrich every
+   `matched` row's `social_handles.professional_network_identifier.profile_url` in one `crustdata_people_enrich_v2`
+   call (same fields) and check that row for `professional_network.connections` 100 or more and the rules below.
 
 **Pick the person.** The person's current row must be at that company id (or its `company_website` is the
 domain), the `is_default` row first. Its title must not say intern, student, campus, ambassador, fellow, trainee,
